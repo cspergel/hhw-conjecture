@@ -139,3 +139,19 @@ $
 For $k=2$ the no-loss margin above $\log_2(4/(4-p))$ is less than .00039 per block. Even a small disclosure cost could consume it. The common cut and pattern hypotheses in §4 remain essential. The stronger residual estimate is independent of the rolling **block** estimate, so adding the latter again would double count.
 
 [test_rolling.py](test_rolling.py) checks the updated coefficients. [test_reservoir.py](test_reservoir.py) checks finite identities, count feasibility, exceptional cells and the numerical comparisons. It does not certify the asymptotic transfer or the general induction.
+
+## 6. Why the three listed payments alone fall short
+
+Keep the fixed-tree pattern and reference hypotheses of CUT. Consider only the score consisting of the three probe deficits and the three rows of CUT's table. Ignore retesting and disclosure losses entirely, pay every eligible pair the full $\delta$, and pay each surviving triple $w$. Do not count any later tests separately. This is an upper bound on that particular score, **not** on tree height or on what other proof methods can earn.
+
+Let $j$ be the expected number of double mask hits divided by $T$. Then $j\ge j_0-o(1)$ by [REUSE](REUSE.md). The expected number of third-row pairs divided by $T$ is at most $n(e_0-j)+o(1)$. Indeed drop the requirement that $C$ hits. It remains necessary that $E=1,A=0,u_2=0$. Under each conflict-free inspection the probability of that event is $n(e-j_{\rm local})$, and $ne=n-\mathbb E U$ with $U$ the first miss. This is a bounded linear identity, so the same sparse transfer as in CUT applies. The first-row rate is $x+o(1)$. The second and third probe deficits sum to $o(T)$ by near-fairness.
+
+Thus for $w\le\delta n$ the score per block is at most
+
+$$
+1-H_2(x)+\delta(x+n e_0)+(w-\delta n)j_0+o(1).
+$$
+
+At the residual payment $.0518$ the constant is below $.085780$. Even granting $w=\log_2(4/(4-p))$ hypothetically gives less than $.086907$, below $-\log_2(2(1-q^3))=.0877594\ldots$. This bound allows any number of free items. It uses no assertion that the upper envelope is attainable.
+
+Consequently tuning only the reservoir size or the lower bound on the frequency of these three outcomes cannot close the gap at those prices. A possible next target is a separate charge for the exterior tests that establish the masks. It must be derived from previously unused deficits or another disjoint resource to avoid counting the same information twice.
