@@ -26,6 +26,8 @@ The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent 
 
 [Four and five first returns](FIRST.md) extends that calculation to pure first-return queries through size five using a rational certificate for shared masks. Six disjoint triples can violate the local inequality. Section 5 constructs repeated failures at seven even with asymptotically balanced openings in a feasible, possibly nonoptimal prefix. Larger groups, third-member contacts and the prevalence of the opening pattern remain unresolved.
 
+[Private groups of four or six](BATCH.md) resolves the repeated seven-return example by charging only part of a pool on a hit. It handles heterogeneous product groups, some shared masks, and later pure second returns with either label. General adaptive dependence is still open.
+
 ## Earlier drafts
 
 The [square-root weight draft](WEIGHTS.md) proposes 2.922 for sufficiently large d. It gives a weighted decision-tree lemma and matching estimate. The [first-contact argument](TOUCH.md) proposes 2.917 for sufficiently large d. It uses a reference probability law on the decision tree to handle isolated triples. The [path-weight draft](PATHS.md) proposes a bound of 2.901 for sufficiently large d. It changes one move and uses the coupling and stopping argument from the preceding draft. The [pair and triple draft](CHAINS.md) targets 2.836 for sufficiently large d. It gives an adversary and coupling lemma. The [earlier argument](SHARP.md) targets all fixed ratios below approximately 2.801217 for sufficiently large d. Read it with the adversary and stopping proof in the [initial 11/4 draft](DRAFT.md). Neither a priority claim nor a certified result is intended.
