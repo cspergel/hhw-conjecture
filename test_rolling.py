@@ -67,3 +67,20 @@ class Rolling(TestCase):
                 for f in range(3*r+1):
                     self.assertGreaterEqual(gain(r, f)+D('1e-45'),
                                             gamma*r-(gamma-v)*(3*r-f)/3)
+
+    def test_three_payment_ceiling(self):
+        with localcontext() as ctx:
+            ctx.prec = 50
+            p = (3-D(5).sqrt())/4
+            q = 1-p
+            n = (q+q*q)/(1+q+q*q)
+            h = q*(1-n)
+            x = (2-p)/(4-p)
+            e = 1-x/n
+            j = p*(n*e+h*(1-e)-(1-x)/2)/(h+(n-h)*p)
+            delta = lg(2/(2-p))
+            target = -lg(2*(1-q**3))
+            for w, cap in [(D('.0518'), D('.085780')), (lg(4/(4-p)), D('.086907'))]:
+                self.assertLess(w, delta*n)
+                self.assertLess(deficit(x)+delta*(x+n*(e-j))+w*j, cap)
+                self.assertLess(cap, target)
