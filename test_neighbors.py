@@ -111,8 +111,13 @@ class Neighbors(TestCase):
                 failure = Q**3/(2-P)**k
                 self.assertLess(failure/(1-rate)**(k-1), rate)
 
+        self.assertLess(4*P*single/three, 1)
+        for k in (1,2,3):
+            self.assertLess(Q**3/(2-P)**k/F(71,100)**(k-1),
+                            F(29 if k == 1 else 23,100))
+
     def test_vertex_payments(self):
-        rates = (0, F(21,100), F(21,100), F(115,1000))
+        rates = (0, F(23,100), F(21,100), F(115,1000))
         for k in range(4):
             for d in range(k+1):
                 for j in range(4-k):
