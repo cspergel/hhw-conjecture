@@ -22,7 +22,9 @@ The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent 
 
 [Grouped returns](GROUPS.md) handles repeated first-return groups of up to three and second-return groups of up to two in the distinct-singleton setting. Under the specified opening rates, the coefficient before exception costs is 0.0880436 per block. Mixed groups, other contacts and the availability of the openings remain unresolved. Section 6 gives a counterexample to extending the same payment to three simultaneous second returns.
 
-[Joint return accounting](JOINT.md) uses one price at both stages. Under its live-mask and opening assumptions it covers all nine mixtures of up to three returns. Section 7 also handles arbitrarily large pure second-return pools by inspecting groups of three and paying the entropy of the extra observations. The local coefficient remains 0.0880436 before exceptions. Larger first-return groups, third-member contacts and the prevalence of the opening pattern remain unresolved.
+[Joint return accounting](JOINT.md) uses one price at both stages. Under its live-mask and opening assumptions it covers all nine mixtures of up to three returns. Section 7 also handles arbitrarily large pure second-return pools by inspecting groups of three and paying the entropy of the extra observations. The local coefficient remains 0.0880436 before exceptions.
+
+[Four and five first returns](FIRST.md) extends that calculation to pure first-return queries through size five using a rational certificate for shared masks. Six disjoint triples can violate the local inequality. Larger groups, third-member contacts and the prevalence of the opening pattern remain unresolved.
 
 ## Earlier drafts
 
