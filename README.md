@@ -1,0 +1,25 @@
+# Hu–Hwang–Wang research notebook
+
+**Status: exploratory, unreviewed.** The full conjecture remains unresolved here. The [proof draft](DRAFT.md) investigates a candidate asymptotic bound of 11/4. Neither a priority claim nor a certified result is intended.
+
+For n items with exactly d defectives, M(d,n) is the minimum worst-case number of adaptive, noiseless OR tests needed to identify the defective set. The conjecture asks whether M(d,n) = n−1 for d < n ≤ 3d.
+
+## Reproduce the checks
+
+From this directory, using Python 3.10 or newer with no external packages, run
+
+```sh
+python -m unittest -v
+python counts.py
+```
+
+The tests check exact generating polynomials, rational bounds on logarithms, a small minimax oracle for isolated pairs, and the proposed local accounting. The block generator covers 57 labelled slot patterns (31,064 assignments including repeated isomorphism types). These are finite checks. They do not certify the general proof.
+
+## Review priorities
+
+1. Try to violate the charge or feasibility conditions when a negative test shrinks two intersecting constraints.
+2. Check whether the dynamic block decomposition can always be repaired with bounded changes.
+3. Check the passage from a tilted distribution to an exact count of defectives.
+4. Look for stronger prior results before assessing novelty.
+
+The original negative-answer rule for two members of the same triple failed the charge test. The draft uses a positive answer in this case. The failed inequality is preserved as a regression example.
