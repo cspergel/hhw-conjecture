@@ -10,9 +10,11 @@ Two follow-ups study these penalties. [Rolling contractions](ROLLING.md) allow c
 
 [Section 6](RESERVOIR.md#6-why-the-three-listed-payments-alone-fall-short) also gives a ceiling for just these three payments. Even with full pair credit and the hypothetical variable-spare local price on surviving triples, this score is below the golden-point requirement. Further progress needs a different payment or a change in the model.
 
-The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent tests. When the first two probes reuse the same exterior item, it gives 0.098435 per qualifying block before the stated retesting and disclosure penalties. This clears the local target for a restricted pattern. The note also reduces the near-balanced two-probe masks to shared or distinct singletons up to a negligible fraction. The distinct case is unresolved, and the frequency of these patterns in optimal trees is unknown.
+The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent tests. When the first two probes reuse the same exterior item, it gives 0.098435 per qualifying block before the stated retesting and disclosure penalties. This clears the local target for a restricted pattern. The note also reduces the near-balanced two-probe masks to shared or distinct singletons up to a negligible fraction. The frequency of these patterns in optimal trees is unknown.
 
 [Delayed disclosure and first returns](RETOUCH.md) gives a family where the original cut payments are vacuous. In a restricted shared-item protocol, a miss on a later query can instead expose an isolated pair. With twelve free items per retained pair and negligible losses the resulting local coefficient is 0.0878795. There is no proof that optimal trees satisfy those assumptions.
+
+[Distinct exterior masks](DISTINCT.md) gives a different route without free-item redistribution. For a single live first mask item excluded from the second mask, an average first-miss rate of at least 47% gives a local coefficient above 0.0880703 before losses. The estimate needs enough later queries assignable to individual blocks. The rolling version avoids a common cut but changes the tree being measured. Neither establishes a bound for arbitrary strategies.
 
 ## Earlier drafts
 
