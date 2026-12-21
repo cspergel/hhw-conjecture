@@ -68,6 +68,7 @@ def audit(n):
     return graphs, steps, extensions
 
 
+@lru_cache(None)
 def log_bound(factor, milli, weight=0):
     """Check log2(factor) + (b-2)*weight/25 >= milli/1000."""
     return factor**1000 >= F(2)**milli * (4*P)**(40*weight)
@@ -107,7 +108,7 @@ class Touch(TestCase):
         f5 = 2*P*f4+4*P*Q*three
         self.assertGreater(2*P+4*P*Q, 1)
         for f in (f2, f4, f5):
-            self.assertTrue(log_bound(f, 2, 16))
+            self.assertTrue(log_bound(f, 4, 16))
         self.assertTrue(log_bound(three, 0, 25))
         self.assertTrue(log_bound(4*(1-2*Q**3+Q**5), 20))
 
@@ -142,10 +143,10 @@ class Touch(TestCase):
         self.assertLess(F(11, 10)**5, 2)
 
     def test_small_mass(self):
-        for edges in states(5):
+        for edges in states(6):
             _, weight, _ = classify(edges)
-            num = sum(c*206**i*794**(5-i) for i, c in enumerate(polynomial(5, edges)))
-            factor = F(num*2**len(edges), 1000**5)
+            num = sum(c*206**i*794**(6-i) for i, c in enumerate(polynomial(6, edges)))
+            factor = F(num*2**len(edges), 1000**6)
             self.assertTrue(log_bound(factor, -2*isolated(edges), weight), edges)
 
 
