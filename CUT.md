@@ -35,7 +35,9 @@ Use the following components unless a surviving member is tested again between t
 | $E=A=1$ | Original triple |
 | First hit, second miss, $E=C=1$ | Pair on $u_1,u_3$ |
 
-Here mask notation denotes the OR result. In the last row $A=0$ and $u_2=0$. Choose the list using $Y$ alone, without inspecting latent component status. Include in $M$ the mask answers needed to certify the last two rows, for instance $E,A$ on double hits and $E,C$ on hit-miss-hit paths. Omit queries for components already disqualified by retouch or whose mask values are determined by $Y$ on the exact family. For the latter, **include the implied outcomes as restrictions** to ensure the same identities before conditioning on the count.
+Here mask notation denotes the OR result. In the last row $A=0$ and $u_2=0$. Choose the list using $Y$ alone, without inspecting latent component status. Include in $M$ the mask answers needed to certify the last two rows, for instance $E,A$ on double hits and $E,C$ on hit-miss-hit paths. Omit queries for components already disqualified by retouch. Keep the indicated mask answers in $M$ even when determined by $Y$ on the exact family. They then contribute zero conditional entropy under $P$. Under $Q$ always condition on their actual outcomes, even if not implied there. More precisely, the original $Q$ in $D$ remains fixed. The conditional reference in a cell is $Q(\cdot\mid Y,M)$, and
+$D=D(P_{Y,M}\Vert Q_{Y,M})+\mathbb E_P D(P(\cdot\mid Y,M)\Vert Q(\cdot\mid Y,M)).$
+The marginal term pays for any change of reference caused by an exact-layer implication. Only clauses redundant on the resulting reference support can now be removed.
 
 These auxiliary queries cannot couple retained components. Their pools are exterior to their own triple and were actually included in the real queries on the indicated paths. A later pool touching an earlier surviving member would disqualify it. An earlier pool touching a later triple would preclude first touch. The positive answers rendered automatic by positive masks can now be dropped. The remaining designated components are isolated.
 
@@ -50,22 +52,22 @@ In particular, a common cut after disclosure and before retouch has no such pena
 
 ## 3. Third-probe calculation
 
-Use $n,h$ from REUSE and put
+Write $\nu$ for the single-position miss probability called $n$ in REUSE, so $\nu=(q+q^2)/(1+q+q^2)$ and $h=q(1-\nu)$. Put
 
 $$m=\frac{q^2}{1+q+q^2},\qquad v=\frac p{2-p},\qquad b=(1-x)/2.$$
 
 For now work under a reference history with untouched triple. Write $U,V,G$ for the indicators of first miss, hit-miss, hit-miss-miss. Write $e,j,l,z,r$ for the probabilities of $E$, $EA$, $E\bar A$, $E\bar A C$, $\bar E\bar A C$ respectively. Thus $l=e-j$. From direct conditioning,
 
 $$
-e=1-\mathbb E U/n,\qquad
-q\mathbb E V-\mathbb E G=(qn-m)l+mz+qhr.
+e=1-\mathbb E U/\nu,\qquad
+q\mathbb E V-\mathbb E G=(q\nu-m)l+mz+qhr.
 $$
 
 If a live representative of $E$ lies outside $A$, then $r\le qz/p$. Indeed fix $A=0$ and $C=1$ when this has positive probability. The representative is not deleted by the miss, and the hit adds an increasing constraint. Its conditional chance of being one remains at least $p$. The two-mask calculation also gives
 
-$$j\ge \frac{p[ne+h(1-e)-\mathbb E V]}{h+(n-h)p}.$$
+$$j\ge \frac{p[\nu e+h(1-e)-\mathbb E V]}{h+(\nu-h)p}.$$
 
-Thus $z$ is at least $[q\mathbb E V-\mathbb E G-(qn-m)(e-j)]/(m+q^2h/p)$. The sign $qn-m>0$ permits replacing $j$ by its lower bound. The probabilities of a double in the first and third rows of the table are $v\mathbb E U$ and $vnz$. The triple event has probability $j$. If instead the surviving $E$ pool is contained in $A$, then $j=e$ exactly, and the first row and triple alone suffice.
+Thus $z$ is at least $[q\mathbb E V-\mathbb E G-(q\nu-m)(e-j)]/(m+q^2h/p)$. The sign $q\nu-m>0$ permits replacing $j$ by its lower bound. The probabilities of a double in the first and third rows of the table are $v\mathbb E U$ and $v\nu z$. The triple event has probability $j$. If instead the surviving $E$ pool is contained in $A$, then $j=e$ exactly, and the first row and triple alone suffice.
 
 **Transfer to the true law.** In each of the two pool classes the resulting comparison is linear in expectations of bounded observations. Apply the sparse inspection proof of REUSE to each class separately, defined at real block entry after removing known zeros. For clarity the changes are as follows.
 
@@ -76,11 +78,11 @@ Thus $z$ is at least $[q\mathbb E V-\mathbb E G-(qn-m)(e-j)]/(m+q^2h/p)$. The si
 Consequently use the following constants in the summed linear bounds, with total error $o(T)$, even if one pool class is rare.
 
 $$
-e_0=1-x/n,\quad j_0=\frac{p[ne_0+h(1-e_0)-b]}{h+(n-h)p},\quad
-z_0=\frac{(q-1/2)b-(qn-m)(e_0-j_0)}{m+q^2h/p}.
+e_0=1-x/\nu,\quad j_0=\frac{p[\nu e_0+h(1-e_0)-b]}{h+(\nu-h)p},\quad
+z_0=\frac{(q-1/2)b-(q\nu-m)(e_0-j_0)}{m+q^2h/p}.
 $$
 
-Here $j_0>0.060018$ and $nz_0>0.0217454$. In the noncontained class the expected contribution per block before losses is bounded below in aggregate by $vx+.038j_0+vnz_0$. In the contained class it is at least $vx+.038e_0$. Subtract at most one per discarded component. Finally $\mathbb E\ell-H(Y)$ sums the conditional binary entropy deficits of actual tests, giving at least $(1-H_2(x))T-o(T)$ from first probes alone. Adding this to the smaller of the two contributions proves (2).
+Here $j_0>0.060018$ and $\nu z_0>0.0217454$. In the noncontained class the expected contribution per block before losses is bounded below in aggregate by $vx+.038j_0+v\nu z_0$. In the contained class it is at least $vx+.038e_0$. Subtract at most one per discarded component. Finally $\mathbb E\ell-H(Y)$ sums the conditional binary entropy deficits of actual tests, giving at least $(1-H_2(x))T-o(T)$ from first probes alone. Adding this to the smaller of the two contributions proves (2).
 
 ## Limits
 
