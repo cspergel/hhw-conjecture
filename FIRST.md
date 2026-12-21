@@ -81,3 +81,32 @@ $$ f(y)+6by+G-6a\simeq-.0103385142.$$
 This violates a universal conditional-reference payment at these prices. The independent construction does not establish that the specified near-balanced opening process often reaches this law. In particular it supplies no counterexample to Hu–Hwang–Wang.
 
 A proof for arbitrary trees would still have to handle exceptional contacts, justify the supply and quality of openings or replace them, and control finite losses at the endpoint.
+
+## 5. Seven can fail even with the prescribed opening rates
+
+Consider an arbitrary adaptive prefix, without any optimality requirement. Use independent positive triples and independent exterior singleton masks of respective pre-opening probabilities
+$$
+e_1=1-x/\nu,\quad
+e_2=1-\frac{1-x}{2(e_1\nu+(1-e_1)qg)},\qquad x=(2-p)/(4-p).
+$$
+These are approximately .200559 and .312164. The first miss has probability $x$. The probability of first hit and second miss is $(1-e_2)(e_1\nu+(1-e_1)qg)=(1-x)/2$. Indeed when the first mask is off and the second member is zero, a first hit requires the first member to be one.
+
+Let $H=(1-x)/2$ be double-hit probability. On a double hit, the probabilities of first member zero and of both members zero are respectively
+$$
+s=e_1(e_2\nu+(1-e_2)qg)/H,\qquad J=e_1e_2 m/H.
+$$
+Batch double hits in groups of $k$ and query the first members together. The local surplus is
+$$f(s^k)+kb s^k +k\lambda J(1-s^{k-1})-ka.$$
+It is about $+.123455$ at six and $-.014836$ at seven. Thus balancing fixes the particular six-block example in §4 but cannot guarantee the inequality at all sizes.
+
+### Realizing the probabilities in the OR model
+
+For each desired mask probability $e_i$ use a separate Bernoulli-$p$ mask $B$ and $L$ independent auxiliary bits. Condition on $B\lor U$, where $U$ is an increasing event of probability approaching $p(1-e_i)/(qe_i)$. This target lies in $(0,1)$. Use a threshold on the binary integer formed by the auxiliary bits. Consecutive tail probabilities differ by at most $q^L$. The conditional mask probability is $p/(p+q\Pr(U))$. Every such event can be imposed by positive OR answers. For each maximal false vector of $U$, impose the clause containing $B$ and all positions zero in that vector. The resulting constraints involve no triple members. This construction concerns a feasible history and gives no lower bound on its reach probability.
+
+For $T$ blocks take $L=\lceil\log_2 T\rceil$ and let $m_0=O(T\log T)$ count all these items including triples. Append $R=T^4$ unconstrained Bernoulli-$p$ positions. Impose total count $\lfloor pR\rfloor$. For every block assignment of weight $j\le m_0$ the count reweights it by
+$$\Pr(\mathrm{Bin}(R,p)=\lfloor pR\rfloor-j).$$
+Relative to $j=0$ the ratio is uniformly $1+o(1)$, by multiplying at most $m_0$ adjacent ratios each $1+O((m_0+1)/R)$. This multiplicative estimate survives conditioning on any feasible block-only history. The divergence cost of the count is $O(\log R)=o(T)$ by the central binomial mass estimate. The exact-count law is uniform on the feasible layer.
+
+Open all blocks, then group the double hits in order. Under the conditional product reference the expected number of complete groups of seven is $HT/7+o(T)$, and the uniform likelihood ratio preserves that estimate on the layer. Revealing earlier groups does not alter the product law of the remaining groups given the opening outcomes. Thus the negative local surplus can recur linearly often in this constructed prefix.
+
+**Scope.** The reservoir puts this example far from the original $n=3d$ boundary. Neither the conditioning history nor the chosen prefix has been shown optimal. Other tests could pay for the loss. The obstruction is to deducing the per-query inequality from balance, live masks and small divergence alone.
