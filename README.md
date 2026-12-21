@@ -44,7 +44,7 @@ The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent 
 
 [Replaying multiple positive tests](REPLAY.md) removes the four-item second query, leaving two normalized second-query shapes and 14 third-query types. It also gives an arbitrary-depth certificate and a sharp barrier for counting disjoint triples. The earlier THREE menu is superseded.
 
-[First-touch labeling](PACKETS.md) gives a lower bound for simultaneous positive triples near 1.270715 defectives per triple. It excludes the long disjoint-triple counterpolicy from REPLAY, including arbitrary continuation tests. [Forcing returns](BALANCE.md) applies it to a rolling minimax adversary with arbitrary free query sizes. Early and frequent returns are unresolved. Both arguments are unreviewed.
+[First-touch labeling](PACKETS.md) gives a lower bound for simultaneous positive triples near 1.270715 defectives per triple. It excludes the long disjoint-triple counterpolicy from REPLAY, including arbitrary continuation tests. [Forcing returns](BALANCE.md) applies it to a rolling minimax adversary with arbitrary free query sizes. [Which revisits are forced?](REVISITS.md) handles the first link between two ordinary triples, visits to shared centers and several other return types. It leaves a quantitative alternative between fallback moves and surviving triple-plus-pair components. All three arguments are unreviewed.
 
 ## Earlier drafts
 
