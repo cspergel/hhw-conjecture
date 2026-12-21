@@ -42,6 +42,8 @@ The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent 
 
 [After two positive answers](THREE.md) keeps one triple intact in the prefix bound. In every normalized opening the third query takes at most one item from each earlier pool. The draft lists 27 remaining third-query types and restrictions on the fourth query.
 
+[Replaying multiple positive tests](REPLAY.md) removes the four-item second query, leaving two normalized second-query shapes and 14 third-query types. It also gives an arbitrary-depth certificate and a sharp barrier for counting disjoint triples. The earlier THREE menu is superseded.
+
 ## Earlier drafts
 
 The [square-root weight draft](WEIGHTS.md) proposes 2.922 for sufficiently large d. It gives a weighted decision-tree lemma and matching estimate. The [first-contact argument](TOUCH.md) proposes 2.917 for sufficiently large d. It uses a reference probability law on the decision tree to handle isolated triples. The [path-weight draft](PATHS.md) proposes a bound of 2.901 for sufficiently large d. It changes one move and uses the coupling and stopping argument from the preceding draft. The [pair and triple draft](CHAINS.md) targets 2.836 for sufficiently large d. It gives an adversary and coupling lemma. The [earlier argument](SHARP.md) targets all fixed ratios below approximately 2.801217 for sufficiently large d. Read it with the adversary and stopping proof in the [initial 11/4 draft](DRAFT.md). Neither a priority claim nor a certified result is intended.
