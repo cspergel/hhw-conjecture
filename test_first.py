@@ -133,6 +133,38 @@ class FirstTests(unittest.TestCase):
             e = math.floor(10000*(1+u*v-k*F(22146, 100000)-F(14, 10000)))
             self.assertLess((10**6+x)**10000, 10**60000 * 2**e)
 
+    def test_balanced_blocks(self):
+        p = (3-math.sqrt(5))/4
+        q = 1-p
+        nu = (q+q*q)/(1+q+q*q)
+        x = (2-p)/(4-p)
+        e = 1-x/nu
+        o = 1-(1-x)/(2*(e*nu+(1-e)*q*(1-nu)))
+        mass = first = second = miss = both = 0
+        for bits in itertools.product((0, 1), repeat=5):
+            i, j, z, left, right = bits
+            if not (i or j or z):
+                continue
+            weight = math.prod(prob if bit else 1-prob
+                               for bit, prob in zip(bits, (p, p, p, e, o)))
+            mass += weight
+            if not (i or left):
+                first += weight
+            elif not (j or right):
+                second += weight
+            else:
+                miss += weight*(not i)
+                both += weight*(not (i or j))
+        self.assertAlmostEqual(first/mass, x)
+        self.assertAlmostEqual(second/(mass-first), .5)
+        hits = mass-first-second
+        b = 1-math.log2(1+2**-1.215)
+        for k, expected in [(6, .1234547166), (7, -.0148357349)]:
+            y = (miss/hits)**k
+            f = 1+y*math.log2(y)+(1-y)*math.log2(1-y)
+            gain = k*1.215*both/hits*(1-(miss/hits)**(k-1))
+            self.assertAlmostEqual(f+k*b*y+gain-k*.22146, expected, places=9)
+
     def test_six_independent(self):
         # Enumerate one block directly, without the flip bounds.
         p = (3-math.sqrt(5))/4
