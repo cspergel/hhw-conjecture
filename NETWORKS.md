@@ -9,7 +9,7 @@ for $n$ distinct bits. The reserve $bu$ must be supplied by the preceding argume
 
 **Bounds.** $S_{1/4}\ge .0719t$ for all these networks, including $u=0$ where no reserve is needed. At $b=1/6$ the following sharper description holds. Form the graph of triples incident to links, with only the genuine two-triple links as edges. Every connected component of $v\ge2$ vertices contributes at least
 $$.0208v+.0715(2e-2v)$$
-where $e$ is its edge count. In particular all components containing a cycle, and all trees of size at least seven, have positive lower bounds. The only possible deficits in this accounting are trees of at most six vertices, including a single triple with three dangling links. Contributions include any attached link-free leaves specified below.
+where $e$ is its edge count. In particular all components containing a cycle, and all trees of size at least seven, have positive lower bounds. The only possible deficits in this accounting are trees of at most six vertices, including a single triple with three dangling links. Section 4 narrows this to seven shapes on at most five vertices, with every position linked. Contributions include any attached link-free leaves specified below.
 
 ## 1. Separating direct overlaps
 
@@ -52,3 +52,13 @@ $$2k+\log_2 Z-O(n^{2/3}\log(n+1)).$$
 Indeed $\Pr(X\le\lceil m\rceil)\ge1/(n+1)$ by the mean and nonnegativity. The conditional coupling of [CHAINS §3](CHAINS.md) bounds the Doob increments for exposing the bits by one. Thus the tail below $m-n^{2/3}$ has probability at most $\exp(-n^{1/3}/2)$ by Azuma. Some layer $i$ in the intervening window has inverse-polynomial mass and at least $Z4^i/\mathrm{poly}(n)$ assignments. Add $k-i$ ones arbitrarily, preserving every positive clause. Multiplicity is at most $\binom n{k-i}$, proving the bound. In particular the terminal height at this count plus the stated reserve is at least $2k+n/3-t-l+S_b-o(n)$.
 
 This argument does not justify moving the target count below the mean or using a mean calculated after splitting. Disjoint ordinary triples can be treated separately by PACKETS when their count is appropriately aligned. The unresolved work is to control networks created by arbitrary adaptive queries, including chains of intersecting pair constraints and the cost of loose endpoints.
+
+## 4. Reducing the exceptions at reserve 1/6
+
+Use the same degree order and first consider a tree with $v\ge2$. The linear estimate of §2 gives $.0208v-.143$. If a center has $d<3$ and genuine degree one, its contribution including leaves is above $.072$, replacing the linear estimate $-.0507$. Even $v=2$ is then positive. If a center has $d=2$ and genuine degree two, it contributes above $.0827$ instead of $.0208$, sufficient for $v\ge4$. The only smaller case still needing this improvement is a three-vertex path with degree-three ends and degree-two middle. When inserting the middle the preceding set consists of degree-three centers, so use $.885$ instead of $.8$ in its denominator. Its contribution exceeds $.16$, which suffices.
+
+It remains to examine trees where $d=3$ everywhere. At six vertices, the maximum degree is three. The possible shapes are the path, one branching vertex with arm lengths $(1,1,3)$ or $(1,2,2)$, or two adjacent branching vertices each with two leaves. This follows by summing degrees. Conditional on the links being hit, the probability all centers succeed is exactly
+$$\sum_{I\text{ independent}}(-64/729)^{|I|}.$$
+This is inclusion-exclusion since adjacent failures are impossible and nonadjacent failures use disjoint links. For all four shapes the resulting surplus exceeds $.00352$, checked by summing the 64 subset terms in rational arithmetic before taking logarithms.
+
+Thus the outstanding shapes for this reserve are the paths on one through five vertices, the four-vertex star, and the five-vertex tree with arm lengths $(1,1,2)$. Each has every unused port filled by a dangling link. This list concerns the stated terminal estimate only. It says nothing about how many copies a tester can produce.
