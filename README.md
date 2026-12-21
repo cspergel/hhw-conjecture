@@ -4,7 +4,7 @@
 
 The [neighbor argument](NEIGHBORS.md) targets 2.939 for sufficiently large d. Section 6 exhibits a 27-item obstruction to reaching 2.94 with the same two parameter inequalities. Section 7 describes independent finite attacks on the weighted lemma.
 
-The [reuse note](REUSE.md) derives a lower bound of about 6% on simultaneous mask hits for a specific sequence of nearly balanced two-test blocks, allowing adaptive item reuse under the stated entropy hypothesis. The conversion to an extra depth charge remains open.
+The [reuse note](REUSE.md) derives a lower bound of about 6% on simultaneous mask hits for a specific sequence of nearly balanced two-test blocks, allowing adaptive item reuse under the stated entropy hypothesis. The [three-probe note](CUT.md) converts this to a conditional depth bound at a common cut, with explicit penalties for hidden masks and items tested again before that cut. No unrestricted gain is established.
 
 ## Earlier drafts
 
