@@ -75,7 +75,7 @@ $$e+\log_2\Pr(E)+\lambda W+0.007I\ge0.$$
 
 A detached path of length 2, 4 or 5 has score at least 0.014 even at weight $5/8$. The positive recurrence with coefficient sum above one extends this to all lengths at least four. Detached length-three components have weight one and nonnegative score. Attached length-three arms remain on one triple.
 
-At a triple, $j$ is its total load, $l$ the number of fixed arms and $k$ the number of long arms. Define types $B=(j,l)=(2,0)$ or $(3,2)$ and $C=(2,1)$. For $j\ge1$ the rational checks give
+At a triple, $j$ is its total load, $l$ the number of fixed arms and $k$ the number of long arms. Define types $B=(j,l)=(2,0)$ or $(3,2)$ and $C=(2,1)$. The following comparison is only for $1\le j\le3$, $0\le k\le l\le j$ and $l\ge2$ if $j=3$. Indeed $j\le l+\lceil(3-l)/2\rceil$ by balanced orientation. The inequality need not hold at $(j,l)=(3,0),(3,1)$. On the stated domain the rational checks give
 
 $$\log_2 A_{jk}+(5/8)\lambda l\ge
 0.084(3-2j+l)-0.044 {\bf1}_B+0.044 {\bf1}_C+0.007k.$$
