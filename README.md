@@ -1,6 +1,10 @@
 # Hu–Hwang–Wang research notebook
 
-**Status: exploratory, unreviewed.** The full conjecture remains unresolved here. The [square-root weight draft](WEIGHTS.md) proposes 2.922 for sufficiently large d. It gives a new weighted decision-tree lemma and matching estimate. The [first-contact argument](TOUCH.md) proposes 2.917 for sufficiently large d. It uses a reference probability law on the decision tree to handle isolated triples. The [path-weight draft](PATHS.md) proposes a bound of 2.901 for sufficiently large d. It changes one move and uses the coupling and stopping argument from the preceding draft. The [pair and triple draft](CHAINS.md) targets 2.836 for sufficiently large d. It gives a new adversary and coupling lemma. The [earlier argument](SHARP.md) targets all fixed ratios below approximately 2.801217 for sufficiently large d. Read it with the adversary and stopping proof in the [initial 11/4 draft](DRAFT.md). Neither a priority claim nor a certified result is intended.
+**Status: exploratory, unreviewed.** The full conjecture remains unresolved here. The [neighbor argument](NEIGHBORS.md) targets 2.939 for sufficiently large d. Section 6 exhibits a 27-item obstruction to reaching 2.94 with the same two parameter inequalities. Section 7 describes independent finite attacks on the weighted lemma.
+
+## Earlier drafts
+
+The [square-root weight draft](WEIGHTS.md) proposes 2.922 for sufficiently large d. It gives a new weighted decision-tree lemma and matching estimate. The [first-contact argument](TOUCH.md) proposes 2.917 for sufficiently large d. It uses a reference probability law on the decision tree to handle isolated triples. The [path-weight draft](PATHS.md) proposes a bound of 2.901 for sufficiently large d. It changes one move and uses the coupling and stopping argument from the preceding draft. The [pair and triple draft](CHAINS.md) targets 2.836 for sufficiently large d. It gives a new adversary and coupling lemma. The [earlier argument](SHARP.md) targets all fixed ratios below approximately 2.801217 for sufficiently large d. Read it with the adversary and stopping proof in the [initial 11/4 draft](DRAFT.md). Neither a priority claim nor a certified result is intended.
 
 For n items with exactly d defectives, M(d,n) is the minimum worst-case number of adaptive, noiseless OR tests needed to identify the defective set. The conjecture asks whether M(d,n) = n−1 for d < n ≤ 3d.
 
@@ -17,16 +21,18 @@ python test_chains.py
 python test_paths.py
 python test_touch.py
 python test_weights.py
+python test_redteam.py
+python test_neighbors.py
 ```
 
 The tests check exact generating polynomials, rational bounds on logarithms, a small minimax oracle for isolated pairs, and the proposed local accounting. The block generator covers 57 labelled slot patterns (31,064 assignments including repeated isomorphism types). The path audit covers 2,044,488 moves on 15,703 six-vertex configurations (2,160 extensions). The pair and triple audit covers 15,703 six-vertex configurations and 2,046,648 local moves. The earlier triple-only audit covers 816 labelled hypergraphs on six vertices and 115,676 move choices. It checks charges and degrees independently of fixed-count feasibility. These are finite checks. They do not certify the general proof.
 
 ## Review priorities
 
-Start with sections 1 and 4 of WEIGHTS.md. Check the seven-mark subquery, isolated pair contraction and matching repair. The KL argument in TOUCH is superseded.
+Start with sections 3–4 of NEIGHBORS.md and section 1 of WEIGHTS.md. Check the neighbor recursion, seven-mark subquery and isolated pair contraction. The latest draft does not require the directed matching repair or the KL argument.
 
 1. Check the weight changes when removing clauses breaks long paths or opens cycles.
-2. Audit the orientation argument in PATHS and the conditional coupling in CHAINS.
+2. Audit the conditional coupling in CHAINS and the degree-one neighbors in NEIGHBORS.
 3. Check the passage from a tilted distribution to an exact count of defectives.
 4. Look for stronger prior results before assessing novelty.
 
