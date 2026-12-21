@@ -14,6 +14,8 @@ The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent 
 
 [Delayed disclosure and first returns](RETOUCH.md) gives a family where the original cut payments are vacuous. In a restricted shared-item protocol, a miss on a later query can instead expose an isolated pair. With twelve free items per retained pair and negligible losses the resulting local coefficient is 0.0878795. There is no proof that optimal trees satisfy those assumptions.
 
+[Pooled tests](POOLS.md) explains how one large query defeats the raw first-return rule and gives a revised argument. It charges for private observations and preserves components skipped after a hit. Triples still waiting at the cut can still lose their credit.
+
 [Distinct exterior masks](DISTINCT.md) gives a different route without free-item redistribution. For a single live first mask item excluded from the second mask, an average first-miss rate of at least 47% gives a local coefficient above 0.0880703 before losses. The estimate needs enough later queries assignable to individual blocks. The rolling version avoids a common cut but changes the tree being measured. Neither establishes a bound for arbitrary strategies.
 
 ## Earlier drafts
