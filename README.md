@@ -48,7 +48,7 @@ The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent 
 
 [Center-first tests](CENTERS.md) strengthen that tradeoff, adding two triangle reductions and a conditional way to cover the four-item deficit. [Large networks](NETWORKS.md) gives a separate terminal estimate for arbitrary-size networks with disjoint pair links and controlled overlaps. The reserve and count requirements are explicit. Neither draft closes the general adaptive case.
 
-[Recursive tree payments](TREES.md) addresses all seven small tree shapes at the original Gibbs mean, conditional on the one-sixth reserve. [Wing-first tests](WINGS.md) changes the rolling strategy and handles unpadded fresh contacts, leaving sparse padded queries and fallback moves. [Finite plateau](PLATEAU.md) excludes the offset-six plateau through row 12 in the first-failure setting. These are unreviewed arguments with distinct hypotheses. No global reduction linking them is claimed.
+[Recursive tree payments](TREES.md) addresses all seven small tree shapes at the original Gibbs mean, conditional on the one-sixth reserve. [Wing-first tests](WINGS.md) changes the rolling strategy and handles unpadded fresh contacts, leaving sparse padded queries and fallback moves. [Finite plateau](PLATEAU.md) excludes the offset-six plateau through row 12 in the first-failure setting. These are unreviewed arguments with distinct hypotheses. [Rolling link networks](BRIDGE.md) now combines the wing argument and a terminal network bound for disjoint triple vertices with evolving links. It accounts for exposed endpoints and the count shift. Padded tests and other fallback moves remain open.
 
 ## Earlier drafts
 
