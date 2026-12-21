@@ -1,10 +1,12 @@
 # Hu–Hwang–Wang research notebook
 
-**Status: exploratory, unreviewed.** The full conjecture remains unresolved here. The [neighbor argument](NEIGHBORS.md) targets 2.939 for sufficiently large d. Section 6 exhibits a 27-item obstruction to reaching 2.94 with the same two parameter inequalities. Section 7 describes independent finite attacks on the weighted lemma.
+**Status: exploratory, unreviewed.** The full conjecture remains unresolved here. [Wu and Peng’s December 12 manuscript](https://github.com/zxcipo753/hu-hwang-wang-group-testing-bound-157-57/blob/8a584249f9492c7b6376982314318b81758edd27/main.tex) claims every fixed ratio below 2.984575189282555… for sufficiently large d, exceeding the targets here. [Earlier weighted Kraft work](https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md) also predates these notes. See [the audit](AUDIT.md) for reproduction details, the scope of the local ceilings, and limits on realizing their mask example.
+
+The [neighbor argument](NEIGHBORS.md) targets 2.939 for sufficiently large d. Section 6 exhibits a 27-item obstruction to reaching 2.94 with the same two parameter inequalities. Section 7 describes independent finite attacks on the weighted lemma.
 
 ## Earlier drafts
 
-The [square-root weight draft](WEIGHTS.md) proposes 2.922 for sufficiently large d. It gives a new weighted decision-tree lemma and matching estimate. The [first-contact argument](TOUCH.md) proposes 2.917 for sufficiently large d. It uses a reference probability law on the decision tree to handle isolated triples. The [path-weight draft](PATHS.md) proposes a bound of 2.901 for sufficiently large d. It changes one move and uses the coupling and stopping argument from the preceding draft. The [pair and triple draft](CHAINS.md) targets 2.836 for sufficiently large d. It gives a new adversary and coupling lemma. The [earlier argument](SHARP.md) targets all fixed ratios below approximately 2.801217 for sufficiently large d. Read it with the adversary and stopping proof in the [initial 11/4 draft](DRAFT.md). Neither a priority claim nor a certified result is intended.
+The [square-root weight draft](WEIGHTS.md) proposes 2.922 for sufficiently large d. It gives a weighted decision-tree lemma and matching estimate. The [first-contact argument](TOUCH.md) proposes 2.917 for sufficiently large d. It uses a reference probability law on the decision tree to handle isolated triples. The [path-weight draft](PATHS.md) proposes a bound of 2.901 for sufficiently large d. It changes one move and uses the coupling and stopping argument from the preceding draft. The [pair and triple draft](CHAINS.md) targets 2.836 for sufficiently large d. It gives an adversary and coupling lemma. The [earlier argument](SHARP.md) targets all fixed ratios below approximately 2.801217 for sufficiently large d. Read it with the adversary and stopping proof in the [initial 11/4 draft](DRAFT.md). Neither a priority claim nor a certified result is intended.
 
 For n items with exactly d defectives, M(d,n) is the minimum worst-case number of adaptive, noiseless OR tests needed to identify the defective set. The conjecture asks whether M(d,n) = n−1 for d < n ≤ 3d.
 
@@ -34,6 +36,6 @@ Start with sections 3–4 of NEIGHBORS.md and section 1 of WEIGHTS.md. Check the
 1. Check the weight changes when removing clauses breaks long paths or opens cycles.
 2. Audit the conditional coupling in CHAINS and the degree-one neighbors in NEIGHBORS.
 3. Check the passage from a tilted distribution to an exact count of defectives.
-4. Look for stronger prior results before assessing novelty.
+4. Determine how exterior item reuse affects the entropy bound in AUDIT.md.
 
 The original negative-answer rule for two members of the same triple failed the charge test. The draft uses a positive answer in this case. The failed inequality is preserved as a regression example.
