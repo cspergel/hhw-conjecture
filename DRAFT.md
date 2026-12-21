@@ -53,21 +53,21 @@ $$\mu-n/4\le (3/4)(m+s+u)\le 4.5s+2.25u.$$
 
 ## 4. Stop with an exact-count buffer
 
-Use $b=N^{2/3}$. Stop first if $n-d\le 2$, otherwise when $d-\mu\le 2b$. Initially $\mu=N/4$ and $D-N/4\ge 5N/44$, so for sufficiently large $N$ the second condition is initially false.
+Use $B=N^{2/3}$. Stop first if $n-d\le 2$, otherwise when $d-\mu\le 2B$. Initially $\mu=N/4$ and $D-N/4\ge 5N/44$, so for sufficiently large $N$ the second condition is initially false.
 
 The following locality detail matters. Keep the old matching except for pairs destroyed by an edit, then greedily match free adjacent vertices. Each new match uses a newly freed vertex or a newly inserted adjacency, so only constantly many pairs change. The conflict graph has bounded degree and changes in only constantly many vertices and edges, since conflicts depend on distance at most two. Remove destroyed selections and one endpoint of each new conflict among surviving selections, then greedily add undominated vertices. Only vertices locally affected by these edits could have lost domination. Preserve the choice of common item on unchanged fixed pairs. Thus only constantly many bounded blocks, fixed items and free bits change, so $|\Delta\mu|=O(1)$ uniformly, independent of $N$.
 
-Before stopping, a configuration satisfying all triples exists of size at most $\mu<d-2b$. It can be padded to size $d$ in multiple ways. For a proposed step, discard the removed items from this small witness. Every surviving constraint is still satisfied except possibly a newly designated triple, or a former triple whose pair has been contracted. Contracted constraints are deleted, and one added defective suffices for a new triple. Thus the new state has a witness smaller than its required count for large $N$. There is room to pad since the step removes at most two goods. Lifting back through the reductions verifies feasibility of the chosen branch and each intermediate contraction. A nontrivial tree has a first test. Progress is finite since each step removes an item or increases the bounded triple count at fixed population.
+Before stopping, a configuration satisfying all triples exists of size at most $\mu<d-2B$. It can be padded to size $d$ in multiple ways. For a proposed step, discard the removed items from this small witness. Every surviving constraint is still satisfied except possibly a newly designated triple, or a former triple whose pair has been contracted. Contracted constraints are deleted, and one added defective suffices for a new triple. Thus the new state has a witness smaller than its required count for large $N$. There is room to pad since the step removes at most two goods. Lifting back through the reductions verifies feasibility of the chosen branch and each intermediate contraction. A nontrivial tree has a first test. Progress is finite since each step removes an item or increases the bounded triple count at fixed population.
 
 At the dense stop at least one good remains. Every assignment of one or two goods satisfies all triples. With one good, singleton queries are needed in the worst case. With two goods the same $n-1$ lower bound holds for $n\ge 4$ by the classical dense bound. For $n=3$ it follows from three possible assignments. The initial case $n=2,d=1$ also has depth one. The buffer prevents reaching $d=0$. Now $t\ge 2r+g_2/2+g_1\ge r+g$ suffices.
 
-At the other stop, the bounded edit estimate gives $b\le d-\mu\le 2b$ for large $N$. Under the conditional law the count $K$ is a sum of independent bounded block counts and free bits, so its variance is $O(N)$. Chebyshev gives conditional mass at least $1/2$ in $|K-\mu|\le b/2$. Some integer $j$ there has conditional probability at least $1/(2(N+1))$. In particular $0\le d-j\le 3b$.
+At the other stop, the bounded edit estimate gives $B\le d-\mu\le 2B$ for large $N$. Under the conditional law the count $K$ is a sum of independent bounded block counts and free bits, so its variance is $O(N)$. Chebyshev gives conditional mass at least $1/2$ in $|K-\mu|\le B/2$. Some integer $j$ there has conditional probability at least $1/(2(N+1))$. In particular $0\le d-j\le 3B$.
 
 Write $a=\log_2(4/3)$. Each size-$j$ assignment has original probability $2^{-2j-a(n-j)}$. Thus the log count of successful assignments of size $j$ is at least
 
 $$2j+a(n-j)+\log_2\Pr(E)-\log_2(2(N+1)).$$
 
-Pad each to $d$ by adding arbitrary good positions as defectives. This preserves $E$ by monotonicity. Any image has at most $\binom d{d-j}\le N^{3b}$ preimages. The log loss is $O(N^{2/3}\log N)=o(N)$. The binary leaf bound therefore gives
+Pad each to $d$ by adding arbitrary good positions as defectives. This preserves $E$ by monotonicity. Any image has at most $\binom d{d-j}\le N^{3B}$ preimages. The log loss is $O(N^{2/3}\log N)=o(N)$. The binary leaf bound therefore gives
 
 $$L\ge 2d+a(n-d)+\log_2\Pr(E)-o(N).$$
 
