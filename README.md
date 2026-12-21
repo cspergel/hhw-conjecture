@@ -4,6 +4,8 @@
 
 The [neighbor argument](NEIGHBORS.md) targets 2.939 for sufficiently large d. Section 6 exhibits a 27-item obstruction to reaching 2.94 with the same two parameter inequalities. Section 7 describes independent finite attacks on the weighted lemma.
 
+The [reuse note](REUSE.md) derives a lower bound of about 6% on simultaneous mask hits for a specific sequence of nearly balanced two-test blocks, allowing adaptive item reuse under the stated entropy hypothesis. The conversion to an extra depth charge remains open.
+
 ## Earlier drafts
 
 The [square-root weight draft](WEIGHTS.md) proposes 2.922 for sufficiently large d. It gives a weighted decision-tree lemma and matching estimate. The [first-contact argument](TOUCH.md) proposes 2.917 for sufficiently large d. It uses a reference probability law on the decision tree to handle isolated triples. The [path-weight draft](PATHS.md) proposes a bound of 2.901 for sufficiently large d. It changes one move and uses the coupling and stopping argument from the preceding draft. The [pair and triple draft](CHAINS.md) targets 2.836 for sufficiently large d. It gives an adversary and coupling lemma. The [earlier argument](SHARP.md) targets all fixed ratios below approximately 2.801217 for sufficiently large d. Read it with the adversary and stopping proof in the [initial 11/4 draft](DRAFT.md). Neither a priority claim nor a certified result is intended.
