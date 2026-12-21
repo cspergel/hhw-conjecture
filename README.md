@@ -24,7 +24,7 @@ The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent 
 
 [Joint return accounting](JOINT.md) uses one price at both stages. Under its live-mask and opening assumptions it covers all nine mixtures of up to three returns. Section 7 also handles arbitrarily large pure second-return pools by inspecting groups of three and paying the entropy of the extra observations. The local coefficient remains 0.0880436 before exceptions.
 
-[Four and five first returns](FIRST.md) extends that calculation to pure first-return queries through size five using a rational certificate for shared masks. Six disjoint triples can violate the local inequality. Larger groups, third-member contacts and the prevalence of the opening pattern remain unresolved.
+[Four and five first returns](FIRST.md) extends that calculation to pure first-return queries through size five using a rational certificate for shared masks. Six disjoint triples can violate the local inequality. Section 5 constructs repeated failures at seven even with asymptotically balanced openings in a feasible, possibly nonoptimal prefix. Larger groups, third-member contacts and the prevalence of the opening pattern remain unresolved.
 
 ## Earlier drafts
 
