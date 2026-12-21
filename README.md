@@ -38,6 +38,8 @@ The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent 
 
 [Fair auxiliary tests and an edge martingale](GATE.md) realizes the difficult seven-member mixture after near-balanced openings, with asymptotically fair intervening tests. In a product opening model the conditional reach has a sharp upper bound of about 2.75% for a fixed candidate before direct mask or member contacts. The construction starts from a preconditioned history.
 
+[Root analysis](ROOT.md) reduces a first counterexample to three normalized second-query shapes using Leu's equivalence. It gives an upper bound on long disjoint-hit paths and removes the prescribed rates from a conditional opening estimate. The linked-triple result in §IV is separate from that estimate.
+
 ## Earlier drafts
 
 The [square-root weight draft](WEIGHTS.md) proposes 2.922 for sufficiently large d. It gives a weighted decision-tree lemma and matching estimate. The [first-contact argument](TOUCH.md) proposes 2.917 for sufficiently large d. It uses a reference probability law on the decision tree to handle isolated triples. The [path-weight draft](PATHS.md) proposes a bound of 2.901 for sufficiently large d. It changes one move and uses the coupling and stopping argument from the preceding draft. The [pair and triple draft](CHAINS.md) targets 2.836 for sufficiently large d. It gives an adversary and coupling lemma. The [earlier argument](SHARP.md) targets all fixed ratios below approximately 2.801217 for sufficiently large d. Read it with the adversary and stopping proof in the [initial 11/4 draft](DRAFT.md). Neither a priority claim nor a certified result is intended.
