@@ -96,3 +96,24 @@ class Networks(TestCase):
             self.assertEqual(3-4+Q(f,3)+bank,Q(1,3))
             self.assertTrue(-1.06<mean-2-Q(f,3)<-.55)
         self.assertLess(1.06+.111,1.23)
+
+    def test_reduced_exceptions(self):
+        for d in [1,2]:
+            for j in range(4-d):
+                for u in range(d):
+                    base=(1+j)*score(d,j,u,1/6)
+                    self.assertGreater(base,.072 if d-u==1 else .0827)
+                    if d-u==2:
+                        p=float(fail(d,j))
+                        self.assertGreater(base+lg((1-p/.885**2)/(1-p/.8**2)),.16)
+        self.assertGreater(2*.0208-.143+.072+.0507,0)
+        self.assertGreater(4*.0208-.143+.0827-.0208,0)
+
+    def test_six_center_trees(self):
+        # Path, arms of lengths 1+1+3 and 1+2+2, two branching vertices.
+        for parent in [(0,1,2,3,4),(0,0,0,3,4),(0,0,0,2,3),(0,0,0,1,1)]:
+            edges=[(1<<i)|(1<<p) for i,p in enumerate(parent,1)]
+            prob=sum((-Q(64,729))**s.bit_count() for s in range(64)
+                     if not any(s&e==e for e in edges))
+            surplus=6*(3*lg(1.25)+1.5*lg(.72))+8*(.5*lg(.72)+lg(1.25)-1/6)+lg(prob)
+            self.assertGreater(surplus,.00352)
