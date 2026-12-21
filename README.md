@@ -30,6 +30,8 @@ The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent 
 
 [The entropy bound for large pools](PINNING.md) removes the independence assumption for sufficiently large pure first-return queries at an aggregate cost that vanishes as the size cutoff grows. It leaves intermediate widths unresolved. The explicit cutoff is very large.
 
+[Omitting positive answers from the comparison law](OMIT.md) gives an alternative aggregate rule for real nonopening queries touching at least 92 active registrations, including mixed and third-member contacts. It keeps the real answers and charges for the changed comparison law. The remaining exception counts and global endpoint are unresolved.
+
 ## Earlier drafts
 
 The [square-root weight draft](WEIGHTS.md) proposes 2.922 for sufficiently large d. It gives a weighted decision-tree lemma and matching estimate. The [first-contact argument](TOUCH.md) proposes 2.917 for sufficiently large d. It uses a reference probability law on the decision tree to handle isolated triples. The [path-weight draft](PATHS.md) proposes a bound of 2.901 for sufficiently large d. It changes one move and uses the coupling and stopping argument from the preceding draft. The [pair and triple draft](CHAINS.md) targets 2.836 for sufficiently large d. It gives an adversary and coupling lemma. The [earlier argument](SHARP.md) targets all fixed ratios below approximately 2.801217 for sufficiently large d. Read it with the adversary and stopping proof in the [initial 11/4 draft](DRAFT.md). Neither a priority claim nor a certified result is intended.
