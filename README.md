@@ -72,6 +72,8 @@ The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent 
 
 [TRANSFER](TRANSFER.md) proposes a first-reuse estimate allowing evidence from other tests to change a mask's probability. It also relates Jung's finite two-triple reduction to REPLAY and counts the next two decision families. Repeated examinations and high rolling fallback remain open. See [test_transfer.py](test_transfer.py).
 
+[CHOICE](CHOICE.md) gives a two-cover contraction, a conditional offset-five bound through eight defectives and exclusions for the fourth query at 26 items. Its separate comparison estimate allows arbitrarily many examinations before a source supplies one child. Multiple children and high fallback remain open. See [test_choice.py](test_choice.py).
+
 ## Earlier drafts
 
 The [square-root weight draft](WEIGHTS.md) proposes 2.922 for sufficiently large d. It gives a weighted decision-tree lemma and matching estimate. The [first-contact argument](TOUCH.md) proposes 2.917 for sufficiently large d. It uses a reference probability law on the decision tree to handle isolated triples. The [path-weight draft](PATHS.md) proposes a bound of 2.901 for sufficiently large d. It changes one move and uses the coupling and stopping argument from the preceding draft. The [pair and triple draft](CHAINS.md) targets 2.836 for sufficiently large d. It gives an adversary and coupling lemma. The [earlier argument](SHARP.md) targets all fixed ratios below approximately 2.801217 for sufficiently large d. Read it with the adversary and stopping proof in the [initial 11/4 draft](DRAFT.md). Neither a priority claim nor a certified result is intended.
