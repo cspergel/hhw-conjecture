@@ -62,6 +62,8 @@ The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent 
 
 [SHIELD](SHIELD.md) uses a ten-block wing–pendant distribution and protects the eighth discharge of each large M-only batch. A degree-specific reserve lowers the aggregate wing charge to .558 and increases the dangling-deletion allowance to .156. The conditional packing bound is .00542H. The earlier seven discharges may still supply padding. See [test_shield.py](test_shield.py).
 
+[LINEAGE](LINEAGE.md) proposes a structural restriction on chains of sparse misses. An ordinary sparse miss leaves clean residual positions. Before a later miss can charge one of them, an intervening positive observation must have touched it. The rule limits each such observation to four charges. Sources from outside these births and frequent small positive tests remain open. See [test_lineage.py](test_lineage.py).
+
 ## Earlier drafts
 
 The [square-root weight draft](WEIGHTS.md) proposes 2.922 for sufficiently large d. It gives a weighted decision-tree lemma and matching estimate. The [first-contact argument](TOUCH.md) proposes 2.917 for sufficiently large d. It uses a reference probability law on the decision tree to handle isolated triples. The [path-weight draft](PATHS.md) proposes a bound of 2.901 for sufficiently large d. It changes one move and uses the coupling and stopping argument from the preceding draft. The [pair and triple draft](CHAINS.md) targets 2.836 for sufficiently large d. It gives an adversary and coupling lemma. The [earlier argument](SHARP.md) targets all fixed ratios below approximately 2.801217 for sufficiently large d. Read it with the adversary and stopping proof in the [initial 11/4 draft](DRAFT.md). Neither a priority claim nor a certified result is intended.
