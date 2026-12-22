@@ -37,3 +37,23 @@ class Counts(TestCase):
     def test_reused_witness(self):
         self.assertEqual(split(MATCHING,{2,16,17}), (47629,60291))
         self.assertEqual(split(ADJACENT,{7,16,17}), (40797,60291))
+
+    def test_all_widths(self):
+        from itertools import product
+        from test_seventh import types, MATCH, PATH, count
+
+        # Before identifying symmetric cases, try every binary incidence vector.
+        for items, edges in [(MATCHING, MATCH), (ADJACENT, PATH)]:
+            observed = set()
+            for flags in product([False,True], repeat=6):
+                old = {items.index(letter) for letter, take in zip('ABCDEF',flags) if take}
+                for fresh in range(11):
+                    query = old | set(range(16,16+fresh))
+                    if not query:
+                        continue
+                    z,h = split(items,query)
+                    if max(z,h) <= 65536 and min(z,h) > 0:
+                        observed.add((len(query),z,h))
+            expected = {(w,count(8,m,a),count(8,n,b))
+                        for (w,_),(m,a),(n,b) in types(edges)}
+            self.assertEqual(observed,expected)
