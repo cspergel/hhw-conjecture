@@ -58,6 +58,8 @@ The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent 
 
 [SETTLEMENT](SETTLEMENT.md) replaces the pending groups in that comparison with immediate joint assignments. It proposes a shared rolling counter, charges at most .800 per remaining fallback, and raises the conditional disjoint-miss guarantee to .00486H when R is at most .0001H. Repeated fallbacks and the unprotected sources created by some assignments remain open. See [test_settlement.py](test_settlement.py).
 
+[QUEUE](QUEUE.md) proposes an aggregate .583 charge per wing fallback, down from .800, and defers the assignment of extra prepaid M patterns until eligible sparse attempts. For R at most .0001H the proposed packing guarantee becomes .00536H. The argument leaves repeated endpoint creation and later reuse of discharged patterns open. See [test_queue.py](test_queue.py).
+
 ## Earlier drafts
 
 The [square-root weight draft](WEIGHTS.md) proposes 2.922 for sufficiently large d. It gives a weighted decision-tree lemma and matching estimate. The [first-contact argument](TOUCH.md) proposes 2.917 for sufficiently large d. It uses a reference probability law on the decision tree to handle isolated triples. The [path-weight draft](PATHS.md) proposes a bound of 2.901 for sufficiently large d. It changes one move and uses the coupling and stopping argument from the preceding draft. The [pair and triple draft](CHAINS.md) targets 2.836 for sufficiently large d. It gives an adversary and coupling lemma. The [earlier argument](SHARP.md) targets all fixed ratios below approximately 2.801217 for sufficiently large d. Read it with the adversary and stopping proof in the [initial 11/4 draft](DRAFT.md). Neither a priority claim nor a certified result is intended.
