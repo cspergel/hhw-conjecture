@@ -52,6 +52,8 @@ The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent 
 
 [Old padding](MASKS.md) narrows the terminal losses to three sparse patterns using a public-history comparison. [Independent padding](CONTINUATIONS.md) handles these patterns when the extra items are still independent under the stated comparison law. Both are unreviewed. Dependent padding and earlier rolling fallback moves remain unresolved.
 
+[Sources of dependent padding](SOURCES.md) proposes a way to pay for arbitrary dependence on exterior items, and a disjointness condition for the remaining near-balanced misses. The condition applies to an auxiliary rolling experiment and does not imply independence. This argument is unreviewed.
+
 ## Earlier drafts
 
 The [square-root weight draft](WEIGHTS.md) proposes 2.922 for sufficiently large d. It gives a weighted decision-tree lemma and matching estimate. The [first-contact argument](TOUCH.md) proposes 2.917 for sufficiently large d. It uses a reference probability law on the decision tree to handle isolated triples. The [path-weight draft](PATHS.md) proposes a bound of 2.901 for sufficiently large d. It changes one move and uses the coupling and stopping argument from the preceding draft. The [pair and triple draft](CHAINS.md) targets 2.836 for sufficiently large d. It gives an adversary and coupling lemma. The [earlier argument](SHARP.md) targets all fixed ratios below approximately 2.801217 for sufficiently large d. Read it with the adversary and stopping proof in the [initial 11/4 draft](DRAFT.md). Neither a priority claim nor a certified result is intended.
