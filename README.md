@@ -68,6 +68,8 @@ The [disclosure note](DISCLOSURE.md) studies an additional cost from subsequent 
 
 [FOREST](FOREST.md) proposes a generation bound on the ancestry of sparse misses. For each fixed depth the expected tail contracts by a factor of .960 up to sublinear error. In the low-fallback regime this forces more than .00179H expected root misses using the separate aggregate valuation. The supply of new roots and high rolling fallback are unresolved. See [test_forest.py](test_forest.py).
 
+[RENEWAL](RENEWAL.md) counts both positive and negative attempts. It limits propagation through one child per hit block and repeated use of free descendants for wing attempts. Under low fallback the draft requires more than .00030H expected exceptions. Other reuse, posterior changes and high fallback remain open. See [test_renewal.py](test_renewal.py).
+
 ## Earlier drafts
 
 The [square-root weight draft](WEIGHTS.md) proposes 2.922 for sufficiently large d. It gives a weighted decision-tree lemma and matching estimate. The [first-contact argument](TOUCH.md) proposes 2.917 for sufficiently large d. It uses a reference probability law on the decision tree to handle isolated triples. The [path-weight draft](PATHS.md) proposes a bound of 2.901 for sufficiently large d. It changes one move and uses the coupling and stopping argument from the preceding draft. The [pair and triple draft](CHAINS.md) targets 2.836 for sufficiently large d. It gives an adversary and coupling lemma. The [earlier argument](SHARP.md) targets all fixed ratios below approximately 2.801217 for sufficiently large d. Read it with the adversary and stopping proof in the [initial 11/4 draft](DRAFT.md). Neither a priority claim nor a certified result is intended.
