@@ -8,6 +8,10 @@ items. The latter triple belongs to the triangle for 258 and the
 separate edge for 320. This also holds for any ordering of these
 eight hits with the same remaining budget.
 
+**Follow-up.** [EDGE_TEN](EDGE_TEN.md) excludes 258 on its hit.
+[EDGE_RETURN](EDGE_RETURN.md) reduces the miss on 320 to one
+smaller hit problem and constructs optimal trees for its sibling.
+
 Use the same masks and [checker](test_pair_seventh.js). For each
 of the two ninth triples take the miss. For each ensuing menu
 enumerate all queries up to equal membership columns and check
