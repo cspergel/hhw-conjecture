@@ -6,7 +6,8 @@ seventh types, consider AB1. After its hit, **the eighth test must
 take one member of an isolated triple and two fresh items**.
 After a further hit only four ninth types are left by the checks
 below. These are necessary conditions. Neither answer to the forced
-test is settled here.
+test is settled here. [EDGE_NINE](EDGE_NINE.md) then excludes
+both ninth triples, leaving only two ways to link an isolate.
 
 ## The triangle
 
