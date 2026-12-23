@@ -1,12 +1,12 @@
 # Hu–Hwang–Wang research notebook
 
-**December 23 research drafts.** After six positive triples with
-one intersection, [a fresh four-set is forced](EDGE_MISSES.md).
-[Seven exclusions](FRESH_SEVEN.md) leave at most ten eighth
-types on a hit. On either answer the eighth query must reuse
-a position. [Two contacts after a pendant opening](REUSE_PENDANT.md)
-bounds both wing and pendant returns under ordinary contact
-hypotheses. Both M(9,27) and the full conjecture remain open here.
+**December 23 research drafts.** [The sixth miss](SIXTH_MISS.md)
+excludes the overlapping (8,26) core under the earlier prefix
+reductions. The disjoint core remains open. The [six-hit tree](PAIR_TREE.md)
+identifies all 86,805 assignments in 17 tests and explains why
+the earlier miss matters. [Counting overlapping obligations](REUSE_OVERLAP.md)
+tightens the conditional ordinary return bound. Neither M(9,27)
+nor the full conjecture is proved here.
 
 **Status: exploratory, unreviewed.** The full conjecture remains unresolved here. [Wu and Peng’s December 12 manuscript](https://github.com/zxcipo753/hu-hwang-wang-group-testing-bound-157-57/blob/8a584249f9492c7b6376982314318b81758edd27/main.tex) claims every fixed ratio below 2.984575189282555… for sufficiently large d, exceeding the targets here. [Earlier weighted Kraft work](https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md) also predates these notes. See [the audit](AUDIT.md) for reproduction details, the scope of the local ceilings, and limits on realizing their mask example.
 

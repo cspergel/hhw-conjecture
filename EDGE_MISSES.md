@@ -1,7 +1,8 @@
 # A fresh four-set is forced at test seven
 
-**Follow-up.** [FRESH_SEVEN](FRESH_SEVEN.md) reduces the
-four-set hit list to at most ten eighth types.
+**Follow-ups.** [FRESH_SEVEN](FRESH_SEVEN.md) reduces the
+four-set hit list to ten candidates. [PAIR_TREE](PAIR_TREE.md)
+verifies a height-17 solution for this six-hit family.
 
 **Unreviewed computer-assisted research draft.** Under the earlier
 reductions in [EDGE_C2](EDGE_C2.md), consider six positive triples

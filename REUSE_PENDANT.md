@@ -1,5 +1,8 @@
 # Two contacts after a pendant opening
 
+**Follow-up.** [REUSE_OVERLAP](REUSE_OVERLAP.md) tightens the
+combined rate under an additional source flip assumption.
+
 **Unreviewed conditional research draft.** Continue
 [REUSE_GATE](REUSE_GATE.md). After a pendant opening, the first
 ordinary contact can leave substantial probability that the source

@@ -1,5 +1,9 @@
 # Every eighth test must reuse an item
 
+**Follow-up.** [PAIR_TREE](PAIR_TREE.md) verifies a solution using
+AC0 after the four-set hit. [SIXTH_MISS](SIXTH_MISS.md) excludes
+the overlapping core earlier.
+
 **Unreviewed computer-assisted research draft.** Assume the
 [seventh-test reduction](EDGE_MISSES.md) for the one-intersection
 triple family. After the forced fresh four-set hits, at most ten
