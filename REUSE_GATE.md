@@ -1,5 +1,8 @@
 # Limiting returns by the first ordinary contact
 
+**Follow-up.** [REUSE_PENDANT](REUSE_PENDANT.md) treats
+pendant openings and gives a simultaneous bound for both types.
+
 **Unreviewed conditional research draft.** This gives an upper
 bound on the number of returns after wing openings. It applies
 when the first relevant contact is itself an ordinary attempt.

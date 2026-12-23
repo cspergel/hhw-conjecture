@@ -1,5 +1,8 @@
 # A fresh four-set is forced at test seven
 
+**Follow-up.** [FRESH_SEVEN](FRESH_SEVEN.md) reduces the
+four-set hit list to at most ten eighth types.
+
 **Unreviewed computer-assisted research draft.** Under the earlier
 reductions in [EDGE_C2](EDGE_C2.md), consider six positive triples
 on (8,26) with a single intersection and 17 tests left. The A2

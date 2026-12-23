@@ -38,3 +38,11 @@ class Seventh(TestCase):
             self.assertEqual(word + str((q >> 21).bit_count()), label)
             miss = count(26-q.bit_count(), 8, [x & ~q for x in rows])
             self.assertTrue(47250-32768 <= miss <= 32768)
+
+    def test_seven_exclusions(self):
+        rows = root + (1966080,)
+        for q, expected in [(-65011712, 22140), (-3, 23922), (-2097161, 23274),
+                            (11, 27054), (131081, 28377), (288, 28830),
+                            (2228256, 29214), (2097155, 27054)]:
+            miss = count(26-abs(q).bit_count(), 8, [x & ~abs(q) for x in rows])
+            self.assertEqual(miss if q < 0 else 47250-miss, expected)
