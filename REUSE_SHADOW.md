@@ -14,6 +14,11 @@ ordinary tests using only known padding in the enlarged record and
 a fresh recipient cost **zero**. This gives a conditional route to
 counting exceptions. It does not establish a global HHW bound.
 
+**Follow-up.** [REUSE_POSITIVE](REUSE_POSITIVE.md) gives a
+different charge using only positive OR answers.
+[REUSE_COORDINATES](REUSE_COORDINATES.md) identifies which
+coordinates can be exposed for free in that argument.
+
 ## What is hidden
 
 Keep the public policy, live flips, fresh Gibbs blocks, miss floors,
