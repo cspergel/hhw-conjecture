@@ -1,5 +1,8 @@
 # Two seventh choices remain after one intersection
 
+**Follow-up.** [EDGE_MISSES](EDGE_MISSES.md) excludes A2 on its
+miss, leaving only the fresh four-set.
+
 **Unreviewed computer-assisted research draft.** Assume the earlier
 reductions of [EDGE_HIT](EDGE_HIT.md). In the (8,26) family with
 six positive triples and just one intersection, **C2 fails**.

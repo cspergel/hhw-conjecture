@@ -58,11 +58,12 @@ struct Row {
   int mask, size, depth;
   int side = 0; // Optional specified answer, +1 for hit and -1 for miss.
 };
-void screen(const State &s, const vector<V> &generators, vector<Row> rows) {
+void screen(const State &s, const vector<V> &generators, vector<Row> rows,
+            int depth = 7) {
   auto moves = s.moves();
   set<int> left;
   for (auto m : moves)
-    if (!s.reject(m, 7))
+    if (!s.reject(m, depth))
       left.insert(m.q);
   printf("height %d: %zu survivors\n", s.h, left.size());
   fflush(stdout);

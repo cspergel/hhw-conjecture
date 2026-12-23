@@ -1,5 +1,8 @@
 # The eighth test after A2
 
+**Follow-up.** [EDGE_MISSES](EDGE_MISSES.md) rules out the A2
+miss. This hit analysis is no longer needed to exclude A2.
+
 **Unreviewed computer-assisted research draft.** Continue
 [EDGE_C2](EDGE_C2.md) on the one-intersection triple family.
 Take a hit on 393217, a private item of 7 and two fresh items.

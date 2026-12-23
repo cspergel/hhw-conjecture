@@ -1,13 +1,12 @@
 # Hu–Hwang–Wang research notebook
 
-**December 23 research drafts.** [The C2 exclusion](EDGE_C2.md)
-leaves at most **a fresh four-set or A2** for the seventh test
-after six positive triples with one intersection. The
-[A2 screen](EDGE_A2.md) restricts test eight after an A2 hit.
-[Charging intervening misses](REUSE_CLEAR.md) extends the
-[positive matching argument](REUSE_MATCH.md) to all four tracked
-return types under explicit comparison hypotheses. Both the
-direct M(9,27) problem and the full conjecture remain open here.
+**December 23 research drafts.** [The seventh misses](EDGE_MISSES.md)
+exclude A2 and force a fresh four-set after six positive triples
+with one intersection. A miss then forces a pair. On a hit,
+at most 17 eighth-query types remain.
+[First ordinary contact](REUSE_GATE.md) bounds returns after
+wing openings under explicit comparison and observation hypotheses.
+Both M(9,27) and the full conjecture remain open here.
 
 **Status: exploratory, unreviewed.** The full conjecture remains unresolved here. [Wu and Peng’s December 12 manuscript](https://github.com/zxcipo753/hu-hwang-wang-group-testing-bound-157-57/blob/8a584249f9492c7b6376982314318b81758edd27/main.tex) claims every fixed ratio below 2.984575189282555… for sufficiently large d, exceeding the targets here. [Earlier weighted Kraft work](https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md) also predates these notes. See [the audit](AUDIT.md) for reproduction details, the scope of the local ceilings, and limits on realizing their mask example.
 

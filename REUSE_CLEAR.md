@@ -1,5 +1,8 @@
 # Charging intervening misses in the return matching
 
+**Follow-up.** [REUSE_GATE](REUSE_GATE.md) bounds a subset of
+wing returns using the first ordinary contact with x, a or y.
+
 **Unreviewed conditional research draft.** Keep the hypotheses and
 public graph of [REUSE_MATCH](REUSE_MATCH.md), including the full
 record of [REUSE_EXACT](REUSE_EXACT.md). The four counts below
