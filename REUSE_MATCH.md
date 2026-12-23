@@ -1,5 +1,8 @@
 # Assigning distinct positive answers at return time
 
+**Follow-up.** [REUSE_CLEAR](REUSE_CLEAR.md) accounts for the
+remaining cases by charging the first clearing of each peer.
+
 **Unreviewed conditional research draft.** This extends
 [REUSE_COORDINATES](REUSE_COORDINATES.md) for ordinary OR
 transcripts. It gives one simultaneous bound for both return

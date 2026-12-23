@@ -1,5 +1,8 @@
 # Three seventh choices remain after one intersection
 
+**Follow-up.** [EDGE_C2](EDGE_C2.md) excludes C2 as well,
+leaving at most a fresh four-set or A2.
+
 **Unreviewed computer-assisted research draft.** Continue
 [EDGE_A3](EDGE_A3.md) under its earlier hypotheses. For the
 six positive triples with just one intersection, AB1 fails.
