@@ -1,5 +1,9 @@
 # The forced ninth miss reduces to one hit problem
 
+**Follow-up.** [EDGE_TREE](EDGE_TREE.md) constructs and replays
+the missing tree. [EDGE_HIT](EDGE_HIT.md) excludes the other
+answer to test nine and hence the seventh choice AB1.
+
 **Unreviewed computer-assisted research draft.** Continue
 [EDGE_TEN](EDGE_TEN.md). With the same eight positive pools,
 take the forced ninth pair 320 and suppose it misses. The

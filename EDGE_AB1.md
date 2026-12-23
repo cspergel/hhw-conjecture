@@ -1,5 +1,8 @@
 # A seventh triangle forces a separate edge
 
+**Follow-up.** [EDGE_HIT](EDGE_HIT.md) completes the exclusion
+of AB1. The remaining list for this family is **4, A2, C2**.
+
 **Unreviewed computer-assisted research draft.** Continue
 [EDGE_A3](EDGE_A3.md) under its hypotheses. Of the four remaining
 seventh types, consider AB1. After its hit, **the eighth test must
