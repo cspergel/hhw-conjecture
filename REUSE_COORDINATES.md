@@ -1,5 +1,9 @@
 # Which coordinates can make a return possible?
 
+**Follow-up.** [REUSE_MATCH](REUSE_MATCH.md) distinguishes
+cleared coordinates from other contacts and gives a single
+matching bound across five classes of returns.
+
 **Unreviewed conditional research draft.** Use the input and
 source assumptions of [REUSE_POSITIVE](REUSE_POSITIVE.md).
 Write x for the center of the fresh opening block, a and b for
