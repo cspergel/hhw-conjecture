@@ -1,8 +1,10 @@
 # A counterexample to the Hu–Hwang–Wang conjecture for adaptive group testing
 
-Craig Spergel • 24 December 2026 • v1.0.0 • Unreviewed research preprint
+Craig David Spergel, DO • 24 December 2026 • v1.0.1 • Unreviewed research preprint
 
-Read [the paper](HHW.pdf) or see [the Typst source](HHW.typ). Compile with Typst 0.15.2 using `typst compile paper/HHW.typ paper/HHW.pdf` from the project root. The PDF uses Libertinus Serif.
+Version 1.0.1 corrects the author name. The mathematics and the certificate are unchanged from v1.0.0.
+
+Read [the paper](HHW.pdf) or see [the Typst source](HHW.typ). Compile with Typst 0.15.1 using `typst compile paper/HHW.typ paper/HHW.pdf` from the project root. The PDF uses Libertinus Serif.
 
 ## Checks from the repository or replication archive root
 
@@ -23,4 +25,4 @@ The [first certificate commit](https://github.com/cspergel/hhw-conjecture/commit
 
 ## License
 
-© 2026 Craig Spergel. The paper (`paper/HHW.typ`, `paper/HHW.pdf`) and decision-tree certificate (`hhw_927.bin.gz`, including the decompressed tree) are released under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). This notice does not change the licensing of code or other repository materials.
+© 2026 Craig David Spergel, DO. The paper (`paper/HHW.typ`, `paper/HHW.pdf`) and decision-tree certificate (`hhw_927.bin.gz`, including the decompressed tree) are released under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). This notice does not change the licensing of code or other repository materials.

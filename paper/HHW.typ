@@ -1,9 +1,9 @@
-#set document(title: "A counterexample to the Hu–Hwang–Wang conjecture for adaptive group testing", author: "Craig Spergel")
+#set document(title: "A counterexample to the Hu–Hwang–Wang conjecture for adaptive group testing", author: "Craig David Spergel, DO")
 #let ink = rgb("#172d42")
 #let teal = rgb("#00665f")
 #let meta(it) = text(font: "Libertinus Serif", size: 9pt, fill: teal, it)
 #set page(paper: "us-letter", margin: (x: 1.03in, top: 0.95in, bottom: 0.95in),
-  header: [#meta[CRAIG SPERGEL  /  ADAPTIVE GROUP TESTING] #h(1fr) #meta[RESEARCH PREPRINT   ·   v1.0]],
+  header: [#meta[CRAIG DAVID SPERGEL, DO  /  ADAPTIVE GROUP TESTING] #h(1fr) #meta[RESEARCH PREPRINT   ·   v1.0.1]],
   footer: context [#meta[24 December 2026   /   Unreviewed] #h(1fr) #meta[HHW   /   #counter(page).display()]])
 #set text(font: "Libertinus Serif", size: 11.5pt, lang: "en", fill: ink)
 #set par(justify: true, leading: 0.67em, spacing: 0.88em)
@@ -19,7 +19,7 @@
 #text(size: 21pt, weight: "bold")[A counterexample to the Hu–Hwang–Wang \
 conjecture for adaptive group testing]]
 #v(5pt)
-#text(size: 14pt)[Craig Spergel]
+#text(size: 14pt)[Craig David Spergel, DO]
 #v(8pt)
 #line(length: 100%, stroke: 1pt + teal)
 
@@ -120,7 +120,7 @@ $ M(9,26) >= 24 quad "(six levels)," quad M(8,26) >= 23 quad "(ten levels)." $
 #pagebreak()
 = 5. Reproducibility and scope
 
-*Certificate check.* Release v1.0.0 [4] contains the complete compressed certificate, verifiers and construction files. A reader interested only in the counterexample can download `hhw_927.bin.gz` and `test_927.py` into one directory and run the first command below. The second command checks the lower bound. Both use Python 3.10 or later with the standard library.
+*Certificate check.* Release v1.0.1 [4] contains the complete compressed certificate, verifiers and construction files. A reader interested only in the counterexample can download `hhw_927.bin.gz` and `test_927.py` into one directory and run the first command below. The second command checks the lower bound. Both use Python 3.10 or later with the standard library.
 
 #block(fill: rgb("#f2f6f6"), width: 100%, inset: 10pt)[```text
 python -B test_927.py
@@ -142,6 +142,6 @@ The proof shows that the enumeration covers every input and that successful chec
 
 [3] Yolanda101. #link("https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md#L272")[A weighted Kraft inequality for adaptive group testing]. Working paper, 10 December 2026, “Next boundary”, revision `0529b29`.
 
-[4] C. Spergel. #link(repo+"/releases/tag/v1.0.0")[HHW decision tree, construction and checks, v1.0.0]. #link(repo)[github.com/cspergel/hhw-conjecture].
+[4] C. D. Spergel. #link(repo+"/releases/tag/v1.0.1")[HHW decision tree, construction and checks, v1.0.1]. #link(repo)[github.com/cspergel/hhw-conjecture].
 
-#meta[© 2026 Craig Spergel. Paper and certificate licensed under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0].]
+#meta[© 2026 Craig David Spergel, DO. Paper and certificate licensed under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0].]
