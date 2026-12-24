@@ -21,7 +21,18 @@ It has a standalone certificate. The lower bound uses a separate
 argument and computation. Neither part assumes any previously
 unresolved row of the conjecture. This example leaves open whether
 the equality holds for all sufficiently large d, or fails infinitely
-often.
+often. It gives no counterexample with $n<3d$.
+
+### Earlier reduction
+
+The December 10 working paper [*A weighted Kraft inequality for
+adaptive group testing*, “Next boundary”](https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md#L272)
+in Yolanda101's repository reduces the proposed equality $M(9,27)=26$
+to the question whether $M(8,26)\ge24$. The tree below answers that
+question negatively. Follow the hit branch twice, first on the opening
+pair and then on bit 26. This fixes bit 26 defective and leaves
+every eight-subset of the other 26 positions possible, with at most
+23 tests remaining.
 
 ## 1. Check the counterexample directly
 
@@ -135,8 +146,14 @@ is at least one good item. If we fix one specified member defective,
 remove it and leave its partner free, the original problem costs at
 least one more test than the reduced one.
 
-Here is the argument from [DRAFT section 1](DRAFT.md). Use a
-minimum-height tree without redundant tests. A longest path must
+[Leu (2008), Lemma 2.7](https://doi.org/10.1017/S1446181108000175)
+gives the lower bound for a specified positive pool of size at least
+two without further positive requirements. Lemma 2.8 gives equality
+for a pair in that setting. The finite searches also use the extension
+to a pair disjoint from other required positive pools. We give the
+argument for that extension from [DRAFT section 1](DRAFT.md).
+
+Use a minimum-height tree without redundant tests. A longest path must
 touch the pair. Otherwise both members are defective at its leaf,
 since with just one defective the two choices would be indistinguishable.
 Its sibling is also a leaf and also contains both. Choose an outside
