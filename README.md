@@ -4,6 +4,8 @@
 
 [Preprint (PDF)](paper/HHW.pdf) · [Version 1.1.0 and replication files](https://github.com/cspergel/hhw-conjecture/releases/tag/v1.1.0) · [Lean upper bound](formal/README.md)
 
+Cite as: C. D. Spergel, *A counterexample to the Hu–Hwang–Wang conjecture for adaptive group testing*, v1.1.0 (2026), [doi:10.5281/zenodo.25603912](https://doi.org/10.5281/zenodo.25603912). The DOI for all versions is [10.5281/zenodo.25603911](https://doi.org/10.5281/zenodo.25603911).
+
 The Lean 4.12.0 proof establishes existence of a strategy using at most 25 tests.
 Its finite computation uses `native_decide`. The exact lower bound is checked
 separately by two programs. See the [reproduction and license notes](paper/README.md).

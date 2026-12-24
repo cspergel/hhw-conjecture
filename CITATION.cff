@@ -6,6 +6,11 @@ authors:
   - family-names: Spergel
     given-names: Craig David
 version: 1.1.0
+doi: 10.5281/zenodo.25603912
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25603911
+    description: "All versions (resolves to the latest)"
 date-released: 2026-12-24
 url: "https://github.com/cspergel/hhw-conjecture/releases/tag/v1.1.0"
 repository-code: "https://github.com/cspergel/hhw-conjecture"
