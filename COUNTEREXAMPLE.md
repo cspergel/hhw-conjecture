@@ -19,9 +19,9 @@ $$
 The **upper bound alone** contradicts the universal conjecture.
 It has a standalone certificate. The lower bound uses a separate
 argument and computation. Neither part assumes any previously
-unresolved row of the conjecture. This example leaves open whether
-the equality holds for all sufficiently large d, or fails infinitely
-often. It gives no counterexample with $n<3d$.
+unresolved row of the conjecture. By itself this example leaves open what happens for larger d.
+[The follow-up](BOUNDARY_FAMILY.md) shows that the equality fails for every
+$d\ge9$. Neither gives a counterexample with $n<3d$.
 
 ### Earlier counterexample
 
@@ -29,6 +29,10 @@ NickPlaysCrypto posted [a different 25-test strategy for nine defectives
 among 27 items](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/933)
 on December 15, 2026, eight days before this draft. That note claims the
 upper bound $M(9,27)\le25$ and does not claim the matching lower bound.
+
+The lower bounds below follow from the values $M(9,26)=25$ and $M(8,25)=23$
+reported in Section 7 of the December 10 working paper cited next, because $M(d,n)$ does not
+decrease with n. The computation here is separate.
 
 ### Earlier reduction
 

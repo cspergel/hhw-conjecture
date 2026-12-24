@@ -1,9 +1,9 @@
-#set document(title: "A counterexample to the Hu–Hwang–Wang conjecture for adaptive group testing", author: "Craig David Spergel, DO")
+#set document(title: "Counterexamples to the Hu–Hwang–Wang conjecture for adaptive group testing at every d ≥ 9", author: "Craig David Spergel, DO")
 #let ink = rgb("#172d42")
 #let teal = rgb("#00665f")
 #let meta(it) = text(font: "Libertinus Serif", size: 9pt, fill: teal, it)
 #set page(paper: "us-letter", margin: (x: 1.03in, top: 0.95in, bottom: 0.95in),
-  header: [#meta[CRAIG DAVID SPERGEL, DO  /  ADAPTIVE GROUP TESTING] #h(1fr) #meta[RESEARCH PREPRINT   ·   v1.2.0]],
+  header: [#meta[CRAIG DAVID SPERGEL, DO  /  ADAPTIVE GROUP TESTING] #h(1fr) #meta[RESEARCH PREPRINT   ·   v1.3.0]],
   footer: context [#meta[24 December 2026   /   Unreviewed] #h(1fr) #meta[HHW   /   #counter(page).display()]])
 #set text(font: "Libertinus Serif", size: 11.5pt, lang: "en", fill: ink)
 #set par(justify: true, leading: 0.67em, spacing: 0.88em)
@@ -16,24 +16,27 @@
  fill: (x,y) => if y==0 {rgb("#e3f0ee")}, align: (x,y) => if x==0 {left} else {right}, ..args)]
 #block[
 #set par(justify: false)
-#text(size: 21pt, weight: "bold")[A counterexample to the Hu–Hwang–Wang \
-conjecture for adaptive group testing]]
+#text(size: 21pt, weight: "bold")[Counterexamples to the Hu–Hwang–Wang \
+conjecture for adaptive group testing \
+at every _d_ ≥ 9]]
 #v(5pt)
 #text(size: 14pt)[Craig David Spergel, DO]
 #v(8pt)
 #line(length: 100%, stroke: 1pt + teal)
 
-*Abstract.* Hu, Hwang and Wang conjectured that individual testing is optimal for exactly $d$ defectives among $n <= 3d$ items. On 15 December 2026 NickPlaysCrypto [6] posted a counterexample, a strategy that identifies nine defectives among 27 items in at most 25 noiseless adaptive OR tests. This is one fewer than individual testing requires in the worst case. We give a different decision tree with the same bound and a finite lower-bound calculation showing that 25 is optimal. Thus $M(9,27)=25$, and also $M(8,26)=23$. Our tree separates all 4,686,825 inputs. It can be checked directly from the accompanying certificate, without the search or the lower-bound argument.
+*Abstract.* Hu, Hwang and Wang conjectured that individual testing is optimal for exactly $d$ defectives among $n <= 3d$ items. On 15 December 2026 NickPlaysCrypto [6] posted a counterexample, a strategy that identifies nine defectives among 27 items in at most 25 noiseless adaptive OR tests, one fewer than the conjecture predicts. We prove that a failure at $n=3d$ persists. If individual testing is not optimal for $d_0$ defectives among $3d_0$ items, then the same holds for $d$ defectives among $3d$ items for every $d >= d_0$. With [6], the conjectured equality at $n=3d$ therefore fails for every $d >= 9$. We also give a different decision tree for $(9,27)$ and finite calculations showing that $M(9,27)=25$ and $M(10,30)=28$. We find no exception with $n<3d$, and it remains open whether individual testing is optimal below every fixed ratio $n\/d<3$ for large $d$.
 
 = 1. The boundary case
 
-An input is a set $X subset.eq {0, dots, n-1}$ of known size $d$. A test selects a nonempty pool $Q$ and reports whether $Q inter X != emptyset$. The pool may depend on previous answers. Write $M(d,n)$ for the minimum possible worst-case number of tests needed to identify $X$ exactly. Testing items individually takes at most $n-1$ queries, because the known weight determines the last bit.
+An input is a set $X subset.eq {0, dots, n-1}$ of known size $d$. A test selects a nonempty pool $Q$ and reports whether $Q inter X != emptyset$. The pool may depend on previous answers. Write $M(d,n)$ for the minimum possible worst-case number of tests needed to identify $X$ exactly. Testing items individually takes at most $n-1$ queries, because the known weight determines the last bit. No test is needed when the answer is already known, so $M(0,n)=M(n,n)=0$.
 
 Hu, Hwang and Wang [1] conjectured that this bound is optimal for $0 < d < n <= 3d$. Leu [2] discusses equivalent formulations. The point $(9,27)$ lies on the conjectured boundary.
 
-NickPlaysCrypto [6] settled this case negatively on 15 December 2026 with an explicit 25-test strategy and an exhaustive verifier. Our tree first appeared in our repository on 23 December. The two trees differ, as their leaf-depth counts show. The note [6] claims only the upper bound. We know of no earlier statement of the lower bounds in Theorem 2.
+NickPlaysCrypto [6] settled this case negatively on 15 December 2026 with an explicit 25-test strategy and an exhaustive verifier. Our tree first appeared in our repository on 23 December. The two trees differ, as their leaf-depth counts show. The note [6] claims only the upper bound.
 
-Three other recent preprints do not settle this case. The working paper [3] reports the conjectured equality for every $d <= 8$. It also reduces the case $(9,27)$ to the question whether $M(8,26) >= 24$. Jung [4] reports $M(7,21)=20$ and $M(8,24)=23$ and asks whether $M(9,27)=26$. Wu and Peng [5] report that individual testing is optimal for $n <= c d$ and all sufficiently large $d$, for each fixed $c$ below $2.98457$. The strategy in [6] and the one here both give $M(8,26) <= 23$, which answers the question in [3] negatively. If the results reported for $d <= 8$ are correct, nine is the smallest $d$ for which the conjecture fails.
+The lower bounds in Theorem 2 follow from earlier reported values. Section 7 of [3] lists $M(9,26)=25$ in its table and $M(8,25)=23$ under “Matching upper bounds”, and $M(d,n)$ does not decrease with $n$. We have not checked the computations in [3]. Section 4 gives a separate one. Version 1.2.0 of this paper said that we knew of no earlier statement of these bounds. That was an oversight.
+
+Three other recent preprints do not settle this case. The working paper [3] reports the conjectured equality for every $d <= 8$. It also reduces the case $(9,27)$ to the question whether $M(8,26) >= 24$. Jung [4] reports $M(7,21)=20$ and $M(8,24)=23$ and asks whether $M(9,27)=26$. Wu and Peng [5] report that individual testing is optimal for $n <= c d$ and all sufficiently large $d$, for each fixed $c$ below $2.98457$. The strategy in [6] and the one here both give $M(8,26) <= 23$, which answers the question in [3] negatively.
 
 *Theorem 1* (NickPlaysCrypto [6]). $M(9,27) <= 25$. In particular the universal conjecture is false.
 
@@ -41,9 +44,14 @@ Three other recent preprints do not settle this case. The working paper [3] repo
 
 *Theorem 2.* $M(9,27) = 25$ and $M(8,26) = 23$. The lower bounds follow in Section~4.
 
-This example does not decide whether there are infinitely many exceptions, whether individual testing is optimal at $n=3d$ for all sufficiently large $d$, or whether any exception occurs strictly below the boundary.
+*Theorem 3.* If $M(d_0,3d_0) <= 3d_0-2$ for some $d_0$, then $M(d,3d) <= 3d-2$ for every $d >= d_0$.
 
-#pagebreak()
+*Corollary.* $M(d,3d) <= 3d-2$ for every $d >= 9$. If the equality reported in [3] for $d <= 8$ is correct, then $M(d,3d)=3d-1$ exactly when $d <= 8$.
+
+*Theorem 4.* $M(8,28)=24$, $M(9,29)=26$ and $M(10,30)=28$.
+
+Section 5 proves Theorems 3 and 4. None of these results gives an exception strictly below the boundary.
+
 = 2. A certificate for the upper bound
 
 The certificate [7] is a full binary tree. Each internal node stores a single unsigned integer $q$ with $0 < q < 2^27$. Its set bits specify the physical items in the next pool. In the preorder file a zero word denotes a leaf. A nonzero word is followed by the complete miss subtree and then the complete hit subtree. The words have 32 bits each and are stored in little-endian order.
@@ -77,7 +85,6 @@ The file contains 9,373,649 words after decompression. Its SHA-256 digest is
 #raw("e6d416922b0e74105fdb5466cf347624e1bd1ec5c37edbaefab2be5647a5b378", block: true)
 The digest identifies the artifact. Correctness follows from the exhaustive check.
 
-#pagebreak()
 = 3. Construction of the strategy
 
 Test items 0 and 26 together. A miss leaves nine defectives among 25 items, so at most 24 more tests suffice. On a hit, test item 26. A singleton hit fixes that item defective and leaves eight defectives among 26. A singleton miss fixes item 0 defective instead. This latter problem embeds in the former by using a known good in the slot for item 0 and omitting that slot from subsequent tests. The two initial hits give a complete 23-test strategy for $(8,26)$.
@@ -104,8 +111,6 @@ The first two pairs each attach a new item to a different triple. The third pair
 
 The builder composes the component trees, substitutes physical labels and deletes forced tests. The full tree includes every branch omitted from this description. Rebuilding it from the supplied components reproduces the raw bytes exactly.
 
-
-#pagebreak()
 = 4. A matching lower bound
 
 Call an item set positive if it must intersect the defective set. We use the following version of the positive-pair bound. Leu [2, Lemmas 2.7–2.8] gives the bound and equality for a positive pair without other pool constraints. The search needs the following extension, which also appears as Lemma 3 in Section 6 of [3]. We include a proof for completeness.
@@ -123,21 +128,66 @@ $ M(9,26) >= 24 quad "(six levels)," quad M(8,26) >= 23 quad "(ten levels)." $
 
 *Proof of Theorem 2.* A singleton opening costs at least 25 by its miss. For any larger opening, restrict its hit to the family with a specified pair inside it positive. This costs at least $1+M(8,26)$ after the opening. Section 3 supplies both upper bounds. $square$
 
-#pagebreak()
-= 5. Reproducibility and scope
+= 5. A failure at the boundary persists
 
-*Certificate check.* Release v1.2.0 [7] contains the complete compressed certificate, verifiers and construction files. A reader interested only in the counterexample can download `hhw_927.bin.gz` and `test_927.py` into one directory and run the first command below. The second command checks the lower bound. Both use Python 3.10 or later with the standard library.
+Let $F(k,g)=M(k,k+g)$, where $g$ counts the good items. In particular $F(0,g)=F(k,0)=0$. We use three facts.
+
+(a) Leu [2, Lemma 2.7]: if $n>d>0$ and a pool of at least two items is known to be positive, then at least $1+M(d-1,n-1)$ further tests are needed.
+
+(b) Leu [2, Lemma 2.5]: $M(d,n) <= M(d+1,n)$ for $n>d+1>0$.
+
+(c) $M(d,n) <= M(d,n+1)$, since an item known to be good can be added.
+
+*Relation to earlier work.* The pair recurrence below and the induction that uses it appear in Leu, who proves [2, Proposition 3.8] this way. For even $g$ and $n >= 3d+1$ that proposition reads $F(d,g) <= 2d+g\/2-1$. Propagation lowers this by one, but only from a row of strategies that is already better by one. Leu's Theorem 3.4 assumes $M(d,3d)=3d-1$ and shows that the equality at $d+1$ is then equivalent to $M(d,3d+2)=3d$. It does not address larger $d$ once the equality has failed. The step added here is the downward transfer, for which we found no earlier statement. It turns one failure into the whole starting row that propagation needs.
+
+*Pair recurrence.* For $k >= 1$ and $g >= 2$,
+$ F(k,g) <= max{1+F(k,g-2), 2+F(k-1,g)}. $
+Test two items. A miss removes two goods. After a hit, test the first item. If it is defective, remove it. Otherwise the second is defective, and the first stays as a known good.
+
+*Lemma (propagation).* Let $G >= 4$ be even. If $F(k,G) <= 2k+G\/2-2$ for all $k >= 0$, then $F(k,g) <= 2k+g\/2-2$ for all even $g >= G$ and all $k >= 0$.
+
+*Proof.* Pass from row $g-2$ to row $g$ by induction on $k$. The case $k=0$ holds because $g >= 4$. In the recurrence the miss costs at most $1+2k+(g-2)\/2-2$ and the hit at most $2+2(k-1)+g\/2-2$. Both equal $2k+g\/2-2$. $square$
+
+*Lemma (restoration).* For $N>r >= 1$,
+$ M(r,N+1) <= 1+max{M(r,N), M(r-1,N)} = 1+M(r,N). $
+
+*Proof.* Test one item. A miss leaves $r$ defectives among $N$ items, and a hit leaves $r-1$ among $N$. If $r=1$, then $M(r-1,N)=M(0,N)=0$. If $r >= 2$, then $M(r-1,N) <= M(r,N)$ by (b), since $N>r$. $square$
+
+The condition $N>r$ is needed. For $N=r=2$ we have $M(2,3)=2$ but $1+M(2,2)=1$.
+
+*Lemma (downward transfer).* Let $G >= 4$ be even and $B(k)=2k+G\/2-2$. If $2 <= k <= G\/2$ and $F(k,G) <= B(k)$, then $F(k-1,G) <= B(k-1)$.
+
+*Proof.* Take a tree of depth at most $B(k)$ for $k$ defectives and $G$ goods. Delete known goods from its pools and remove tests whose answer is forced. Follow misses from the root while the tests are singletons. A singleton miss shows only that the tested item is good. After $s$ of them every $k$-subset of the remaining $k+G-s$ items is still possible, so what remains is the full problem $(k,k+G-s)$. While $s <= G-1$ at least one good item remains, so there are at least two candidates and the tree must test again.
+
+Suppose the first $G-1$ tests on this path were all singletons. The problem $(k,k+1)$ would then remain. Its only unknown is the single good item, and every pool of two or more items is certain to be positive. Only singleton tests give information, and if they keep hitting, $k$ are needed. So $M(k,k+1)=k$, and the tree has depth at least $G-1+k$. This exceeds $B(k)$ because $k <= G\/2$, a contradiction.
+
+Hence after some $s <= G-2$ singleton misses the next test contains at least two items. By (a) its hit needs at least $1+F(k-1,G-s)$ further tests, so $s+1+1+F(k-1,G-s) <= B(k)$, that is,
+$ F(k-1,G-s) <= B(k)-s-2. $
+Now restore the $s$ good items one at a time. Put $r=k-1 >= 1$. Each step starts from $N$ items of which at least $G-s >= 2$ are good, so $N >= r+2$ and the restoration lemma applies. Each step adds at most one test. Therefore $F(k-1,G) <= B(k)-2=B(k-1)$. $square$
+
+*Proof of Theorem 3.* Put $G=2d_0$ and $B(k)=2k+G\/2-2$. The hypothesis is $F(d_0,G) <= B(d_0)$. It fails for $d_0=1$, since $M(1,3)=2$, so $G >= 4$. We check $F(k,G) <= B(k)$ for every $k >= 0$. For $k=0$ it holds because $G >= 4$. For $1 <= k <= d_0$, start from the hypothesis and apply the downward transfer repeatedly. For $k>d_0=G\/2$, individual testing costs $k+G-1 <= B(k)$. Propagation with $g=2d$ now gives $M(d,3d) <= 2d+d-2=3d-2$ for every $d >= d_0$. $square$
+
+The corollary uses only the bound in [6]. The base row $G=18$ can also be checked without Leu's lemmas. The file `hhw_1030.bin.gz` holds a 28-test tree for $(10,30)$ that contains explicit strategies for $g=18$ and $1 <= k <= 9$ within $2k+7$ tests.
+
+*Proof of Theorem 4.* Propagation gives the upper bounds. The search of Section 4 gives $M(8,28) >= 24$ with eleven levels and $M(10,29) >= 27$ with ten. For $(9,29)$ a singleton opening costs at least $1+M(9,28) >= 1+M(9,27)=26$, and a larger one at least $2+M(8,28)=26$. For $(10,30)$ the same two cases cost at least $1+M(10,29) >= 28$ and $2+M(9,29)=28$. The table in [3] lists $M(10,29)=28$, which also implies $M(10,30) >= 28$. $square$
+
+*What remains open.* We know of no exception with $d<n<3d$. The fixed-ratio form of the question asks whether, for each fixed $c<3$, individual testing is optimal for all sufficiently large $d$ and all $n$ with $d<n <= c d$. Theorem 3 concerns only $n=3d$ and does not decide this. Wu and Peng [5] report a positive answer for $c<2.98457$. It is also open whether the saving at $n=3d$ can exceed one test.
+
+= 6. Reproducibility and scope
+
+*Certificate check.* Release v1.3.0 [7] contains the complete compressed certificate, verifiers and construction files. A reader interested only in the counterexample can download `hhw_927.bin.gz` and `test_927.py` into one directory and run the first command below. The second command checks the lower bounds in Theorem 2. The third checks the finite lower bounds used for Theorem 4 and the explicit base row in `hhw_1030.bin.gz`. All use Python 3.10 or later with the standard library.
 
 #block(fill: rgb("#f2f6f6"), width: 100%, inset: 10pt)[```text
 python -B test_927.py
 python -B -m unittest -v test_lower_927
+python -B -m unittest -v test_1030
 ```]
 
 *Formal upper bound.* The file `formal/HHW.lean` defines exact-weight inputs by adjoining good and defective bits. A strategy of budget $h$ is either a leaf predicting a mask or, for positive budget, a legal test with two strategies of budget $h-1$. The evaluation rule examines only the OR answer. The theorem `HHW.upper` states that a strategy of budget 25 returns the correct input mask for every nine-defective assignment on 27 items.
 
-The proof shows that the enumeration covers every input and that successful checking of any proposed sequence of masks implies existence of a correct strategy. It then uses Lean 4.12.0 and `native_decide` for the concrete finite computation. This step trusts the Lean compiler and runtime through `Lean.ofReduceBool`. The theorem concerns existence. It does not certify the file format, the lower bound or the search history.
+The proof shows that the enumeration covers every input and that successful checking of any proposed sequence of masks implies existence of a correct strategy. It then uses Lean 4.12.0 and `native_decide` for the concrete finite computation. This step trusts the Lean compiler and runtime through `Lean.ofReduceBool`. The theorem concerns existence. It does not certify the file format, the lower bounds, the search history or anything in Section 5.
 
-*Provenance.* The tree first appeared in repository commit #link(repo+"/commit/67de02a2bab81a8f5c28b65dbaef033a5c1861a4")[`67de02a`]. OpenAI Codex assisted with the search, proofs, software and drafting. A separate AI-assisted audit using Claude checked the tree by both input traversal and per-leaf counting, repeated the lower-bound search with separate code and compiled the Lean proof. It also checked the tree in [6] on every input. The audit and the original lower-bound programs share the pair reduction. Claude also assisted with revising this paper. This preprint has not undergone human peer review. The counterexample was first posted in [6], and we claim no priority for it. Version 1.1.0 of this paper did not cite [6], which we found after its release.
+*Provenance.* The tree first appeared in repository commit #link(repo+"/commit/67de02a2bab81a8f5c28b65dbaef033a5c1861a4")[`67de02a`]. OpenAI Codex assisted with the search, proofs, software and drafting. A separate AI-assisted audit using Claude checked the tree by both input traversal and per-leaf counting, repeated the lower-bound search with separate code and compiled the Lean proof. It also checked the tree in [6] on every input and derived the base row in Section 5 from that tree alone. The audit and the original lower-bound programs share the pair reduction. Codex found the propagation argument and the 30-item tree. Claude found the proof of Theorem 3 while auditing them, and assisted with revising this paper. Codex then refereed that proof, reaching its verdict before reading the audit, and reported no error. It suggested several clarifications adopted here. Because both systems contributed to this work, neither check replaces an outside review. This preprint has not undergone human peer review. The counterexample was first posted in [6], and we claim no priority for it. Version 1.1.0 of this paper did not cite [6], which we found after its release.
 
 = References
 
@@ -146,7 +196,7 @@ The proof shows that the enumeration covers every input and that successful chec
 
 [2] M.-G. Leu. A note on the Hu–Hwang–Wang conjecture for group testing. _The ANZIAM Journal_ *49* (2008), 561–571. #link("https://doi.org/10.1017/S1446181108000175")[doi:10.1017/S1446181108000175].
 
-[3] Yolanda101. #link("https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md#L272")[A weighted Kraft inequality for adaptive group testing]. Working paper, 10 December 2026, “Next boundary”, revision `0529b29`.
+[3] Yolanda101. #link("https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md#7-finite-certificates-at-the-boundary")[A weighted Kraft inequality for adaptive group testing]. Working paper, 10 December 2026, Section 7, revision `0529b29`.
 
 [4] H. C. Jung. Two boundary cases of the Hu–Hwang–Wang conjecture in adaptive group testing. Preprint, version 1.0.3, 22 December 2026. #link("https://doi.org/10.5281/zenodo.25531922")[doi:10.5281/zenodo.25531922].
 
@@ -154,6 +204,6 @@ The proof shows that the enumeration covers every input and that successful chec
 
 [6] NickPlaysCrypto. #link("https://github.com/lefttosolve-bio/left-to-solve-biology/pull/933")[Nine defectives among 27 items can be identified in 25 tests]. Research note prepared with Codex assistance, left-to-solve-biology pull request 933, 15 December 2026.
 
-[7] C. D. Spergel. #link(repo+"/releases/tag/v1.2.0")[HHW decision tree, construction and checks, v1.2.0]. #link(repo)[github.com/cspergel/hhw-conjecture].
+[7] C. D. Spergel. #link(repo+"/releases/tag/v1.3.0")[HHW decision trees, construction and checks, v1.3.0]. #link(repo)[github.com/cspergel/hhw-conjecture].
 
-#meta[© 2026 Craig David Spergel, DO. Paper and certificate licensed under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0].]
+#meta[© 2026 Craig David Spergel, DO. Paper and both certificates licensed under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0].]

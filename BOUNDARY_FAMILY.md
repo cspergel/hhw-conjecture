@@ -29,6 +29,10 @@ $$
  F(k,g)\le\max\{1+F(k,g-2),\ 2+F(k-1,g)\}.
 $$
 
+[Leu's Proposition 3.8](https://doi.org/10.1017/S1446181108000175) uses the
+same recurrence and induction. For even g and $n\ge3d+1$ it gives
+$2d+g/2-1$. The lemma below improves this by one, given a better base row.
+
 Test two items. A miss removes both goods. On a hit test the first
 item. If it is defective, remove it. Otherwise remove the second
 item, now known defective, and retain the first as a known good
@@ -55,7 +59,14 @@ version $F(k,g)\le 2k+\lceil g/2\rceil-2$. The consequence at
 $g=2d$ is the advertised saving once the base $G=18$ is proved.
 The ceiling bound at $g=2d-1$ is just $3d-2$, the individual
 testing budget. We obtain no counterexample strictly inside the
-boundary and no improvement by a fixed positive fraction of d.
+boundary and no improvement by a fixed positive fraction of d. For odd g
+and $n\ge3d+1$ the ceiling bound is the same as Leu's.
+
+**The family follows from (9,27) alone.** The downward transfer lemma in [the paper](paper/HHW.pdf), Section 5,
+shows that $M(d_0,3d_0)\le3d_0-2$ for one $d_0$ implies
+$M(d,3d)\le3d-2$ for every $d\ge d_0$. NickPlaysCrypto's strategy of
+December 15 therefore already implies the family. That proof uses Leu's
+Lemmas 2.5 and 2.7. The proof here uses explicit base trees instead.
 
 ## 2. The finite base at 18 good items
 
@@ -161,7 +172,8 @@ costs at least $2+M(8,28)\ge26$ by restricting the hit to a
 specified positive pair and applying the pair lemma. Hence
 $M(9,29)=26$. For (10,30), the same alternatives cost at least
 $1+M(10,29)\ge28$ and $2+M(9,29)=28$. This proves the three
-equalities.
+equalities. The Yolanda101 paper cited below lists $M(10,29)=28$, which
+also implies $M(10,30)\ge28$ because M does not decrease with n.
 
 ## 5. Reproduction and context
 
@@ -198,9 +210,13 @@ The question comes from [Hu, Hwang and Wang](https://doi.org/10.1137/0602011).
 See [Leu](https://doi.org/10.1017/S1446181108000175) for the positive-pair
 bound and boundary reductions. [Yolanda101's working paper](https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md)
 uses the isolated-pair identity and a pair-first upper recurrence,
-and lists (9,27) and (10,30) as unresolved in its finite range.
+propagates equality to larger d at a fixed number of good items, and lists
+(9,27) and (10,30) as unresolved in its finite range. Its Section 7 table
+includes $M(9,26)=25$ and $M(10,29)=28$, and its paragraph on matching upper
+bounds gives $M(8,25)=23$.
 [NickPlaysCrypto](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/933)
 posted a different 25-test counterexample before this repository's
-27-item tree. We use the specific disjoint prefix in this repository.
+27-item tree. Its strategy has the same opening pair, singleton and five
+disjoint triples, and its tree yields the same base row in Section 2.
 No priority claim is made. This AI-assisted draft has not undergone
 independent human review.
