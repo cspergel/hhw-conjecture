@@ -62,10 +62,10 @@ testing budget. We obtain no counterexample strictly inside the
 boundary and no improvement by a fixed positive fraction of d. For odd g
 and $n\ge3d+1$ the ceiling bound is the same as Leu's.
 
-**The family follows from (9,27) alone.** The downward transfer lemma in [the paper](paper/HHW.pdf), Section 5,
-shows that $M(d_0,3d_0)\le3d_0-2$ for one $d_0$ implies
-$M(d,3d)\le3d-2$ for every $d\ge d_0$. NickPlaysCrypto's strategy of
-December 15 therefore already implies the family. That proof uses Leu's
+**The family follows from (9,27) alone.** [The paper](paper/HHW.pdf), Section 5,
+shows that $M(d,n)\le n-2$ with $0<d<n$ implies $M(d+1,n+3)\le n+1$.
+Its downward step is due to [Hu, Hwang and Wang (1981)](https://doi.org/10.1137/0602011), Section 3, Lemma 4. NickPlaysCrypto's strategy of
+December 15 therefore already implies the family, by taking $n=3d$. That proof uses Leu's
 Lemmas 2.5 and 2.7. The proof here uses explicit base trees instead.
 
 ## 2. The finite base at 18 good items
@@ -207,8 +207,9 @@ python -c "import filecmp; assert filecmp.cmp('30.bin','rebuilt.bin',shallow=Fal
 ~~~
 
 The question comes from [Hu, Hwang and Wang](https://doi.org/10.1137/0602011).
-See [Leu](https://doi.org/10.1017/S1446181108000175) for the positive-pair
-bound and boundary reductions. [Yolanda101's working paper](https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md)
+The positive-pool bound and its first-contact argument are in their Section 3,
+Lemma 3. See [Leu](https://doi.org/10.1017/S1446181108000175) for the pair
+equality and boundary reductions. [Yolanda101's working paper](https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md)
 uses the isolated-pair identity and a pair-first upper recurrence,
 propagates equality to larger d at a fixed number of good items, and lists
 (9,27) and (10,30) as unresolved in its finite range. Its Section 7 table
@@ -217,6 +218,8 @@ bounds gives $M(8,25)=23$.
 [NickPlaysCrypto](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/933)
 posted a different 25-test counterexample before this repository's
 27-item tree. Its strategy has the same opening pair, singleton and five
-disjoint triples, and its tree yields the same base row in Section 2.
+disjoint triples. Contracting its tree gives strategies within the same
+budgets $2k+7$ as the base row in Section 2. The depths agree with that table
+except at $k=2$ (11 instead of 10) and $k=1$ (7 instead of 5).
 No priority claim is made. This AI-assisted draft has not undergone
 independent human review.

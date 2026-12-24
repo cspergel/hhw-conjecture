@@ -2,8 +2,8 @@
 #let ink = rgb("#172d42")
 #let teal = rgb("#00665f")
 #let meta(it) = text(font: "Libertinus Serif", size: 9pt, fill: teal, it)
-#set page(paper: "us-letter", margin: (x: 1.03in, top: 0.95in, bottom: 0.95in),
-  header: [#meta[CRAIG DAVID SPERGEL, DO  /  ADAPTIVE GROUP TESTING] #h(1fr) #meta[RESEARCH PREPRINT   ·   v1.3.0]],
+#set page(paper: "us-letter", margin: (x: 1.03in, top: 0.86in, bottom: 0.84in),
+  header: [#meta[CRAIG DAVID SPERGEL, DO  /  ADAPTIVE GROUP TESTING] #h(1fr) #meta[RESEARCH PREPRINT   ·   v1.4.0]],
   footer: context [#meta[24 December 2026   /   Unreviewed] #h(1fr) #meta[HHW   /   #counter(page).display()]])
 #set text(font: "Libertinus Serif", size: 11.5pt, lang: "en", fill: ink)
 #set par(justify: true, leading: 0.67em, spacing: 0.88em)
@@ -11,7 +11,7 @@
 #show link: set text(fill: teal)
 #show raw: set text(size: 9pt)
 #let repo = "https://github.com/cspergel/hhw-conjecture"
-#let tab(cols, ..args) = block(width: 100%)[#set text(size: 10.5pt)
+#let tab(cols, ..args) = block(width: 100%, breakable: false, sticky: true)[#set text(size: 10.5pt)
 #table(columns: cols, inset: 5pt, stroke: (x,y) => (bottom: 0.4pt + rgb("#b3c8c8")),
  fill: (x,y) => if y==0 {rgb("#e3f0ee")}, align: (x,y) => if x==0 {left} else {right}, ..args)]
 #block[
@@ -24,7 +24,7 @@ at every _d_ ≥ 9]]
 #v(8pt)
 #line(length: 100%, stroke: 1pt + teal)
 
-*Abstract.* Hu, Hwang and Wang conjectured that individual testing is optimal for exactly $d$ defectives among $n <= 3d$ items. On 15 December 2026 NickPlaysCrypto [6] posted a counterexample, a strategy that identifies nine defectives among 27 items in at most 25 noiseless adaptive OR tests, one fewer than the conjecture predicts. We prove that a failure at $n=3d$ persists. If individual testing is not optimal for $d_0$ defectives among $3d_0$ items, then the same holds for $d$ defectives among $3d$ items for every $d >= d_0$. With [6], the conjectured equality at $n=3d$ therefore fails for every $d >= 9$. We also give a different decision tree for $(9,27)$ and finite calculations showing that $M(9,27)=25$ and $M(10,30)=28$. We find no exception with $n<3d$, and it remains open whether individual testing is optimal below every fixed ratio $n\/d<3$ for large $d$.
+*Abstract.* Hu, Hwang and Wang conjectured that individual testing is optimal for exactly $d$ defectives among $n <= 3d$ items. On 15 December 2026 NickPlaysCrypto [6] posted a counterexample, a strategy that identifies nine defectives among 27 items in at most 25 noiseless adaptive OR tests, one fewer than the conjecture predicts. We prove that failures persist. If individual testing is not optimal for $d$ defectives among $n$ items, where $0<d<n$, then it is not optimal for $d+1$ among $n+3$. With [6], the conjectured equality at $n=3d$ therefore fails for every $d >= 9$. The largest $n$ for which individual testing is optimal grows by two or three when $d$ increases by one. A saving of two tests also persists. We also give a different decision tree for $(9,27)$ and finite calculations showing that $M(9,27)=25$ and $M(10,30)=28$. We find no exception with $n<3d$, and it remains open whether individual testing is optimal below every fixed ratio $n\/d<3$ for large $d$.
 
 = 1. The boundary case
 
@@ -34,7 +34,7 @@ Hu, Hwang and Wang [1] conjectured that this bound is optimal for $0 < d < n <= 
 
 NickPlaysCrypto [6] settled this case negatively on 15 December 2026 with an explicit 25-test strategy and an exhaustive verifier. Our tree first appeared in our repository on 23 December. The two trees differ, as their leaf-depth counts show. The note [6] claims only the upper bound.
 
-The lower bounds in Theorem 2 follow from earlier reported values. Section 7 of [3] lists $M(9,26)=25$ in its table and $M(8,25)=23$ under “Matching upper bounds”, and $M(d,n)$ does not decrease with $n$. We have not checked the computations in [3]. Section 4 gives a separate one. Version 1.2.0 of this paper said that we knew of no earlier statement of these bounds. That was an oversight.
+The lower bounds in Theorem 2 follow from earlier reported values. Section 7 of [3] lists $M(9,26)=25$ in its table and $M(8,25)=23$ under “Matching upper bounds”, and $M(d,n)$ does not decrease with $n$. They also follow from $M(8,24)=23$, reported in [3] and [4], by monotonicity and Corollary 2 below. We have not checked those computations. Section 4 gives a separate one. Version 1.2.0 of this paper said that we knew of no earlier statement of these bounds. That was an oversight.
 
 Three other recent preprints do not settle this case. The working paper [3] reports the conjectured equality for every $d <= 8$. It also reduces the case $(9,27)$ to the question whether $M(8,26) >= 24$. Jung [4] reports $M(7,21)=20$ and $M(8,24)=23$ and asks whether $M(9,27)=26$. Wu and Peng [5] report that individual testing is optimal for $n <= c d$ and all sufficiently large $d$, for each fixed $c$ below $2.98457$. The strategy in [6] and the one here both give $M(8,26) <= 23$, which answers the question in [3] negatively.
 
@@ -44,13 +44,21 @@ Three other recent preprints do not settle this case. The working paper [3] repo
 
 *Theorem 2.* $M(9,27) = 25$ and $M(8,26) = 23$. The lower bounds follow in Section~4.
 
-*Theorem 3.* If $M(d_0,3d_0) <= 3d_0-2$ for some $d_0$, then $M(d,3d) <= 3d-2$ for every $d >= d_0$.
+*Theorem 3.* Let $0<d<n$. If $M(d,n) <= n-2$, then $M(d+1,n+3) <= n+1$. Hence, for a fixed integer $c$, if $M(d_0,3d_0+c) <= 3d_0+c-2$ for some $d_0$ with $0<d_0<3d_0+c$, then $M(d,3d+c) <= 3d+c-2$ for every $d >= d_0$.
 
-*Corollary.* $M(d,3d) <= 3d-2$ for every $d >= 9$. If the equality reported in [3] for $d <= 8$ is correct, then $M(d,3d)=3d-1$ exactly when $d <= 8$.
+*Corollary 1.* $M(d,3d) <= 3d-2$ for every $d >= 9$. If the equality reported in [3] for $d <= 8$ is correct, then $M(d,3d)=3d-1$ exactly when $d <= 8$.
+
+*Corollary 2.* For $d >= 1$ let $N(d)$ be the largest $n>d$ with $M(d,n)=n-1$. Among the integers $n>d$, equality $M(d,n)=n-1$ holds exactly when $n <= N(d)$. Moreover
+$ N(d)+2 <= N(d+1) <= N(d)+3, $
+and $N(d+1)=N(d)+2$ if and only if $M(d,N(d)+2)=N(d)-1$.
+
+*Corollary 3.* Let $0<d<n$. If $M(d,n) <= n-3$, then $M(d+1,n+3) <= n$.
+
+The conjecture says that $N(d)=3d$ for every $d$. By Corollary 2 the shortfall $3d-N(d)$ stays the same or increases by one at each step. A single exception with $n<3d$ would therefore give one for every larger $d$. Corollary 3 does not show that a saving of two tests occurs at $n=3d$.
 
 *Theorem 4.* $M(8,28)=24$, $M(9,29)=26$ and $M(10,30)=28$.
 
-Section 5 proves Theorems 3 and 4. None of these results gives an exception strictly below the boundary.
+Section 5 proves Theorems 3 and 4 and the corollaries. None of these results gives an exception strictly below the boundary.
 
 = 2. A certificate for the upper bound
 
@@ -58,7 +66,7 @@ The certificate [7] is a full binary tree. Each internal node stores a single un
 
 Let $S$ be a family of candidate masks and $b$ the unused budget. Begin with all weight-nine masks of length 27 and $b=25$. The following recursion reads a single tree from a stream. Here the expression `x AND q` denotes bitwise intersection.
 
-#block(fill: rgb("#f2f6f6"), width: 100%, inset: 10pt)[```text
+#block(fill: rgb("#f2f6f6"), width: 100%, inset: 10pt, breakable: false)[```text
 Visit(S, b)
     read one word q, failing on end of stream
     if q = 0, require |S| = 1 and return
@@ -113,7 +121,7 @@ The builder composes the component trees, substitutes physical labels and delete
 
 = 4. A matching lower bound
 
-Call an item set positive if it must intersect the defective set. We use the following version of the positive-pair bound. Leu [2, Lemmas 2.7–2.8] gives the bound and equality for a positive pair without other pool constraints. The search needs the following extension, which also appears as Lemma 3 in Section 6 of [3]. We include a proof for completeness.
+Call an item set positive if it must intersect the defective set. We use a version of the positive-pair bound. The bound and its first-contact argument are due to Hu, Hwang and Wang [1, Section 3, Lemma 3]. Leu [2, Lemmas 2.7–2.8] states the bound and equality for a positive pair without other pool constraints. The search needs the following extension, which also appears as Lemma 3 in Section 6 of [3]. We include a proof for completeness.
 
 *Lemma.* Fix the total weight and a nonempty family defined by positive pools, one of which is a pair $P={a,b}$ disjoint from every other pool. Suppose at least one item is good. Fix $a$ defective, remove it, decrement the weight, drop $P$ and leave $b$ free. If the reduced family needs $r$ tests, the original family needs at least $r+1$.
 
@@ -128,25 +136,21 @@ $ M(9,26) >= 24 quad "(six levels)," quad M(8,26) >= 23 quad "(ten levels)." $
 
 *Proof of Theorem 2.* A singleton opening costs at least 25 by its miss. For any larger opening, restrict its hit to the family with a specified pair inside it positive. This costs at least $1+M(8,26)$ after the opening. Section 3 supplies both upper bounds. $square$
 
-= 5. A failure at the boundary persists
+= 5. Failures of individual testing persist
 
-Let $F(k,g)=M(k,k+g)$, where $g$ counts the good items. In particular $F(0,g)=F(k,0)=0$. We use three facts.
+We use three facts.
 
-(a) Leu [2, Lemma 2.7]: if $n>d>0$ and a pool of at least two items is known to be positive, then at least $1+M(d-1,n-1)$ further tests are needed.
+(a) Let $n>d>0$. Suppose that nothing is known except that there are exactly $d$ defectives among the $n$ items and that one specified pool of at least two items is positive. Then at least $1+M(d-1,n-1)$ further tests are needed. This is due to Hu, Hwang and Wang [1, Section 3, Lemma 3]. See also Leu [2, Lemma 2.7].
 
 (b) Leu [2, Lemma 2.5]: $M(d,n) <= M(d+1,n)$ for $n>d+1>0$.
 
 (c) $M(d,n) <= M(d,n+1)$, since an item known to be good can be added.
 
-*Relation to earlier work.* The pair recurrence below and the induction that uses it appear in Leu, who proves [2, Proposition 3.8] this way. For even $g$ and $n >= 3d+1$ that proposition reads $F(d,g) <= 2d+g\/2-1$. Propagation lowers this by one, but only from a row of strategies that is already better by one. Leu's Theorem 3.4 assumes $M(d,3d)=3d-1$ and shows that the equality at $d+1$ is then equivalent to $M(d,3d+2)=3d$. It does not address larger $d$ once the equality has failed. The step added here is the downward transfer, for which we found no earlier statement. It turns one failure into the whole starting row that propagation needs.
+*Relation to earlier work.* The downward transfer below is also due to Hu, Hwang and Wang [1, Section 3, Lemma 4], in a form that removes several defectives at once. Our references to Lemmas 3 and 4 of [1] rest on the citations in Wu and Peng [5] and on a machine-read copy of [1] with damaged symbols. We have not checked them against the printed pages. We include a proof in the form used here. Version 1.3.0 of this paper said that we had found no earlier statement of the transfer. That was an oversight. The pair recurrence appears in Leu's proof of [2, Proposition 3.8]. The step criterion below extends Leu's Theorem 3.4 and equation (10) of [3], which concern $n=3d$. We found no earlier statement of Theorem 3, Corollary 2 or Corollary 3. We could not consult the book of Du and Hwang or the 2002 paper of Leu, Lin and Weng cited in [2]. The results follow quickly once the transfer and the recurrence are combined.
 
-*Pair recurrence.* For $k >= 1$ and $g >= 2$,
-$ F(k,g) <= max{1+F(k,g-2), 2+F(k-1,g)}. $
+*Pair recurrence.* For $d >= 1$ and $n >= d+2$,
+$ M(d,n) <= max{1+M(d,n-2), 2+M(d-1,n-1)}. $
 Test two items. A miss removes two goods. After a hit, test the first item. If it is defective, remove it. Otherwise the second is defective, and the first stays as a known good.
-
-*Lemma (propagation).* Let $G >= 4$ be even. If $F(k,G) <= 2k+G\/2-2$ for all $k >= 0$, then $F(k,g) <= 2k+g\/2-2$ for all even $g >= G$ and all $k >= 0$.
-
-*Proof.* Pass from row $g-2$ to row $g$ by induction on $k$. The case $k=0$ holds because $g >= 4$. In the recurrence the miss costs at most $1+2k+(g-2)\/2-2$ and the hit at most $2+2(k-1)+g\/2-2$. Both equal $2k+g\/2-2$. $square$
 
 *Lemma (restoration).* For $N>r >= 1$,
 $ M(r,N+1) <= 1+max{M(r,N), M(r-1,N)} = 1+M(r,N). $
@@ -155,39 +159,66 @@ $ M(r,N+1) <= 1+max{M(r,N), M(r-1,N)} = 1+M(r,N). $
 
 The condition $N>r$ is needed. For $N=r=2$ we have $M(2,3)=2$ but $1+M(2,2)=1$.
 
-*Lemma (downward transfer).* Let $G >= 4$ be even and $B(k)=2k+G\/2-2$. If $2 <= k <= G\/2$ and $F(k,G) <= B(k)$, then $F(k-1,G) <= B(k-1)$.
+*Lemma (downward transfer).* Let $0<d<n$. If $M(d,n) <= n-2$, then $M(d-1,n-1) <= M(d,n)-2$.
 
-*Proof.* Take a tree of depth at most $B(k)$ for $k$ defectives and $G$ goods. Delete known goods from its pools and remove tests whose answer is forced. Follow misses from the root while the tests are singletons. A singleton miss shows only that the tested item is good. After $s$ of them every $k$-subset of the remaining $k+G-s$ items is still possible, so what remains is the full problem $(k,k+G-s)$. While $s <= G-1$ at least one good item remains, so there are at least two candidates and the tree must test again.
+*Proof.* Let $g=n-d$ be the number of good items and take a tree of depth $t=M(d,n)$. Delete known goods from its pools and remove tests whose answer is forced. Follow misses from the root while the tests are singletons. A singleton miss shows only that the tested item is good. After $s$ of them every $d$-subset of the remaining $n-s$ items is still possible, so what remains is the full problem $(d,n-s)$. While $s <= g-1$ at least one good item remains, so there are at least two candidates and the tree must test again.
 
-Suppose the first $G-1$ tests on this path were all singletons. The problem $(k,k+1)$ would then remain. Its only unknown is the single good item, and every pool of two or more items is certain to be positive. Only singleton tests give information, and if they keep hitting, $k$ are needed. So $M(k,k+1)=k$, and the tree has depth at least $G-1+k$. This exceeds $B(k)$ because $k <= G\/2$, a contradiction.
+Suppose the first $g-1$ tests on this path were all singletons. The problem $(d,d+1)$ would then remain. Its only unknown is the single good item, and every pool of two or more items is certain to be positive. Only singleton tests give information, and if they keep hitting, $d$ are needed. So $M(d,d+1)=d$, and the tree has depth at least $g-1+d=n-1$, a contradiction.
 
-Hence after some $s <= G-2$ singleton misses the next test contains at least two items. By (a) its hit needs at least $1+F(k-1,G-s)$ further tests, so $s+1+1+F(k-1,G-s) <= B(k)$, that is,
-$ F(k-1,G-s) <= B(k)-s-2. $
-Now restore the $s$ good items one at a time. Put $r=k-1 >= 1$. Each step starts from $N$ items of which at least $G-s >= 2$ are good, so $N >= r+2$ and the restoration lemma applies. Each step adds at most one test. Therefore $F(k-1,G) <= B(k)-2=B(k-1)$. $square$
+Hence after some $s <= g-2$ singleton misses the next test contains at least two items. By (a) its hit needs at least $1+M(d-1,n-s-1)$ further tests, so
+$ M(d-1,n-s-1) <= t-s-2. $
+If $d=1$, then $M(d-1,n-1)=0 <= t-2$, since this inequality gives $t >= s+2$. If $d >= 2$, restore the $s$ good items one at a time. Each step starts from $N$ items of which $d-1$ are defective and at least $g-s >= 2$ are good, so the restoration lemma applies and adds at most one test. Therefore $M(d-1,n-1) <= t-2$. $square$
 
-*Proof of Theorem 3.* Put $G=2d_0$ and $B(k)=2k+G\/2-2$. The hypothesis is $F(d_0,G) <= B(d_0)$. It fails for $d_0=1$, since $M(1,3)=2$, so $G >= 4$. We check $F(k,G) <= B(k)$ for every $k >= 0$. For $k=0$ it holds because $G >= 4$. For $1 <= k <= d_0$, start from the hypothesis and apply the downward transfer repeatedly. For $k>d_0=G\/2$, individual testing costs $k+G-1 <= B(k)$. Propagation with $g=2d$ now gives $M(d,3d) <= 2d+d-2=3d-2$ for every $d >= d_0$. $square$
+*Lemma (two more items).* Let $0<d<n$. If $M(d,n) <= n-2$, then $M(d,n+2) <= M(d,n)+1$.
 
-The corollary uses only the bound in [6]. The base row $G=18$ can also be checked without Leu's lemmas. The file `hhw_1030.bin.gz` holds a 28-test tree for $(10,30)$ that contains explicit strategies for $g=18$ and $1 <= k <= 9$ within $2k+7$ tests.
+*Proof.* Put $t=M(d,n)$ and use induction on $d$. The pair recurrence gives
+$ M(d,n+2) <= max{1+t, 2+M(d-1,n+1)}. $
+If $d=1$ the second term is 2, and $t >= 2$ by the downward transfer. If $d >= 2$, the downward transfer gives $M(d-1,n-1) <= t-2 <= (n-1)-3$. The hypothesis therefore holds at $(d-1,n-1)$, and by induction $M(d-1,n+1) <= M(d-1,n-1)+1 <= t-1$. $square$
 
-*Proof of Theorem 4.* Propagation gives the upper bounds. The search of Section 4 gives $M(8,28) >= 24$ with eleven levels and $M(10,29) >= 27$ with ten. For $(9,29)$ a singleton opening costs at least $1+M(9,28) >= 1+M(9,27)=26$, and a larger one at least $2+M(8,28)=26$. For $(10,30)$ the same two cases cost at least $1+M(10,29) >= 28$ and $2+M(9,29)=28$. The table in [3] lists $M(10,29)=28$, which also implies $M(10,30) >= 28$. $square$
+*Lemma (step criterion).* Let $0<d<n$. Then $M(d+1,n+1) <= n-1$ if and only if $M(d,n) <= n-3$.
 
-*What remains open.* We know of no exception with $d<n<3d$. The fixed-ratio form of the question asks whether, for each fixed $c<3$, individual testing is optimal for all sufficiently large $d$ and all $n$ with $d<n <= c d$. Theorem 3 concerns only $n=3d$ and does not decide this. Wu and Peng [5] report a positive answer for $c<2.98457$. It is also open whether the saving at $n=3d$ can exceed one test.
+*Proof.* If $M(d+1,n+1) <= n-1$, the downward transfer gives $M(d,n) <= n-3$. Conversely, let $M(d,n) <= n-3$. Since $M(d,d+1)=d$, we have $n >= d+2$. The pair recurrence gives
+$ M(d+1,n+1) <= max{1+M(d+1,n-1), 2+M(d,n)} <= n-1, $
+because $M(d+1,n-1) <= n-2$ by individual testing, or is 0 when $n=d+2$. $square$
+
+*Proof of Theorem 3.* Put $t=M(d,n) <= n-2$. The pair recurrence, individual testing for $(d+1,n+1)$ and the last lemma give
+$ M(d+1,n+3) <= max{1+M(d+1,n+1), 2+M(d,n+2)} <= max{1+n, 3+t} <= n+1. $
+This is the hypothesis at $(d+1,n+3)$, so the second statement follows by iteration. $square$
+
+The condition $d<n$ is needed. We have $M(2,2)=0$ but $M(3,5)=4$.
+
+*Proof of Corollary 1.* Apply Theorem 3 with $c=0$ and $d_0=9$, using only the bound in [6]. There is also a route that avoids (a) and (b). The file `hhw_1030.bin.gz` holds a 28-test tree for $(10,30)$ that contains explicit strategies for $k$ defectives and 18 good items within $2k+7$ tests, for $1 <= k <= 9$. The pair recurrence extends these to every $d >= 9$ by induction [7, `BOUNDARY_FAMILY.md`]. $square$
+
+*Proof of Corollary 2.* We have $M(d,d+1)=d$, and $M(d,n)<n-1$ for $n>3d$ [2, Lemma 2.4], so $N(d)$ exists. By [2, Lemma 2.3], equality at $n>d+1$ implies equality at $n-1$, which gives the first claim. Put $m=N(d)$. Individual testing is not optimal for $(d,m+1)$, so by Theorem 3 it is not optimal for $(d+1,m+4)$. Hence $N(d+1) <= m+3$.
+
+If individual testing were not optimal for $(d+1,m+2)$, then $M(d+1,m+2) <= m$ and the downward transfer would give $M(d,m+1) <= m-2$. But $M(d,m+1) >= M(d,m)=m-1$ by (c). Hence $N(d+1) >= m+2$.
+
+So $N(d+1)=m+2$ exactly when individual testing is not optimal for $(d+1,m+3)$. By the step criterion with $n=m+2$ this means $M(d,m+2) <= m-1$. Since $M(d,m+2) >= m-1$ by (c), this is equality. $square$
+
+*Proof of Corollary 3.* By the step criterion $M(d+1,n+1) <= n-1$. Two more items give $M(d+1,n+3) <= M(d+1,n+1)+1 <= n$. $square$
+
+Larger savings need not persist. Exact computation gives $M(1,8)=3$ and $M(2,11)=7$, so a saving of four tests becomes a saving of three. We do not know whether a saving of exactly three can be lost in this way.
+
+*Proof of Theorem 4.* Start from $M(9,27) <= 25$. The downward transfer gives $M(8,26) <= 23$. Two more items give $M(8,28) <= 24$ and $M(9,29) <= 26$, and Theorem 3 gives $M(10,30) <= 28$. For the lower bounds, the search of Section 4 gives $M(8,28) >= 24$ with eleven levels and $M(10,29) >= 27$ with ten. For $(9,29)$ a singleton opening costs at least $1+M(9,28) >= 1+M(9,27)=26$, and a larger one at least $2+M(8,28)=26$. For $(10,30)$ the same two cases cost at least $1+M(10,29) >= 28$ and $2+M(9,29)=28$. The table in [3] lists $M(10,29)=28$, which also implies $M(10,30) >= 28$. $square$
+
+*What remains open.* We know of no exception with $d<n<3d$. By the step criterion, $M(11,32) <= 30$ if and only if $M(10,31)=28$, since $M(10,31) >= M(10,30)=28$. We do not know whether this holds. The fixed-ratio form of the question asks whether, for each fixed $c<3$, individual testing is optimal for all sufficiently large $d$ and all $n$ with $d<n <= c d$. Theorem 3 keeps the offset $n-3d$ fixed and does not decide this. Wu and Peng [5] report a positive answer for $c<2.98457$. It is also open whether the saving at $n=3d$ can exceed one test.
 
 = 6. Reproducibility and scope
 
-*Certificate check.* Release v1.3.0 [7] contains the complete compressed certificate, verifiers and construction files. A reader interested only in the counterexample can download `hhw_927.bin.gz` and `test_927.py` into one directory and run the first command below. The second command checks the lower bounds in Theorem 2. The third checks the finite lower bounds used for Theorem 4 and the explicit base row in `hhw_1030.bin.gz`. All use Python 3.10 or later with the standard library.
+*Certificate check.* Release v1.4.0 [7] contains the complete compressed certificate, verifiers and construction files. A reader interested only in the counterexample can download `hhw_927.bin.gz` and `test_927.py` into one directory and run the first command below. The second command checks the lower bounds in Theorem 2. The third checks the finite lower bounds used for Theorem 4 and the explicit strategies in `hhw_1030.bin.gz`. The fourth computes $M(d,n)$ exactly for $2 <= d<n <= 8$ and for 15 larger cases with $d <= 4$ and $n <= 13$, and uses $M(1,n)=ceil(log_2 n)$. On these values it tests the restoration lemma, the pair recurrence, the other lemmas of Section 5, Theorem 3 and Corollaries 2 and 3. It finds $N(d)=3d$ for $d <= 4$, so it sees only steps of three in Corollary 2. It is a check and not part of the proofs, except that it computes the value $M(2,11)=7$ quoted above. All use Python 3.10 or later with the standard library.
 
-#block(fill: rgb("#f2f6f6"), width: 100%, inset: 10pt)[```text
+#block(fill: rgb("#f2f6f6"), width: 100%, inset: 10pt, breakable: false)[```text
 python -B test_927.py
 python -B -m unittest -v test_lower_927
 python -B -m unittest -v test_1030
+python -B test_offset.py
 ```]
 
 *Formal upper bound.* The file `formal/HHW.lean` defines exact-weight inputs by adjoining good and defective bits. A strategy of budget $h$ is either a leaf predicting a mask or, for positive budget, a legal test with two strategies of budget $h-1$. The evaluation rule examines only the OR answer. The theorem `HHW.upper` states that a strategy of budget 25 returns the correct input mask for every nine-defective assignment on 27 items.
 
 The proof shows that the enumeration covers every input and that successful checking of any proposed sequence of masks implies existence of a correct strategy. It then uses Lean 4.12.0 and `native_decide` for the concrete finite computation. This step trusts the Lean compiler and runtime through `Lean.ofReduceBool`. The theorem concerns existence. It does not certify the file format, the lower bounds, the search history or anything in Section 5.
 
-*Provenance.* The tree first appeared in repository commit #link(repo+"/commit/67de02a2bab81a8f5c28b65dbaef033a5c1861a4")[`67de02a`]. OpenAI Codex assisted with the search, proofs, software and drafting. A separate AI-assisted audit using Claude checked the tree by both input traversal and per-leaf counting, repeated the lower-bound search with separate code and compiled the Lean proof. It also checked the tree in [6] on every input and derived the base row in Section 5 from that tree alone. The audit and the original lower-bound programs share the pair reduction. Codex found the propagation argument and the 30-item tree. Claude found the proof of Theorem 3 while auditing them, and assisted with revising this paper. Codex then refereed that proof, reaching its verdict before reading the audit, and reported no error. It suggested several clarifications adopted here. Because both systems contributed to this work, neither check replaces an outside review. This preprint has not undergone human peer review. The counterexample was first posted in [6], and we claim no priority for it. Version 1.1.0 of this paper did not cite [6], which we found after its release.
+*Provenance.* The tree first appeared in repository commit #link(repo+"/commit/67de02a2bab81a8f5c28b65dbaef033a5c1861a4")[`67de02a`]. OpenAI Codex assisted with the search, proofs, software and drafting. A separate AI-assisted audit using Claude checked the tree by both input traversal and per-leaf counting, repeated the lower-bound search with separate code and compiled the Lean proof. It also checked the tree in [6] on every input and derived the strategies with 18 good items in Section 5 from that tree alone. The audit and the original lower-bound programs share the pair reduction. Codex found the 30-item tree and the propagation argument used with it. Claude found the proof that failures at $n=3d$ persist while auditing them, and assisted with revising this paper. Codex refereed that proof, reaching its verdict before reading the audit, and reported no error. Codex then proposed the general form in Theorem 3. Claude refereed it, supplied the condition $0<d<n$ and added a first form of Corollary 2 with the weaker lower bound $N(d)+1$. In a further review Codex proposed the bound $N(d)+2$, the criterion for equality and Corollary 3. Claude refereed these, checked them against a separate exact solver, and found that a saving of four tests need not persist. Because both systems contributed to this work, neither check replaces an outside review. This preprint has not undergone human peer review. The counterexample was first posted in [6], and we claim no priority for it. Version 1.1.0 of this paper did not cite [6], which we found after its release.
 
 = References
 
@@ -204,6 +235,6 @@ The proof shows that the enumeration covers every input and that successful chec
 
 [6] NickPlaysCrypto. #link("https://github.com/lefttosolve-bio/left-to-solve-biology/pull/933")[Nine defectives among 27 items can be identified in 25 tests]. Research note prepared with Codex assistance, left-to-solve-biology pull request 933, 15 December 2026.
 
-[7] C. D. Spergel. #link(repo+"/releases/tag/v1.3.0")[HHW decision trees, construction and checks, v1.3.0]. #link(repo)[github.com/cspergel/hhw-conjecture].
+[7] C. D. Spergel. #link(repo+"/releases/tag/v1.4.0")[HHW decision trees, construction and checks, v1.4.0]. #link(repo)[github.com/cspergel/hhw-conjecture].
 
 #meta[© 2026 Craig David Spergel, DO. Paper and both certificates licensed under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0].]

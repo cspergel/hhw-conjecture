@@ -159,8 +159,10 @@ is at least one good item. If we fix one specified member defective,
 remove it and leave its partner free, the original problem costs at
 least one more test than the reduced one.
 
+The bound and its first-contact argument are due to [Hu, Hwang and
+Wang (1981), Section 3, Lemma 3](https://doi.org/10.1137/0602011).
 [Leu (2008), Lemma 2.7](https://doi.org/10.1017/S1446181108000175)
-gives the lower bound for a specified positive pool of size at least
+states the lower bound for a specified positive pool of size at least
 two without further positive requirements. Lemma 2.8 gives equality
 for a pair in that setting. The finite searches also use the extension
 to a pair disjoint from other required positive pools. We give the

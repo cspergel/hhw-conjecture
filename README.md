@@ -3,9 +3,11 @@
 ## Every boundary point from nine defectives onward
 
 **$M(d,3d)\le 3d-2$ for every integer $d\ge9$.** Section 5 of
-[the paper](paper/HHW.pdf) proves that one failure at $n=3d$ forces
-failure for every larger $d$, so NickPlaysCrypto's (9,27) strategy
-already implies this family. [A second proof](BOUNDARY_FAMILY.md) uses
+[the paper](paper/HHW.pdf) proves that if individual testing is not
+optimal for d defectives among n items, with $0<d<n$, then it is not
+optimal for $d+1$ among $n+3$. The largest n for which individual testing
+is optimal grows by two or three when d increases by one. NickPlaysCrypto's (9,27) strategy
+therefore already implies this family. [A second proof](BOUNDARY_FAMILY.md) uses
 explicit base strategies and also gives **$M(10,30)=28$**. The [30-item tree](hhw_1030.bin.gz) is checked
 on all 30,045,015 inputs. The induction uses a finite set of
 smaller trees that can also be checked directly.
@@ -15,9 +17,9 @@ for nine defectives among 27 items.
 
 ## A counterexample at nine defectives
 
-[Preprint (PDF)](paper/HHW.pdf) · [Version 1.3.0 and replication files](https://github.com/cspergel/hhw-conjecture/releases/tag/v1.3.0) · [Lean upper bound](formal/README.md)
+[Preprint (PDF)](paper/HHW.pdf) · [Version 1.4.0 and replication files](https://github.com/cspergel/hhw-conjecture/releases/tag/v1.4.0) · [Lean upper bound](formal/README.md)
 
-Cite as: C. D. Spergel, *Counterexamples to the Hu–Hwang–Wang conjecture for adaptive group testing at every d ≥ 9*, v1.3.0 (2026), [doi:10.5281/zenodo.25603911](https://doi.org/10.5281/zenodo.25603911). This DOI covers all versions.
+Cite as: C. D. Spergel, *Counterexamples to the Hu–Hwang–Wang conjecture for adaptive group testing at every d ≥ 9*, v1.4.0 (2026), [doi:10.5281/zenodo.25603911](https://doi.org/10.5281/zenodo.25603911). This DOI covers all versions.
 
 **Earlier counterexample.** NickPlaysCrypto posted [a different 25-test strategy for (9,27)](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/933) on December 15, 2026, before this one. The note does not claim that 25 is optimal. That lower bound follows from [values reported by Yolanda101](https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md) on December 10. This repository gives a separate computation.
 
