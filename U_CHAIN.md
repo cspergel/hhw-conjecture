@@ -1,5 +1,7 @@
 # A forced pair and the two remaining linked triples
 
+**Follow-up.** [The 25-test construction](COUNTEREXAMPLE.md) solves the 39,616-input problem via 163840 and 18.
+
 **Unreviewed computer-assisted research draft.** Under the earlier
 reductions through [U_FOUR](U_FOUR.md) and [U_TARGET](U_TARGET.md),
 the disjoint core U admits height 21 if and only if **39,616**

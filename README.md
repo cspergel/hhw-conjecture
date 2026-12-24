@@ -1,14 +1,31 @@
 # Hu–Hwang–Wang research notebook
 
-**December 23 research drafts.** Under the earlier reductions,
-[the sixth miss](SIXTH_MISS.md) excludes the overlapping core.
-The disjoint core [reduces to 39,616 inputs at height 16](U_CHAIN.md).
-One pair is forced in the [70,209-input family](U_TARGET.md).
-Its miss fits, and its hit has six remaining query types.
-[Splitting the wing count](REUSE_WING_SPLIT.md) improves the conditional
-return coefficient from .192723 to .191423. Neither M(9,27) nor the full conjecture is proved here.
+## A counterexample at nine defectives
 
-**Status: exploratory, unreviewed.** The full conjecture remains unresolved here. [Wu and Peng’s December 12 manuscript](https://github.com/zxcipo753/hu-hwang-wang-group-testing-bound-157-57/blob/8a584249f9492c7b6376982314318b81758edd27/main.tex) claims every fixed ratio below 2.984575189282555… for sufficiently large d, exceeding the targets here. [Earlier weighted Kraft work](https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md) also predates these notes. See [the audit](AUDIT.md) for reproduction details, the scope of the local ceilings, and limits on realizing their mask example.
+**December 23, 2026. Unreviewed computer-assisted research draft.**
+[The result and proof](COUNTEREXAMPLE.md) give **M(9,27) = 25**.
+The Hu-Hwang-Wang conjecture predicts 26. The [complete decision
+tree](hhw_927.bin.gz) separates all 4,686,825 inputs using at most
+25 adaptive OR tests. The tree alone suffices to check the counterexample.
+The lower bound is separate.
+
+~~~sh
+python -B test_927.py
+python -B -m unittest -v test_lower_927
+~~~
+
+The [C++ verifier](verify_927.cpp) and [tree builder](build_927.py)
+provide additional checks. See [reproduction instructions](COUNTEREXAMPLE.md).
+Older notes below record the investigation at earlier stages.
+Their conditional reductions are unnecessary for the upper bound.
+
+## Asymptotic research
+
+The finite example leaves the sufficiently-large-d question open.
+[Opening misses](REUSE_OPENING_MISSES.md) improve the conditional
+return coefficient from .191423 to .179794 under the stated contact rules.
+
+[Wu and Peng’s December 12 manuscript](https://github.com/zxcipo753/hu-hwang-wang-group-testing-bound-157-57/blob/8a584249f9492c7b6376982314318b81758edd27/main.tex) claims every fixed ratio below 2.984575189282555… for sufficiently large d, exceeding the targets here. [Earlier weighted Kraft work](https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md) also predates these notes. See [the audit](AUDIT.md) for reproduction details, the scope of the local ceilings, and limits on realizing their mask example.
 
 The [neighbor argument](NEIGHBORS.md) targets 2.939 for sufficiently large d. Section 6 exhibits a 27-item obstruction to reaching 2.94 with the same two parameter inequalities. Section 7 describes independent finite attacks on the weighted lemma.
 

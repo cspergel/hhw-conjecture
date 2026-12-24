@@ -1,5 +1,7 @@
 # Splitting the wing count by the other wing
 
+**Follow-up.** [Opening misses](REUSE_OPENING_MISSES.md) improve the conditional bound to .179794.
+
 **Unreviewed conditional research draft.** Under the hypotheses of
 [REUSE_SHARED](REUSE_SHARED.md), with the full fresh block labels in
 the underlying record of [REUSE_EXACT](REUSE_EXACT.md), the expected
