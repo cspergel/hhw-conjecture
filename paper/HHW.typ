@@ -1,0 +1,147 @@
+#set document(title: "A counterexample to the Hu–Hwang–Wang conjecture for adaptive group testing", author: "Craig Spergel")
+#let ink = rgb("#172d42")
+#let teal = rgb("#00665f")
+#let meta(it) = text(font: "Libertinus Serif", size: 9pt, fill: teal, it)
+#set page(paper: "us-letter", margin: (x: 1.03in, top: 0.95in, bottom: 0.95in),
+  header: [#meta[CRAIG SPERGEL  /  ADAPTIVE GROUP TESTING] #h(1fr) #meta[RESEARCH PREPRINT   ·   v1.0]],
+  footer: context [#meta[24 December 2026   /   Unreviewed] #h(1fr) #meta[HHW   /   #counter(page).display()]])
+#set text(font: "Libertinus Serif", size: 11.5pt, lang: "en", fill: ink)
+#set par(justify: true, leading: 0.67em, spacing: 0.88em)
+#show heading: set text(fill: teal, size: 15pt)
+#show link: set text(fill: teal)
+#show raw: set text(size: 9pt)
+#let repo = "https://github.com/cspergel/hhw-conjecture"
+#let tab(cols, ..args) = block(width: 100%)[#set text(size: 10.5pt)
+#table(columns: cols, inset: 5pt, stroke: (x,y) => (bottom: 0.4pt + rgb("#b3c8c8")),
+ fill: (x,y) => if y==0 {rgb("#e3f0ee")}, align: (x,y) => if x==0 {left} else {right}, ..args)]
+#block[
+#set par(justify: false)
+#text(size: 21pt, weight: "bold")[A counterexample to the Hu–Hwang–Wang \
+conjecture for adaptive group testing]]
+#v(5pt)
+#text(size: 14pt)[Craig Spergel]
+#v(8pt)
+#line(length: 100%, stroke: 1pt + teal)
+
+*Abstract.* For nine known defectives among 27 items, a fixed binary decision tree identifies every possible defective set in at most 25 noiseless adaptive OR tests. This is one fewer than individual testing requires in the worst case. The tree separates all 4,686,825 inputs and refutes the universal conjecture of Hu, Hwang and Wang. A separate finite lower-bound calculation gives $M(9,27)=25$ and $M(8,26)=23$. The upper bound can be checked directly from the accompanying certificate, without reconstructing the search or using the lower-bound argument.
+
+= 1. The boundary case
+
+An input is a set $X subset.eq {0, dots, n-1}$ of known size $d$. A test selects a nonempty pool $Q$ and reports whether $Q inter X != emptyset$. The pool may depend on previous answers. Write $M(d,n)$ for the minimum possible worst-case number of tests needed to identify $X$ exactly. Testing items individually takes at most $n-1$ queries, because the known weight determines the last bit.
+
+Hu, Hwang and Wang [1] conjectured that this bound is optimal for $0 < d < n <= 3d$. Leu [2] discusses equivalent formulations. The point $(9,27)$ lies on the conjectured boundary. The working paper [3] identifies $M(8,26) >= 24$ as the question underlying the proposed equality at this point. The construction here gives the opposite inequality $M(8,26) <= 23$.
+
+*Theorem 1.* $M(9,27) <= 25$. In particular the universal conjecture is false.
+
+*Proof.* Section 2 specifies a binary decision tree and the exhaustive verification that every leaf identifies one input, with maximum depth 25. Section 3 describes how the tree was obtained. The verification needs only the tree. $square$
+
+*Theorem 2.* $M(9,27) = 25$ and $M(8,26) = 23$. The lower bounds follow in Section~4.
+
+This example does not decide whether there are infinitely many exceptions, whether individual testing is optimal at $n=3d$ for all sufficiently large $d$, or whether any exception occurs strictly below the boundary.
+
+#pagebreak()
+= 2. A certificate for the upper bound
+
+The certificate [4] is a full binary tree. Each internal node stores a single unsigned integer $q$ with $0 < q < 2^27$. Its set bits specify the physical items in the next pool. In the preorder file a zero word denotes a leaf. A nonzero word is followed by the complete miss subtree and then the complete hit subtree. The words have 32 bits each and are stored in little-endian order.
+
+Let $S$ be a family of candidate masks and $b$ the unused budget. Begin with all weight-nine masks of length 27 and $b=25$. The following recursion reads a single tree from a stream. Here the expression `x AND q` denotes bitwise intersection.
+
+#block(fill: rgb("#f2f6f6"), width: 100%, inset: 10pt)[```text
+Visit(S, b)
+    read one word q, failing on end of stream
+    if q = 0, require |S| = 1 and return
+    require 0 < q < 2^27 and b > 0
+    A = { x in S with (x AND q) = 0 }
+    require A and S minus A both nonempty
+    Visit(A, b - 1)
+    Visit(S minus A, b - 1)
+```]
+
+After the root call require end of stream. Induction on subtrees shows that a successful call identifies each member of $S$ within $b$ queries. At a leaf the sole member is the decoder. At an internal node the physical OR answer selects exactly the child whose family contains the input. Thus the next query depends only on the preceding answers. No auxiliary labels are supplied during play.
+
+#tab((1fr,1.3fr,1fr,1.3fr,1fr,1.3fr,1fr,1.3fr),
+ [Tests],[Leaves],[Tests],[Leaves],[Tests],[Leaves],[Tests],[Leaves],
+ [10],[1],[14],[762],[18],[24,048],[22],[379,354],
+ [11],[11],[15],[2,082],[19],[48,070],[23],[730,692],
+ [12],[61],[16],[5,110],[20],[94,445],[24],[1,265,096],
+ [13],[240],[17],[11,440],[21],[188,741],[25],[1,936,672])
+#meta[Table 1. Leaf depths of the complete certificate. The 4,686,825 leaves account for all inputs.]
+
+The Python verifier implements this partition check. A second verifier in C++ parses the file first. It loops over every 27-bit integer of weight nine, follows the stored queries and rejects any repeated leaf. Both give Table 1. The last column shows that a substantial fraction of inputs use the full budget.
+
+The file contains 9,373,649 words after decompression. Its SHA-256 digest is
+#raw("e6d416922b0e74105fdb5466cf347624e1bd1ec5c37edbaefab2be5647a5b378", block: true)
+The digest identifies the artifact. Correctness follows from the exhaustive check.
+
+#pagebreak()
+= 3. Construction of the strategy
+
+Test items 0 and 26 together. A miss leaves nine defectives among 25 items, so at most 24 more tests suffice. On a hit, test item 26. A singleton hit fixes that item defective and leaves eight defectives among 26. A singleton miss fixes item 0 defective instead. This latter problem embeds in the former by using a known good in the slot for item 0 and omitting that slot from subsequent tests. The two initial hits give a complete 23-test strategy for $(8,26)$.
+
+#tab((2.3fr,1.3fr,1.3fr),[Initial answers],[Inputs],[Tests left],
+ [Pair misses],[2,042,975],[24],
+ [Pair hits, singleton misses],[1,081,575],[23],
+ [Both hit],[1,562,275],[23])
+
+*The 26-item strategy.* Test disjoint triples 7 and 56 in that order, using decimal masks. A first miss leaves 23 items and 22 tests. A second miss leaves a specified positive triple on 23 items with 21 tests. The builder handles this case by testing outside pairs, resolving a positive pair by one singleton, and using binary search once only one defective remains.
+
+After two hits, 707,617 assignments remain with 21 tests. Test the disjoint triples 448, 3584 and 28672, stopping the schedule early after two initial misses. With two hits among these three tests, exchange triples so that 28672 is the missed one. The positive pools are now 7, 56, 448 and 3584. The following part of the construction is shared by all three such histories.
+
+#tab((1fr,1fr,1fr,1fr,1fr),[Query mask],[Inputs],[Budget],[Miss],[Hit],
+ [32769],[120,447],[18],[50,238],[70,209],
+ [65544],[70,209],[17],[30,593],[39,616],
+ [163840],[39,616],[16],[17,524],[22,092],
+ [18],[22,092],[15],[10,248],[11,844])
+#meta[Table 2. Each subsequent row follows a hit. Budgets include the query shown.]
+
+The first two pairs each attach a new item to a different triple. The third pair extends the first at its new endpoint. The final query joins items 1 and 4 from the original triples. Its miss and hit admit height-14 trees beginning with masks 262208 and 262180, respectively. The query on this last row is especially sensitive to the preceding incidence pattern. A different pair extension can give equal branch sizes and a different feasibility outcome.
+
+The builder composes the component trees, substitutes physical labels and deletes forced tests. The full tree includes every branch omitted from this description. Rebuilding it from the supplied components reproduces the raw bytes exactly.
+
+
+#pagebreak()
+= 4. A matching lower bound
+
+Call an item set positive if it must intersect the defective set. We use the following version of the positive-pair bound. Leu [2, Lemmas 2.7–2.8] gives the bound and equality for a positive pair without other pool constraints. The search needs the following extension.
+
+*Lemma.* Fix the total weight and a nonempty family defined by positive pools, one of which is a pair $P={a,b}$ disjoint from every other pool. Suppose at least one item is good. Fix $a$ defective, remove it, decrement the weight, drop $P$ and leave $b$ free. If the reduced family needs $r$ tests, the original family needs at least $r+1$.
+
+*Proof.* Take an optimal tree without redundant tests. Every longest path touches $P$. Otherwise both pair members must be defective at the leaf, since interchanging them preserves the answers. Its sibling is also a deepest leaf with both members defective. By equal weight some outside item is defective at the sibling and good at the first leaf. Add this item to the first defective set and remove $a$. The pair remains positive and every other positive pool is preserved. No earlier miss queried the added item, since it was defective at the sibling. Thus a third input reaches the parent of two leaves, a contradiction. A tree consisting of one leaf is impossible by interchange or by exchanging one of two defective pair members for a good outside item.
+
+At each first touch interchange the labels of the pair throughout that subtree if needed to include $a$ in the test. The family reaching that node is invariant under this swap. Fixing $a$ defective now permits skipping that test and following its hit branch. Every formerly longest path loses at least one test. This gives the reduction. $square$
+
+*Finite checks.* A state records the live items, weight, positive pools and budget $h$. More than $2^h$ candidates proves failure. Otherwise enumerate informative tests for which neither child exceeds $2^(h-1)$ candidates. Items with identical incidence in the pools can be permuted, so only the number drawn from each incidence class matters. On a miss remove queried items. On a hit add the pool. Drop redundant supersets, remove forced defective singletons and apply the lemma to isolated pairs, charging one further test per pair.
+
+Reject a test if a child fails. Reject a state only if every possible test fails. The rule is sound by induction on the lookahead, with an inconclusive cutoff unless capacity already fails. Two implementations, one counting by inclusion–exclusion and one explicitly listing assignments, give
+$ M(9,26) >= 24 quad "(six levels)," quad M(8,26) >= 23 quad "(ten levels)." $
+
+*Proof of Theorem 2.* A singleton opening costs at least 25 by its miss. For any larger opening, restrict its hit to the family with a specified pair inside it positive. This costs at least $1+M(8,26)$ after the opening. Section 3 supplies both upper bounds. $square$
+
+#pagebreak()
+= 5. Reproducibility and scope
+
+*Certificate check.* Release v1.0.0 [4] contains the complete compressed certificate, verifiers and construction files. A reader interested only in the counterexample can download `hhw_927.bin.gz` and `test_927.py` into one directory and run the first command below. The second command checks the lower bound. Both use Python 3.10 or later with the standard library.
+
+#block(fill: rgb("#f2f6f6"), width: 100%, inset: 10pt)[```text
+python -B test_927.py
+python -B -m unittest -v test_lower_927
+```]
+
+*Formal upper bound.* The file `formal/HHW.lean` defines exact-weight inputs by adjoining good and defective bits. A strategy of budget $h$ is either a leaf predicting a mask or, for positive budget, a legal test with two strategies of budget $h-1$. The evaluation rule examines only the OR answer. The theorem `HHW.upper` states that a strategy of budget 25 returns the correct input mask for every nine-defective assignment on 27 items.
+
+The proof shows that the enumeration covers every input and that successful checking of any proposed sequence of masks implies existence of a correct strategy. It then uses Lean 4.12.0 and `native_decide` for the concrete finite computation. This step trusts the Lean compiler and runtime through `Lean.ofReduceBool`. The theorem concerns existence. It does not certify the file format, the lower bound or the search history.
+
+*Provenance.* The tree first appeared in repository commit #link(repo+"/commit/67de02a2bab81a8f5c28b65dbaef033a5c1861a4")[`67de02a`]. OpenAI Codex assisted with the search, proofs, software and drafting. A separate AI-assisted audit using Claude checked the tree by both input traversal and per-leaf counting. The audit and the original lower-bound programs share the pair reduction. This preprint has not undergone human peer review. No claim of priority is made.
+
+= References
+
+#show: set text(size: 10.4pt)
+[1] M. C. Hu, F. K. Hwang and J. K. Wang. A boundary problem for group testing. _SIAM Journal on Algebraic Discrete Methods_ *2* (1981), 81–87. #link("https://doi.org/10.1137/0602011")[doi:10.1137/0602011].
+
+[2] M.-G. Leu. A note on the Hu–Hwang–Wang conjecture for group testing. _The ANZIAM Journal_ *49* (2008), 561–571. #link("https://doi.org/10.1017/S1446181108000175")[doi:10.1017/S1446181108000175].
+
+[3] Yolanda101. #link("https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md#L272")[A weighted Kraft inequality for adaptive group testing]. Working paper, 10 December 2026, “Next boundary”, revision `0529b29`.
+
+[4] C. Spergel. #link(repo+"/releases/tag/v1.0.0")[HHW decision tree, construction and checks, v1.0.0]. #link(repo)[github.com/cspergel/hhw-conjecture].
+
+#meta[© 2026 Craig Spergel. Paper and certificate licensed under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0].]

@@ -2,6 +2,12 @@
 
 ## A counterexample at nine defectives
 
+[Preprint (PDF)](paper/HHW.pdf) ? [Version 1.0.0 and replication files](https://github.com/cspergel/hhw-conjecture/releases/tag/v1.0.0) ? [Lean upper bound](formal/README.md)
+
+The Lean 4.12.0 proof establishes existence of a strategy using at most 25 tests.
+Its finite computation uses `native_decide`. The exact lower bound is checked
+separately by two programs. See the [reproduction and license notes](paper/README.md).
+
 **December 23, 2026. Unreviewed computer-assisted research draft.**
 [The result and proof](COUNTEREXAMPLE.md) give **M(9,27) = 25**.
 The Hu-Hwang-Wang conjecture predicts 26. The [complete decision
