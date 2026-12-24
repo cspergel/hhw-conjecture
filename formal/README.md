@@ -5,7 +5,7 @@ With Python 3.10+ and Lean 4.12.0, run from the repository root.
 ~~~sh
 python -B formal/prepare.py
 cd formal
-lean -s 65536 HHW.lean
+lean -s 65536 ./HHW.lean
 ~~~
 
 The preparation script turns every little-endian word of the gzip certificate into five printable base-64 digits, least significant first, with ASCII offset 32. It produces a disposable 46,868,245-byte file named `tree.ascii`. No Mathlib dependencies are needed. A successful run prints
