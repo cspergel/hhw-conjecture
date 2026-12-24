@@ -23,6 +23,13 @@ unresolved row of the conjecture. This example leaves open whether
 the equality holds for all sufficiently large d, or fails infinitely
 often. It gives no counterexample with $n<3d$.
 
+### Earlier counterexample
+
+NickPlaysCrypto posted [a different 25-test strategy for nine defectives
+among 27 items](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/933)
+on December 15, 2026, eight days before this draft. That note claims the
+upper bound $M(9,27)\le25$ and does not claim the matching lower bound.
+
 ### Earlier reduction
 
 The December 10 working paper [*A weighted Kraft inequality for

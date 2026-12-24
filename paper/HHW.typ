@@ -3,7 +3,7 @@
 #let teal = rgb("#00665f")
 #let meta(it) = text(font: "Libertinus Serif", size: 9pt, fill: teal, it)
 #set page(paper: "us-letter", margin: (x: 1.03in, top: 0.95in, bottom: 0.95in),
-  header: [#meta[CRAIG DAVID SPERGEL, DO  /  ADAPTIVE GROUP TESTING] #h(1fr) #meta[RESEARCH PREPRINT   ·   v1.1.0]],
+  header: [#meta[CRAIG DAVID SPERGEL, DO  /  ADAPTIVE GROUP TESTING] #h(1fr) #meta[RESEARCH PREPRINT   ·   v1.2.0]],
   footer: context [#meta[24 December 2026   /   Unreviewed] #h(1fr) #meta[HHW   /   #counter(page).display()]])
 #set text(font: "Libertinus Serif", size: 11.5pt, lang: "en", fill: ink)
 #set par(justify: true, leading: 0.67em, spacing: 0.88em)
@@ -23,7 +23,7 @@ conjecture for adaptive group testing]]
 #v(8pt)
 #line(length: 100%, stroke: 1pt + teal)
 
-*Abstract.* Given exactly nine defectives among 27 items, a fixed binary decision tree identifies every possible defective set in at most 25 noiseless adaptive OR tests. This is one fewer than individual testing requires in the worst case. The tree separates all 4,686,825 inputs and refutes the universal conjecture of Hu, Hwang and Wang. A separate finite lower-bound calculation gives $M(9,27)=25$ and $M(8,26)=23$. The upper bound can be checked directly from the accompanying certificate, without reconstructing the search or using the lower-bound argument.
+*Abstract.* Hu, Hwang and Wang conjectured that individual testing is optimal for exactly $d$ defectives among $n <= 3d$ items. On 15 December 2026 NickPlaysCrypto [6] posted a counterexample, a strategy that identifies nine defectives among 27 items in at most 25 noiseless adaptive OR tests. This is one fewer than individual testing requires in the worst case. We give a different decision tree with the same bound and a finite lower-bound calculation showing that 25 is optimal. Thus $M(9,27)=25$, and also $M(8,26)=23$. Our tree separates all 4,686,825 inputs. It can be checked directly from the accompanying certificate, without the search or the lower-bound argument.
 
 = 1. The boundary case
 
@@ -31,11 +31,13 @@ An input is a set $X subset.eq {0, dots, n-1}$ of known size $d$. A test selects
 
 Hu, Hwang and Wang [1] conjectured that this bound is optimal for $0 < d < n <= 3d$. Leu [2] discusses equivalent formulations. The point $(9,27)$ lies on the conjectured boundary.
 
-Three recent preprints leave this case open. The working paper [3] reports the conjectured equality for every $d <= 8$. It also reduces the case $(9,27)$ to the question whether $M(8,26) >= 24$. Jung [4] reports $M(7,21)=20$ and $M(8,24)=23$ and asks whether $M(9,27)=26$. Wu and Peng [5] report that individual testing is optimal for $n <= c d$ and all sufficiently large $d$, for each fixed $c$ below $2.98457$. The construction here gives $M(8,26) <= 23$, which answers the question in [3] negatively. If the results reported for $d <= 8$ are correct, nine is the smallest $d$ for which the conjecture fails.
+NickPlaysCrypto [6] settled this case negatively on 15 December 2026 with an explicit 25-test strategy and an exhaustive verifier. Our tree first appeared in our repository on 23 December. The two trees differ, as their leaf-depth counts show. The note [6] claims only the upper bound. We know of no earlier statement of the lower bounds in Theorem 2.
 
-*Theorem 1.* $M(9,27) <= 25$. In particular the universal conjecture is false.
+Three other recent preprints do not settle this case. The working paper [3] reports the conjectured equality for every $d <= 8$. It also reduces the case $(9,27)$ to the question whether $M(8,26) >= 24$. Jung [4] reports $M(7,21)=20$ and $M(8,24)=23$ and asks whether $M(9,27)=26$. Wu and Peng [5] report that individual testing is optimal for $n <= c d$ and all sufficiently large $d$, for each fixed $c$ below $2.98457$. The strategy in [6] and the one here both give $M(8,26) <= 23$, which answers the question in [3] negatively. If the results reported for $d <= 8$ are correct, nine is the smallest $d$ for which the conjecture fails.
 
-*Proof.* Section 2 specifies a binary decision tree and the exhaustive verification that every leaf identifies one input, with maximum depth 25. Section 3 describes how the tree was obtained. The verification needs only the tree. $square$
+*Theorem 1* (NickPlaysCrypto [6]). $M(9,27) <= 25$. In particular the universal conjecture is false.
+
+*Proof.* We give a separate proof. Section 2 specifies a binary decision tree and the exhaustive verification that every leaf identifies one input, with maximum depth 25. Section 3 describes how the tree was obtained. The verification needs only the tree. $square$
 
 *Theorem 2.* $M(9,27) = 25$ and $M(8,26) = 23$. The lower bounds follow in Section~4.
 
@@ -44,7 +46,7 @@ This example does not decide whether there are infinitely many exceptions, wheth
 #pagebreak()
 = 2. A certificate for the upper bound
 
-The certificate [6] is a full binary tree. Each internal node stores a single unsigned integer $q$ with $0 < q < 2^27$. Its set bits specify the physical items in the next pool. In the preorder file a zero word denotes a leaf. A nonzero word is followed by the complete miss subtree and then the complete hit subtree. The words have 32 bits each and are stored in little-endian order.
+The certificate [7] is a full binary tree. Each internal node stores a single unsigned integer $q$ with $0 < q < 2^27$. Its set bits specify the physical items in the next pool. In the preorder file a zero word denotes a leaf. A nonzero word is followed by the complete miss subtree and then the complete hit subtree. The words have 32 bits each and are stored in little-endian order.
 
 Let $S$ be a family of candidate masks and $b$ the unused budget. Begin with all weight-nine masks of length 27 and $b=25$. The following recursion reads a single tree from a stream. Here the expression `x AND q` denotes bitwise intersection.
 
@@ -96,6 +98,8 @@ After two hits, 707,617 assignments remain with 21 tests. This is a family with 
  [18],[22,092],[15],[10,248],[11,844])
 #meta[Table 2. Each subsequent row follows a hit. Budgets include the query shown.]
 
+The strategy in [6] has the same overall plan of a pair, a singleton and then disjoint triples. It also reaches the 120,447-input family in the first row, and its first test there gives the same split.
+
 The first two pairs each attach a new item to a different triple. The third pair extends the first at its new endpoint. The final query joins items 1 and 4 from the original triples. Its miss and hit admit height-14 trees beginning with masks 262208 and 262180, respectively. The query on this last row is especially sensitive to the preceding incidence pattern. A different pair extension can give equal branch sizes and a different feasibility outcome.
 
 The builder composes the component trees, substitutes physical labels and deletes forced tests. The full tree includes every branch omitted from this description. Rebuilding it from the supplied components reproduces the raw bytes exactly.
@@ -122,7 +126,7 @@ $ M(9,26) >= 24 quad "(six levels)," quad M(8,26) >= 23 quad "(ten levels)." $
 #pagebreak()
 = 5. Reproducibility and scope
 
-*Certificate check.* Release v1.1.0 [6] contains the complete compressed certificate, verifiers and construction files. A reader interested only in the counterexample can download `hhw_927.bin.gz` and `test_927.py` into one directory and run the first command below. The second command checks the lower bound. Both use Python 3.10 or later with the standard library.
+*Certificate check.* Release v1.2.0 [7] contains the complete compressed certificate, verifiers and construction files. A reader interested only in the counterexample can download `hhw_927.bin.gz` and `test_927.py` into one directory and run the first command below. The second command checks the lower bound. Both use Python 3.10 or later with the standard library.
 
 #block(fill: rgb("#f2f6f6"), width: 100%, inset: 10pt)[```text
 python -B test_927.py
@@ -133,7 +137,7 @@ python -B -m unittest -v test_lower_927
 
 The proof shows that the enumeration covers every input and that successful checking of any proposed sequence of masks implies existence of a correct strategy. It then uses Lean 4.12.0 and `native_decide` for the concrete finite computation. This step trusts the Lean compiler and runtime through `Lean.ofReduceBool`. The theorem concerns existence. It does not certify the file format, the lower bound or the search history.
 
-*Provenance.* The tree first appeared in repository commit #link(repo+"/commit/67de02a2bab81a8f5c28b65dbaef033a5c1861a4")[`67de02a`]. OpenAI Codex assisted with the search, proofs, software and drafting. A separate AI-assisted audit using Claude checked the tree by both input traversal and per-leaf counting, repeated the lower-bound search with separate code and compiled the Lean proof. The audit and the original lower-bound programs share the pair reduction. Claude also assisted with revising this paper. This preprint has not undergone human peer review. No claim of priority is made.
+*Provenance.* The tree first appeared in repository commit #link(repo+"/commit/67de02a2bab81a8f5c28b65dbaef033a5c1861a4")[`67de02a`]. OpenAI Codex assisted with the search, proofs, software and drafting. A separate AI-assisted audit using Claude checked the tree by both input traversal and per-leaf counting, repeated the lower-bound search with separate code and compiled the Lean proof. It also checked the tree in [6] on every input. The audit and the original lower-bound programs share the pair reduction. Claude also assisted with revising this paper. This preprint has not undergone human peer review. The counterexample was first posted in [6], and we claim no priority for it. Version 1.1.0 of this paper did not cite [6], which we found after its release.
 
 = References
 
@@ -148,6 +152,8 @@ The proof shows that the enumeration covers every input and that successful chec
 
 [5] P. Wu and Q. Peng. Individual testing below 2.984575d in adaptive group testing. Preprint, version 2.0.0, 12 December 2026. #link("https://doi.org/10.5281/zenodo.25121706")[doi:10.5281/zenodo.25121706].
 
-[6] C. D. Spergel. #link(repo+"/releases/tag/v1.1.0")[HHW decision tree, construction and checks, v1.1.0]. #link(repo)[github.com/cspergel/hhw-conjecture].
+[6] NickPlaysCrypto. #link("https://github.com/lefttosolve-bio/left-to-solve-biology/pull/933")[Nine defectives among 27 items can be identified in 25 tests]. Research note prepared with Codex assistance, left-to-solve-biology pull request 933, 15 December 2026.
+
+[7] C. D. Spergel. #link(repo+"/releases/tag/v1.2.0")[HHW decision tree, construction and checks, v1.2.0]. #link(repo)[github.com/cspergel/hhw-conjecture].
 
 #meta[© 2026 Craig David Spergel, DO. Paper and certificate licensed under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0].]

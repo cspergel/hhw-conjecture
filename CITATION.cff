@@ -1,18 +1,14 @@
 cff-version: 1.2.0
-message: "Please cite the v1.1.0 research preprint and identify the decision-tree certificate used."
+message: "Please cite the v1.2.0 research preprint and identify the decision-tree certificate used."
 type: dataset
 title: "A counterexample to the Hu–Hwang–Wang conjecture for adaptive group testing"
 authors:
   - family-names: Spergel
     given-names: Craig David
-version: 1.1.0
-doi: 10.5281/zenodo.25603912
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.25603911
-    description: "All versions (resolves to the latest)"
+version: 1.2.0
+doi: 10.5281/zenodo.25603911
 date-released: 2026-12-24
-url: "https://github.com/cspergel/hhw-conjecture/releases/tag/v1.1.0"
+url: "https://github.com/cspergel/hhw-conjecture/releases/tag/v1.2.0"
 repository-code: "https://github.com/cspergel/hhw-conjecture"
 keywords:
   - adaptive group testing
