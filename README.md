@@ -1,5 +1,16 @@
 # Hu–Hwang–Wang research notebook
 
+## Follow-up research draft
+
+[An infinite family of boundary counterexamples](BOUNDARY_FAMILY.md)
+gives **$M(d,3d)\le 3d-2$ for every integer $d\ge9$** and
+**$M(10,30)=28$**. The [30-item tree](hhw_1030.bin.gz) is checked
+on all 30,045,015 inputs. The induction uses a finite set of
+smaller trees that can also be checked directly.
+
+This unreviewed draft is separate from the archived v1.2.0 paper
+and the Lean proof for nine defectives.
+
 ## A counterexample at nine defectives
 
 [Preprint (PDF)](paper/HHW.pdf) · [Version 1.2.0 and replication files](https://github.com/cspergel/hhw-conjecture/releases/tag/v1.2.0) · [Lean upper bound](formal/README.md)
@@ -31,7 +42,8 @@ Their conditional reductions are unnecessary for the upper bound.
 
 ## Asymptotic research
 
-The finite example leaves the sufficiently-large-d question open.
+The follow-up resolves the equality case at the boundary for large d.
+The fixed ratios strictly below three remain a separate question.
 [Opening misses](REUSE_OPENING_MISSES.md) improve the conditional
 return coefficient from .191423 to .179794 under the stated contact rules.
 

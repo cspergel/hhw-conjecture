@@ -75,7 +75,7 @@ struct State {
     V t = p;
     int pos = live;
     for (int round = 0; round < 2; round++) {
-      int cols[26], n = 0;
+      int cols[29], n = 0;
       for (int b = pos; b; b &= b - 1) {
         int c = 0;
         for (int x : t)
@@ -118,9 +118,9 @@ struct State {
       if ((m & -m) == (b & -b))
         g.push_back(m);
     }
-    // One candidate bitmap per item, then 27 scratch maps for
+    // One candidate bitmap per item, then 30 scratch maps for
     // partial ORs along a recursion path, starting with the empty OR.
-    vector<U> bits((26 + 27) * L, 0);
+    vector<U> bits((29 + 30) * L, 0);
     for (int i = 0; i < n; i++)
       for (int x = a[i]; x; x &= x - 1)
         bits[__builtin_ctz(x) * L + i / 64] |= U(1) << (i & 63);
@@ -147,7 +147,7 @@ struct State {
         }
       }
     };
-    visit(visit, 0, 0, &bits[26 * L]);
+    visit(visit, 0, 0, &bits[29 * L]);
     return r;
   }
   // A split fails if either answer fails. Try the denser answer first.
