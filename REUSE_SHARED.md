@@ -1,5 +1,7 @@
 # Charging extra source zeros at a shared return
 
+**Follow-up.** [REUSE_WING_SPLIT](REUSE_WING_SPLIT.md) tightens the conditional rate to .191423.
+
 **Unreviewed conditional research draft.** The bound
 $N\le .192723T+o(H)$ of [REUSE_OVERLAP](REUSE_OVERLAP.md)
 holds under the assumptions of [REUSE_PENDANT](REUSE_PENDANT.md)

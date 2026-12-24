@@ -1,5 +1,7 @@
 # Two pair types in the 70,209-input problem
 
+**Follow-up.** [U_CHAIN](U_CHAIN.md) excludes 98304 and certifies the miss of 65544.
+
 **Unreviewed computer-assisted research draft.** Continue
 [U_FOUR](U_FOUR.md) with the same hypotheses. On (8,23) take
 positive masks 7,56,448,3584,32769, clearing 28672 in the

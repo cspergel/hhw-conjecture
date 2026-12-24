@@ -2,11 +2,11 @@
 
 **December 23 research drafts.** Under the earlier reductions,
 [the sixth miss](SIXTH_MISS.md) excludes the overlapping core.
-The disjoint core now [reduces to one 70,209-input problem](U_FOUR.md)
-with [two initial pair types](U_TARGET.md). The [five-hit tree](U_FIVE.md)
-and replay files certify the other branches. [Shared returns](REUSE_SHARED.md)
-recovers the conditional .192723 rate without the extra flip assumption
-of REUSE_OVERLAP. Neither M(9,27) nor the full conjecture is proved here.
+The disjoint core [reduces to 39,616 inputs at height 16](U_CHAIN.md).
+One pair is forced in the [70,209-input family](U_TARGET.md).
+Its miss fits, and its hit has six remaining query types.
+[Splitting the wing count](REUSE_WING_SPLIT.md) improves the conditional
+return coefficient from .192723 to .191423. Neither M(9,27) nor the full conjecture is proved here.
 
 **Status: exploratory, unreviewed.** The full conjecture remains unresolved here. [Wu and Peng’s December 12 manuscript](https://github.com/zxcipo753/hu-hwang-wang-group-testing-bound-157-57/blob/8a584249f9492c7b6376982314318b81758edd27/main.tex) claims every fixed ratio below 2.984575189282555… for sufficiently large d, exceeding the targets here. [Earlier weighted Kraft work](https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md) also predates these notes. See [the audit](AUDIT.md) for reproduction details, the scope of the local ceilings, and limits on realizing their mask example.
 
