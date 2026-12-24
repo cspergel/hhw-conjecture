@@ -2,7 +2,7 @@
 
 ## A counterexample at nine defectives
 
-[Preprint (PDF)](paper/HHW.pdf) ? [Version 1.0.1 and replication files](https://github.com/cspergel/hhw-conjecture/releases/tag/v1.0.1) ? [Lean upper bound](formal/README.md)
+[Preprint (PDF)](paper/HHW.pdf) · [Version 1.1.0 and replication files](https://github.com/cspergel/hhw-conjecture/releases/tag/v1.1.0) · [Lean upper bound](formal/README.md)
 
 The Lean 4.12.0 proof establishes existence of a strategy using at most 25 tests.
 Its finite computation uses `native_decide`. The exact lower bound is checked

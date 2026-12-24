@@ -1,8 +1,8 @@
 # A counterexample to the Hu–Hwang–Wang conjecture for adaptive group testing
 
-Craig David Spergel, DO • 24 December 2026 • v1.0.1 • Unreviewed research preprint
+Craig David Spergel, DO • 24 December 2026 • v1.1.0 • Unreviewed research preprint
 
-Version 1.0.1 corrects the author name. The mathematics and the certificate are unchanged from v1.0.0.
+Version 1.1.0 credits recent related work, including an earlier statement of the isolated-pair lemma. Version 1.0.1 corrected the author name. The mathematics and the certificate are unchanged from v1.0.0.
 
 Read [the paper](HHW.pdf) or see [the Typst source](HHW.typ). Compile with Typst 0.15.1 using `typst compile paper/HHW.typ paper/HHW.pdf` from the project root. The PDF uses Libertinus Serif.
 

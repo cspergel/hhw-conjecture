@@ -29,7 +29,9 @@ The December 10 working paper [*A weighted Kraft inequality for
 adaptive group testing*, “Next boundary”](https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md#L272)
 in Yolanda101's repository reduces the proposed equality $M(9,27)=26$
 to the question whether $M(8,26)\ge24$. The tree below answers that
-question negatively. Follow the hit branch twice, first on the opening
+question negatively. [Jung](https://doi.org/10.5281/zenodo.25531922) and
+[Wu and Peng](https://doi.org/10.5281/zenodo.25121706) also leave $M(9,27)$
+open. Follow the hit branch twice, first on the opening
 pair and then on bit 26. This fixes bit 26 defective and leaves
 every eight-subset of the other 26 positions possible, with at most
 23 tests remaining.
@@ -151,7 +153,9 @@ gives the lower bound for a specified positive pool of size at least
 two without further positive requirements. Lemma 2.8 gives equality
 for a pair in that setting. The finite searches also use the extension
 to a pair disjoint from other required positive pools. We give the
-argument for that extension from [DRAFT section 1](DRAFT.md).
+argument for that extension from [DRAFT section 1](DRAFT.md). It also
+appears as Lemma 3 in section 6 of the [December 10 working
+paper](https://github.com/Yolanda101/minimax-group-testing/blob/0529b290dde85ed7385f4d6ac3f02b4bf45c9589/paper/entropy-bound.md).
 
 Use a minimum-height tree without redundant tests. A longest path must
 touch the pair. Otherwise both members are defective at its leaf,
