@@ -1,5 +1,8 @@
 # When an ordinary return is also a contact
 
+**Follow-up.** [REUSE_SHARED](REUSE_SHARED.md) obtains the same
+rate without the additional conditional flip imposed here.
+
 **Unreviewed conditional research draft.** In the setting of
 [REUSE_PENDANT](REUSE_PENDANT.md), add the following comparison
 hypothesis. At a counted return, the upward flip of its source

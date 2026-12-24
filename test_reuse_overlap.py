@@ -28,3 +28,10 @@ class Overlap(TestCase):
         self.assertTrue(0 < k < p*c/b)
         self.assertLess(k, t-r)
         self.assertLess(p/(r+k), F('.192723'))
+
+    def test_shared_charge(self):
+        self.assertLess(s*s, t)
+        self.assertLess(s**3, r)
+        self.assertLess(m[2]*s, r)
+        self.assertGreater(r/s-r, F('.15018'))
+        self.assertLess(k, min(p, r/s-r, t-r))

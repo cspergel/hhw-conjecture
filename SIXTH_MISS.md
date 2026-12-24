@@ -1,5 +1,9 @@
 # The overlapping core fails on the sixth miss
 
+**Follow-up.** [U_FIVE](U_FIVE.md) forces five disjoint triples
+in U and solves their continuation. [U_FOUR](U_FOUR.md) reduces
+the core to the hit of a single forced pair after a fifth miss.
+
 **Unreviewed computer-assisted research draft.** Under the earlier
 prefix reductions, the overlapping core V of [TRANSFER section 6](TRANSFER.md)
 on (8,26) requires at least **22 further tests**. This leaves
