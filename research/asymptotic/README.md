@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Short outside arms](SHORT_ENDS.md), which sharpens the terminal term in [Balanced ends](BALANCED_ENDS.md) to .052 per one-edge outside arm at a center with three distinct paths. Run `python -B -m unittest test_short_ends test_balanced_ends test_zero_cycles`.
+Start with [An adaptive prefix with only terminal losses](TERMINAL_ONLY.md). The unit triple price removes all running charges. Two counts remain at the stopping time, isolated triples and short outside arms at fully occupied centers. Section 5 includes an opening reserve and a two-sided slope estimate. Run `python -B -m unittest test_terminal_only test_short_ends test_balanced_ends test_zero_cycles`.
+
+[Short outside arms](SHORT_ENDS.md), which sharpens the terminal term in [Balanced ends](BALANCED_ENDS.md) to .052 per one-edge outside arm at a center with three distinct paths. Run `python -B -m unittest test_short_ends test_balanced_ends test_zero_cycles`.
 
 [One running charge and a terminal count](BALANCED_ENDS.md). This conditional reduction leaves private white triple versus free contacts and a terminal count of fully occupied triples with an outside arm. The alternative [Port stars](PORT_STARS.md) has three kinds of running charges, all involving a free item, and no such terminal correction. The policies can select different paths. Run `python -B -m unittest test_balanced_ends test_port_stars test_zero_cycles test_joint_preparation test_light_pairs test_open_paths test_subcubic_links test_matched_triples test_pair_reduction`.
 
