@@ -1,5 +1,14 @@
 # Reducing padded branch creation to finite mixed links
 
+**Correction.** The width-three table below does not cover all the stated
+inputs. A private miss on E(1,1) leaves P3, so its high price change is
++ .065 instead of -.324. With two free items the displayed hit fails to
+overlap the actual miss. Two separate E(1,1) inputs with one free item
+even have positive high miss excess. The width-two E input uses the
+separate Third arm calculation. Treat the table as comparisons for the
+listed lines only. See [Pair reduction](PAIR_REDUCTION.md) for the
+regression and an independent alternative.
+
 Unreviewed research draft with AI assistance.  This follows
 [Branch networks](BRANCH_NETWORKS.md).  It removes unbounded padding from
 the branch-creation obstruction.  It does not pay every later contact with

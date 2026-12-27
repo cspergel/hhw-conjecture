@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [The mixed-link barrier](MIXED_LINK_BARRIER.md). It lowers the deferred mixed-triple debt to `.178` and proves a conserved two-step debt for every static link price.
+Start with [Reducing the loss to two-item queries](PAIR_REDUCTION.md). This separate construction gives a conditional loss bound of .471 per unpaid query, all at width two after fixed goods are removed. It leaves their count open. Run `python -B -m unittest test_pair_reduction` here.
+
+[The mixed-link barrier](MIXED_LINK_BARRIER.md) proves a conserved two-step debt for static link prices. The .178 calculation applies only where its creation inequalities hold. The two-arm boundary fails those inequalities.
 
 [The mixed-link renewal](MIXED_LINK_RENEWAL.md) falsifies a distinct-slot lineage bound by an exact repeatable history.  It is a local proof obstruction, not a counterexample.
 

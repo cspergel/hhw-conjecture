@@ -1,5 +1,10 @@
 # A two-step barrier for mixed-link prices
 
+**Correction.** Section 2 is conditional on its miss lines. The
+[two-arm examples](PAIR_REDUCTION.md) violate the proposed coverage,
+so the .178 debt cannot be asserted uniformly for this menu. The
+telescoping identity in section 1 is independent of that calculation.
+
 Unreviewed diagnostic note with AI assistance.  This sharpens the finite
 reduction in [Padded branch creation](PADDING_REDUCTION.md).  It gives a
 better price for its mixed triple and proves that changing a static link
