@@ -56,7 +56,14 @@ def evaluator(lo,hi):
         return value(lo),value(hi)
     return mass
 
-def search(lo,hi,cut,limit=250000,bound=None,forks=False):
+def retire(h):
+    # Only after pricing a transition, remove isolated complete
+    # forks whose center is a side label, never a selected extra.
+    centers={a for a in h if a>=64 and a.bit_count()==1 and h.count(a)==2
+             and all(a==b or not a&b for b in h)}
+    return tuple(a for a in h if a not in centers)
+
+def search(lo,hi,cut,limit=250000,bound=None,forks=False,retirement=False):
     mass=evaluator(lo,hi)
     seen={}
     queue=[]
@@ -80,6 +87,7 @@ def search(lo,hi,cut,limit=250000,bound=None,forks=False):
         return best
     def add(d,s,h,c):
         if c>=cut:return
+        if retirement:h=retire(h)
         if any(a<64 and a.bit_count()==1 and not a&s for a in h):return
         rem=cut-c-reserve(h)
         if rem<=0:return
