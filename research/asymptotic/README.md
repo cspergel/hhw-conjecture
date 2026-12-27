@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Removing cycle charges](ZERO_CYCLES.md). This conditional reduction pays all simultaneous shared queries and leaves four types of two-item tests. It changes the terminal comparison and stopping mean. Run `python -B -m unittest test_zero_cycles test_joint_preparation test_light_pairs test_open_paths test_subcubic_links test_matched_triples test_pair_reduction`.
+Start with [One running charge and a terminal count](BALANCED_ENDS.md). This conditional reduction leaves private white triple versus free contacts and a terminal count of fully occupied triples with an outside arm. The alternative [Port stars](PORT_STARS.md) has three kinds of running charges, all involving a free item, and no such terminal correction. The policies can select different paths. Run `python -B -m unittest test_balanced_ends test_port_stars test_zero_cycles test_joint_preparation test_light_pairs test_open_paths test_subcubic_links test_matched_triples test_pair_reduction`.
+
+[Removing cycle charges](ZERO_CYCLES.md). This conditional reduction pays all simultaneous shared queries and leaves four types of two-item tests. It changes the terminal comparison and stopping mean. Run `python -B -m unittest test_zero_cycles test_joint_preparation test_light_pairs test_open_paths test_subcubic_links test_matched_triples test_pair_reduction`.
 
 [Disjoint low-price pairs](LIGHT_PAIRS.md). This conditional reduction pays all private singletons and private triple versus four-set pairs. Its remaining losses occur at shared items and near low-price clauses. Run `python -B -m unittest test_light_pairs test_open_paths test_subcubic_links test_matched_triples test_pair_reduction`.
 
