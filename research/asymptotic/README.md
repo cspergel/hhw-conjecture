@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Simultaneous unfinished forks](FREE_FORKS.md). The local payment allows any number of overlapping unfinished forks in the isolated helper family. It assumes six selected positive sources on an induced K(2,3), distinct optional extras, separation from outside positives and no K(2,3) subgraph in the raw side pairs. The global argument still assumes a subquadratic exceptional count.
+Start with [Nested blocks](NESTED_BLOCKS.md). It gives a joint payment for closed groups of two to five disjoint blocks under size-dependent padding conditions. It also gives a separate criterion for larger groups after projection. Arbitrary side graphs remain open.
+
+[Simultaneous unfinished forks](FREE_FORKS.md). The local payment allows any number of overlapping unfinished forks in the isolated helper family. It assumes six selected positive sources on an induced K(2,3), distinct optional extras, separation from outside positives and no K(2,3) subgraph in the raw side pairs. The global argument still assumes a subquadratic exceptional count.
 
 [Overlap family](OVERLAP_FAMILY.md), [Completed forks](RETIRE_FORKS.md) and [One pending fork](ONE_PENDING_FORK.md) describe the earlier special cases and the search reductions.
 
@@ -20,7 +22,8 @@ From this directory with Python 3.10 or newer and rustc with Rust 2021 support, 
 
 ```sh
 python -B test_free_forks.py
+python -B -m unittest test_nested_blocks test_shared_zero test_network_surplus test_live_padding
 python -B -m unittest discover
 ```
 
-The first command builds the Rust checker in a temporary directory and tests the current fork certificate. It requires rustc. Without rustc, discovery skips those compiler-dependent checks. Full discovery includes older experiments and can take several minutes. Passing tests check local computations and examples. They do not certify the general proof.
+The second command checks the nested-block comparisons and related estimates. The first command builds the Rust checker in a temporary directory and tests the current fork certificate. It requires rustc. Without rustc, discovery skips those compiler-dependent checks. Full discovery includes older experiments and can take several minutes. Passing tests check local computations and examples. They do not certify the general proof.
