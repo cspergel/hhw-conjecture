@@ -42,7 +42,7 @@ for a real test are
 
 where D includes reservations, G counts new goods and P counts new
 bookings. Add the changes in H and L. Thus a fixed hit starts at
-(delta,0) and a booking at (delta-1,-1). At z=0 simply fix a queried
+(1+delta,0) and a booking at (delta,-1). At z=0 simply fix a queried
 member defective, deleting incident clauses. This cannot increase L.
 Apply skips and pending redemptions first throughout.
 
@@ -50,7 +50,7 @@ Apply skips and pending redemptions first throughout.
 
 1. At a tested shared position fix it defective. Removing two clauses
    exposes at most six newly isolated triples. High excess is at most
-   delta-2+6(.041)<0 and low is nonpositive.
+   1+delta-2+6(.041)<0 and low is nonpositive.
 2. At width at least four add a black four-set on four queried positions.
    At width three touching an active clause add the tested triple in black.
    It has a neighbor, and the new degrees are at most two. Both prices
