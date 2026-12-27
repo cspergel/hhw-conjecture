@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Paying the third leaf](THIRD_ARM.md), which resolves the Z example using a revised price table. Other contacts between linked groups remain open.
+Start with [Extending two arms](DOUBLE_ARMS.md), which pays repeated extensions of either private leaf in Z. It leaves internal contacts, component mixtures and leaf contacts without a free queried item open.
+
+[Paying the third leaf](THIRD_ARM.md) resolves the preceding Z example using a revised price table and supplies the prices used by the two-arm extension. Other contacts between linked groups remain open.
 
 [Paths of arbitrary length](SMOOTH_PATHS.md). The unpaid count is now confined to contacts with connected groups containing a triple and at least one other clause. The path length restriction and the earlier fork example are removed.
 
@@ -34,7 +36,7 @@ From this directory with Python 3.10 or newer and rustc with Rust 2021 support, 
 
 ```sh
 python -B test_free_forks.py
-python -B -m unittest test_third_arm test_smooth_paths test_smooth_inventory test_packets test_record_prefix test_prefix_filter test_split_gap test_side_clearance test_nested_clearance test_nested_blocks test_shared_zero test_network_surplus test_live_padding
+python -B -m unittest test_double_arms test_third_arm test_smooth_paths test_smooth_inventory test_packets test_record_prefix test_prefix_filter test_split_gap test_side_clearance test_nested_clearance test_nested_blocks test_shared_zero test_network_surplus test_live_padding
 python -B -m unittest discover
 ```
 
