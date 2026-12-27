@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Matching private triple contacts](MATCHED_TRIPLES.md). This conditional reduction allows up to three parallel links per matched pair and bounds the loss by .435 per weighted charged query. Cross contacts still permit linear loss on a prefix. Run `python -B -m unittest test_matched_triples test_pair_reduction` here.
+Start with [Arbitrary networks of linked triples](SUBCUBIC_LINKS.md). The product probability lemma covers branching, cycles and parallel links. The path construction pays for two simultaneous cuts in a specified case, but a three-triple repeat still gives linear loss. Run `python -B -m unittest test_subcubic_links test_matched_triples test_pair_reduction`.
+
+[Matching private triple contacts](MATCHED_TRIPLES.md). This conditional reduction allows up to three parallel links per matched pair and bounds the loss by .435 per weighted charged query. Cross contacts still permit linear loss on a prefix. Run `python -B -m unittest test_matched_triples test_pair_reduction` here.
 
 [Reducing the loss to two-item queries](PAIR_REDUCTION.md). This separate construction gives a conditional loss bound of .471 per unpaid query, all at width two after fixed goods are removed. It leaves their count open. Run `python -B -m unittest test_pair_reduction` here.
 
