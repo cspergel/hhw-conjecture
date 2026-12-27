@@ -2,9 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [One pending fork](ONE_PENDING_FORK.md). It permits arbitrarily many pending singleton helpers alongside one unfinished fork. Overlapping unfinished forks remain open in general.
+Start with [Simultaneous unfinished forks](FREE_FORKS.md). The local payment allows any number of overlapping unfinished forks in the isolated helper family. It assumes six selected positive sources on an induced K(2,3), distinct optional extras, separation from outside positives and no K(2,3) subgraph in the raw side pairs. The global argument still assumes a subquadratic exceptional count.
 
-[Overlap family](OVERLAP_FAMILY.md) studies six selected sources of an induced K(2,3) under isolation conditions. Helpers may overlap in arbitrary order when each ends with a singleton. The global argument still assumes a subquadratic exceptional count. [Completed forks](RETIRE_FORKS.md) allows surviving pairs under an additional limit of three pending helpers.
+[Overlap family](OVERLAP_FAMILY.md), [Completed forks](RETIRE_FORKS.md) and [One pending fork](ONE_PENDING_FORK.md) describe the earlier special cases and the search reductions.
 
 ## Reading the argument
 
@@ -16,11 +16,11 @@ Earlier drafts record intermediate approaches, including abandoned stronger clai
 
 ## Reproduce
 
-From this directory with Python 3.10 or newer, run
+From this directory with Python 3.10 or newer and rustc with Rust 2021 support, run
 
 ```sh
-python -B -m unittest test_overlap_family test_two_overlaps test_shared_zero test_retire_forks test_one_fork
+python -B test_free_forks.py
 python -B -m unittest discover
 ```
 
-The first command runs the current overlap checks. Full discovery includes older experiments and can take several minutes. Passing tests check local computations and examples. They do not certify the general proof.
+The first command builds the Rust checker in a temporary directory and tests the current fork certificate. It requires rustc. Without rustc, discovery skips those compiler-dependent checks. Full discovery includes older experiments and can take several minutes. Passing tests check local computations and examples. They do not certify the general proof.
