@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Nested clearance](NESTED_CLEARANCE.md). The new argument allows any number of disjoint K(2,3) blocks in a closed group, with shared padding subject to a last-removal condition. It removes the size and survival-ratio restrictions of [Nested blocks](NESTED_BLOCKS.md) for that family. Arbitrary side graphs remain open.
+Start with [Side graphs with vertex deletions](SIDE_CLEARANCE.md). Closed groups can also include side components without induced K(2,3), even if they contain four-vertex paths before the exceptional cover is removed. The proof still requires that cover.
+
+[Nested clearance](NESTED_CLEARANCE.md). The new argument allows any number of disjoint K(2,3) blocks in a closed group, with shared padding subject to a last-removal condition. It removes the size and survival-ratio restrictions of [Nested blocks](NESTED_BLOCKS.md) for that family. Arbitrary side graphs remain open.
 
 [Simultaneous unfinished forks](FREE_FORKS.md). The local payment allows any number of overlapping unfinished forks in the isolated helper family. It assumes six selected positive sources on an induced K(2,3), distinct optional extras, separation from outside positives and no K(2,3) subgraph in the raw side pairs. The global argument still assumes a subquadratic exceptional count.
 
@@ -22,7 +24,7 @@ From this directory with Python 3.10 or newer and rustc with Rust 2021 support, 
 
 ```sh
 python -B test_free_forks.py
-python -B -m unittest test_nested_clearance test_nested_blocks test_shared_zero test_network_surplus test_live_padding
+python -B -m unittest test_side_clearance test_nested_clearance test_nested_blocks test_shared_zero test_network_surplus test_live_padding
 python -B -m unittest discover
 ```
 
