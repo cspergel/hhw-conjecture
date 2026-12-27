@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Extending two arms](DOUBLE_ARMS.md), which pays repeated extensions of either private leaf in Z. It leaves internal contacts, component mixtures and leaf contacts without a free queried item open.
+Start with [Linked chains and rings](LINKED_CHAINS.md). It covers joins at pendant leaves, internal cuts and singleton moves. Branching at private triple positions remains open. Run `python -B -m unittest test_linked_chains` for the new checks.
+
+[Extending two arms](DOUBLE_ARMS.md) pays repeated extensions of either private leaf in Z.
 
 [Paying the third leaf](THIRD_ARM.md) resolves the preceding Z example using a revised price table and supplies the prices used by the two-arm extension. Other contacts between linked groups remain open.
 
