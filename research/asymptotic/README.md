@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Disjoint low-price pairs](LIGHT_PAIRS.md). This conditional reduction pays all private singletons and private triple versus four-set pairs. Its remaining losses occur at shared items and near low-price clauses. Run `python -B -m unittest test_light_pairs test_open_paths test_subcubic_links test_matched_triples test_pair_reduction`.
+Start with [Removing cycle charges](ZERO_CYCLES.md). This conditional reduction pays all simultaneous shared queries and leaves four types of two-item tests. It changes the terminal comparison and stopping mean. Run `python -B -m unittest test_zero_cycles test_joint_preparation test_light_pairs test_open_paths test_subcubic_links test_matched_triples test_pair_reduction`.
+
+[Disjoint low-price pairs](LIGHT_PAIRS.md). This conditional reduction pays all private singletons and private triple versus four-set pairs. Its remaining losses occur at shared items and near low-price clauses. Run `python -B -m unittest test_light_pairs test_open_paths test_subcubic_links test_matched_triples test_pair_reduction`.
 
 [Open pair paths](OPEN_PATHS.md). This conditional reduction removes the component cap, handles outside ends with nonshared padding and allows returns. It still has unpaid contacts. Run `python -B -m unittest test_open_paths test_subcubic_links test_matched_triples test_pair_reduction`.
 
