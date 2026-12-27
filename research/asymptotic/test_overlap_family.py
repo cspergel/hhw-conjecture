@@ -63,7 +63,7 @@ def retire(h):
              and all(a==b or not a&b for b in h)}
     return tuple(a for a in h if a not in centers)
 
-def search(lo,hi,cut,limit=250000,bound=None,forks=False,retirement=False):
+def search(lo,hi,cut,limit=250000,bound=None,forks=False,retirement=False,fast=False,onefork=False):
     mass=evaluator(lo,hi)
     seen={}
     queue=[]
@@ -75,25 +75,44 @@ def search(lo,hi,cut,limit=250000,bound=None,forks=False,retirement=False):
     pre={2:first(3),3:first(4)}
     four=max(0,S*(D**4-(D-lo)**4)//D**4-Z)**2
     @lru_cache(maxsize=50000)
-    def reserve(h):
+    def singleton_cost(h):
         # Pick the last companion of the first helper. Pay once for
         # one assigned leaf, or the cap for all its incident leaves.
         if not h:return 0
-        if forks and h[0]&~63:return reserve(h[1:])
-        best=one+reserve(h[1:])
+        if forks and not onefork and h[0]&~63:return singleton_cost(h[1:])
+        best=one+singleton_cost(h[1:])
         for i in positions(h[0]):
             if any(a&i for a in h[1:]):
-                best=min(best,6000000000+reserve(tuple(a for a in h if not a&i)))
+                best=min(best,6000000000+singleton_cost(tuple(a for a in h if not a&i)))
+        return best
+    @lru_cache(maxsize=50000)
+    def reserve(h):
+        best=singleton_cost(h)
+        if not onefork or not h:return best
+        shared=0
+        for a in h:shared|=a&~63
+        for i in positions(shared):
+            rest=tuple(a for a in h if not a&i)
+            if len(h)-len(rest)<=2:
+                best=min(best,singleton_cost(rest))
         return best
     def add(d,s,h,c):
         if c>=cut:return
         if retirement:h=retire(h)
+        if fast:
+            alone={a for a in h if a>=64 and a.bit_count()==1 and sum(bool(b&a) for b in h)==1}
+            if alone:
+                c+=one*len(alone)
+                h=tuple(a for a in h if a not in alone)
         if any(a<64 and a.bit_count()==1 and not a&s for a in h):return
         rem=cut-c-reserve(h)
         if rem<=0:return
+        isolated=0
         for j,a in enumerate(h):
             if not a&63 or a&s or a.bit_count()==1:continue
-            if pre[a.bit_count()]>=rem and all(i==j or not a&b for i,b in enumerate(h)):return
+            if (fast or pre[a.bit_count()]>=rem) and all(i==j or not a&b for i,b in enumerate(h)):
+                isolated+=pre[a.bit_count()]
+                if isolated>=rem:return
         key=canon(d,s,h)
         if c<seen.get(key,cut):
             seen[key]=c
@@ -109,13 +128,14 @@ def search(lo,hi,cut,limit=250000,bound=None,forks=False,retirement=False):
         if len(seen)>limit or len(h)>10 or (d==63 and done):
             return False,(len(seen),peak,cost,key)
         l,u=mass(key)
-        def zero(d1,s1,h1):
+        def zero(d1,s1,h1,move=True):
             b=mass((d1,s1,h1))[1]
             b*=D**(4*(len(h)-len(h1)))
             # Each vanished clause leaves a forced singleton.
             b=b//D**(len(h)-len(h1))*hi**(len(h)-len(h1))
             x=S-((D-lo)*S*b+D*l-1)//(D*l)
-            add(d1,s1,h1,cost+min(6000000000,max(0,x-Z)**2))
+            if move:add(d1,s1,h1,cost+min(6000000000,max(0,x-Z)**2))
+            return max(x,lo*S//D)
         def hit(d1,s1,h1):
             a,b=mass((d1,s1,h1))
             scale=D**(4*(len(h1)-len(h)))
@@ -123,8 +143,9 @@ def search(lo,hi,cut,limit=250000,bound=None,forks=False,retirement=False):
             add(d1,s1,h1,cost+gap*gap)
         used=0
         for a in h:used|=a
-        for i in positions(s|(used&~63)):
-            zero(d|(s&i),s&~i,tuple(a&~i for a in h if a!=i))
+        probs={}
+        for i in positions(s|(used if fast else used&~63)):
+            probs[i]=zero(d|(s&i),s&~i,tuple(a&~i for a in h if a!=i),bool(i&(s|~63)))
         for i in positions(63&~(d|s)):
             if not used&i:hit(d|i,s,h)
             hit(d,s|i,h)
@@ -133,8 +154,11 @@ def search(lo,hi,cut,limit=250000,bound=None,forks=False,retirement=False):
         existing=list(positions((63&~d)|(used&~63)))
         for k in (1,2,3):
             if k==3 and cost+four+reserve(h)>=cut:continue
+            allowed=existing
+            if fast:
+                allowed=[i for i in existing if max(0,S-((S-probs.get(i,0))*(D-lo)**k+D**k-1)//D**k-Z)**2+cost+reserve(h)<cut]
             for j in range(1,k+1):
-                for sub in combinations(existing,j):
+                for sub in combinations(allowed,j):
                     a=sum(sub)|((1<<(k-j))-1)*fresh
                     if not a&63:continue
                     if k==1 and not a&s:continue

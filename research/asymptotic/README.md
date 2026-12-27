@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Overlap family](OVERLAP_FAMILY.md). It studies six selected sources of an induced K(2,3) under isolation conditions. Helpers may overlap in arbitrary order when each ends with a singleton. The global argument still assumes a subquadratic exceptional count. [Completed forks](RETIRE_FORKS.md) allows surviving pairs under an additional limit of three pending helpers. The unrestricted search for surviving pairs remains inconclusive.
+Start with [One pending fork](ONE_PENDING_FORK.md). It permits arbitrarily many pending singleton helpers alongside one unfinished fork. Overlapping unfinished forks remain open in general.
+
+[Overlap family](OVERLAP_FAMILY.md) studies six selected sources of an induced K(2,3) under isolation conditions. Helpers may overlap in arbitrary order when each ends with a singleton. The global argument still assumes a subquadratic exceptional count. [Completed forks](RETIRE_FORKS.md) allows surviving pairs under an additional limit of three pending helpers.
 
 ## Reading the argument
 
@@ -17,7 +19,7 @@ Earlier drafts record intermediate approaches, including abandoned stronger clai
 From this directory with Python 3.10 or newer, run
 
 ```sh
-python -B -m unittest test_overlap_family test_two_overlaps test_shared_zero test_retire_forks
+python -B -m unittest test_overlap_family test_two_overlaps test_shared_zero test_retire_forks test_one_fork
 python -B -m unittest discover
 ```
 
