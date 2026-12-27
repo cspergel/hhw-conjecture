@@ -161,3 +161,54 @@ leaves P3 and changes H by +.065. With two free items the miss line in
 Two distinct copies with one free item have positive high miss excess
 3B+.130-1. Those examples concern the old menu. The present construction
 never introduces an active pair path. It does not show that R is sublinear.
+
+## A sharp local obstruction even with arbitrary strengthening
+
+Take two disjoint copies of a black four-set Q and a black triple
+{a,x,y} meeting Q only at a. Test the two x positions together. At z=1
+the minimum excess is exactly delta for either real answer, allowing any
+output in this inventory, including new bookings and strengthening.
+Assume these are the only active clauses, no pending pairs, and ample
+slack in both counts before and after a bounded move.
+
+To see this, any required positive set must contain an output witness,
+meaning a fixed defective, a whole booked pair, or a whole retained or
+new clause. Otherwise make the set good and choose an outside witness
+for each output requirement, then pad to the exact count. More precisely,
+for boundedly many new requirements and both residual counts tending to
+infinity this assignment always exists. Even permitting many new
+requirements cannot improve the minimum since each costs at least one
+at high. The respective witness costs are 3-2B, 2-2B and at least 1.
+Only the fixed defective at a can witness both old requirements of one
+copy by itself.
+
+On a hit, fixing one x costs 3-2B, its Q still costs at least one,
+and the other copy costs at least two. Alternatively booking both x's
+costs 2-2B and witnesses neither old triple, leaving at least four.
+Either way subtract the old price four and one test to get at least
+delta. Fixing one x attains it. On a miss each residual {a,y} requires
+a fixed defective or a booking. A booking still needs a separate witness
+for Q, costing at least (2-2B)+1 in total. Fixing a attains the same
+minimum. Thus the excess is 2B+2(3-2B)-5 = delta as well.
+
+This local minimum can recur linearly under the displayed fixed-hit
+policy. For integer m >= 1 take d=10000 m^2, n=3d. Start with a free
+singleton hit at z=0, then create two disjoint free four-sets and attach
+one black triple to each using two fresh positions. Run 300 m^2 rounds.
+Test the two x's, fixing either one defective. Before the next round
+restore the deleted triple on its old a with two new positions. The
+surviving triple stays in place. At round i starting with i=1 the
+maximizer is min(1,2Ui/sqrt(n)), since there are i fixed defectives,
+no goods and no white triples. Hence at least the last half of the
+rounds have z=1. The policy takes a fixed hit also when that hit pays.
+
+There are at most twelve active positions. The assigned mean is at most
+p n + 12 and k >= d-1-300 m^2, leaving gap above 1000 throughout.
+Take the fixed defectives and both a's, filling the balance on untouched
+positions. This witnesses the entire prefix, which uses at most
+13+600 m^2 distinct labels. All tests admit both outcomes before the
+chosen answer by the same slack argument. For instance on a pair miss
+the two a's suffice, and on a new triple miss choose a different member
+of its four-set. This construction concerns a feasible prefix only.
+It gives no completion with depth at most n. Any proof bounding the
+loss for shallow trees needs to exploit more than these local choices.

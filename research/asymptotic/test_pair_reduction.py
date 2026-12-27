@@ -97,6 +97,52 @@ def check_query(state, pool):
 
 
 class PairReduction(TestCase):
+    def test_two_copy_minimum(self):
+        # Exhaust all minimal witness covers. Any larger witness can be
+        # shrunk to size three without losing any containment.
+        qs = [frozenset(range(i,i+4)) for i in (0,6)]
+        ts = [frozenset((i,i+4,i+5)) for i in (0,6)]
+        query = frozenset((4,10))
+        for positive in (False,True):
+            needs = qs + (ts+[query] if positive else [t-query for t in ts])
+            for b in B:
+                costs = {1:3000-2*b, 2:2000-2*b, 3:1000}
+                best = {0:0}
+                # Relax disjointness and color restrictions for a lower bound.
+                for c in needs:
+                    for j in costs:
+                        for w in combinations(c,j):
+                            mask = sum(1<<i for i,d in enumerate(needs) if set(w)<=d)
+                            for old,v in list(best.items()):
+                                best[old|mask] = min(best.get(old|mask,100000),v+costs[j])
+                excess = best[(1<<len(needs))-1]+(0 if positive else 2*b)-5000
+                self.assertEqual(excess,1000-2*b)
+
+    def test_repeated_pairs(self):
+        for m in (1,2,4):
+            n = 30000*m*m
+            rounds = n//100
+            active = {1:9,5:11}
+            fixed = {0}
+            clauses = [set(range(1,5)),set(range(5,9))]
+            clauses.extend({a,x,x+1} for a,x in active.items())
+            for i in range(1,rounds+1):
+                self.assertEqual(len(fixed),i)
+                if 2*i >= rounds:
+                    self.assertGreater((2*(1000-B[1])*i)**2,10**6*n)
+                clauses.append(set(active.values()))
+                a = 1 if i%2 else 5
+                fixed.add(active[a])
+                if i < rounds:
+                    x = 11+2*i
+                    active[a] = x
+                    clauses.append({a,x,x+1})
+            defectives = fixed | {1,5}
+            defectives.update(range(n-(n//3-len(defectives)),n))
+            self.assertEqual(len(defectives),n//3)
+            self.assertTrue(all(c & defectives for c in clauses))
+            self.assertGreater(n//3-len(fixed)-F(191,1000)*n-12,1000)
+
     def test_stars(self):
         p = F(190983, 1000000)
         q = 1-p
