@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Linked chains and rings](LINKED_CHAINS.md). It covers joins at pendant leaves, internal cuts and singleton moves. Branching at private triple positions remains open. Run `python -B -m unittest test_linked_chains` for the new checks.
+Start with [Branching networks](BRANCH_NETWORKS.md). It carries arbitrary degree-three skeletons, pays exact one- and two-branch creation queries, and isolates arbitrarily padded branch creation as the remaining local obstruction. Run `python -B -m unittest test_branch_networks test_linked_chains` for the latest checks.
+
+[Linked chains and rings](LINKED_CHAINS.md) covers joins at pendant leaves, internal cuts and singleton moves.
 
 [Extending two arms](DOUBLE_ARMS.md) pays repeated extensions of either private leaf in Z.
 
