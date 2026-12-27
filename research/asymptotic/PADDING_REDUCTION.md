@@ -56,10 +56,11 @@ and miss endpoint lines are `(-.670,.412)` and `(.900,-.712)`.
 If `r+f=3`, put one positive triple on the whole query.  Treat it as an
 overlay with
 
-    H = 1.088,    L = 0.                              (1)
+    H = 1.210,    L = 0.                              (1)
 
-because `1-q^3 > 2^(-1.088)`.  Harris association again permits addition
-to the old terminal price.  The hit line is `(-1,.088)`.  Suppressing each
+because `1-q^3 > 2^(-1.210)`.  Harris association again permits addition
+to the old terminal price.  The deliberately raised H stores more credit
+for a later contact.  The hit line is `(-1,.210)`.  Suppressing each
 queried branch position and setting every queried free item good gives the
 following conservative full-miss endpoints:
 
@@ -68,7 +69,8 @@ following conservative full-miss endpoints:
 | `(1,2)` | 1.900 | -0.406 |
 | `(2,1)` | 1.370 | -0.341 |
 
-Both miss intervals overlap the hit interval.  The second row includes the
+Both miss intervals overlap the hit interval.  In the first row the roots
+are `1000/1210` and `1900/2306`, leaving a small positive margin.  The second row includes the
 worst `h=2` boundary in which both triples disappear into an ordinary path,
 plus the additional free good.  The generic network endpoints are cheaper.
 
@@ -84,7 +86,7 @@ The tempting assertion that every new link is now harmless is false.  If a
 free member of the triple overlay (1) is later fixed defective, deleting only
 that overlay, the high endpoint excess is
 
-    (3-2B) - 1.088 - 1 = .300... .
+    (3-2B) - 1.210 - 1 = .178... .
 
 For a free member of a mixed Q link the analogous excess is `.388...`.
 Their low endpoint excesses are zero and `-1`, respectively.  The regression
@@ -106,7 +108,7 @@ Run
 
 The test checks the product masses, all nine `(r,f)` classes through the
 wide reductions, the two three-item overlaps, and the two deferred-contact
-regressions.  The next useful target is a lineage or omission argument for
-free members of mixed Q and triple links.  A successful argument must spend
-the `.300` or `.388` high-end debt only once and must remain valid under
-arbitrary padding.
+regressions.  [The mixed-link barrier](MIXED_LINK_BARRIER.md) shows why a
+static two-endpoint price cannot erase the remaining `.178` or `.388`
+high-end debt.  The next useful target is a lineage or omission argument
+that spends it only once and remains valid under arbitrary padding.

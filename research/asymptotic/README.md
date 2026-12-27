@@ -2,9 +2,11 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Finite padding reduction](PADDING_REDUCTION.md). It reduces arbitrarily padded branch creation to links of arity at most four and records the positive cost of their later padded contacts.
+Start with [The mixed-link barrier](MIXED_LINK_BARRIER.md). It lowers the deferred mixed-triple debt to `.178` and proves a conserved two-step debt for every static link price.
 
-[Branching networks](BRANCH_NETWORKS.md) carries arbitrary degree-three skeletons and pays exact one- and two-branch creation queries. Run `python -B -m unittest test_padding_reduction test_branch_networks test_linked_chains` for the latest checks.
+[Finite padding reduction](PADDING_REDUCTION.md) reduces arbitrarily padded branch creation to links of arity at most four and records the positive cost of their later padded contacts.
+
+[Branching networks](BRANCH_NETWORKS.md) carries arbitrary degree-three skeletons and pays exact one- and two-branch creation queries. Run `python -B -m unittest test_mixed_link_barrier test_padding_reduction test_branch_networks test_linked_chains` for the latest checks.
 
 [Linked chains and rings](LINKED_CHAINS.md) covers joins at pendant leaves, internal cuts and singleton moves.
 
