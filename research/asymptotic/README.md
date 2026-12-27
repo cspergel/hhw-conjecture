@@ -4,6 +4,8 @@
 
 Start with [The mixed-link barrier](MIXED_LINK_BARRIER.md). It lowers the deferred mixed-triple debt to `.178` and proves a conserved two-step debt for every static link price.
 
+[The mixed-link renewal](MIXED_LINK_RENEWAL.md) falsifies a distinct-slot lineage bound by an exact repeatable history.  It is a local proof obstruction, not a counterexample.
+
 [Finite padding reduction](PADDING_REDUCTION.md) reduces arbitrarily padded branch creation to links of arity at most four and records the positive cost of their later padded contacts.
 
 [Branching networks](BRANCH_NETWORKS.md) carries arbitrary degree-three skeletons and pays exact one- and two-branch creation queries. Run `python -B -m unittest test_mixed_link_barrier test_padding_reduction test_branch_networks test_linked_chains` for the latest checks.
