@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Side graphs with vertex deletions](SIDE_CLEARANCE.md). Closed groups can also include side components without induced K(2,3), even if they contain four-vertex paths before the exceptional cover is removed. The proof still requires that cover.
+Start with [Which prefixes matter](PREFIX_FILTER.md). The original exceptional count can be quadratic even on a longest path of a depth n-2 tree. The new conditional bound only counts histories before a threshold based on negative labels and positive requirements. Bounding this smaller count remains open.
+
+[Side graphs with vertex deletions](SIDE_CLEARANCE.md). Closed groups can also include side components without induced K(2,3), even if they contain four-vertex paths before the exceptional cover is removed. The proof still requires that cover.
 
 [Nested clearance](NESTED_CLEARANCE.md). The new argument allows any number of disjoint K(2,3) blocks in a closed group, with shared padding subject to a last-removal condition. It removes the size and survival-ratio restrictions of [Nested blocks](NESTED_BLOCKS.md) for that family. Arbitrary side graphs remain open.
 
@@ -24,8 +26,8 @@ From this directory with Python 3.10 or newer and rustc with Rust 2021 support, 
 
 ```sh
 python -B test_free_forks.py
-python -B -m unittest test_side_clearance test_nested_clearance test_nested_blocks test_shared_zero test_network_surplus test_live_padding
+python -B -m unittest test_prefix_filter test_split_gap test_side_clearance test_nested_clearance test_nested_blocks test_shared_zero test_network_surplus test_live_padding
 python -B -m unittest discover
 ```
 
-The second command checks the nested-block comparisons and related estimates. The first command builds the Rust checker in a temporary directory and tests the current fork certificate. It requires rustc. Without rustc, discovery skips those compiler-dependent checks. Full discovery includes older experiments and can take several minutes. Passing tests check local computations and examples. They do not certify the general proof.
+The second command checks the prefix filter, nested-block comparisons and related estimates. The first command builds the Rust checker in a temporary directory and tests the current fork certificate. It requires rustc. Without rustc, discovery skips those compiler-dependent checks. Full discovery includes older experiments and can take several minutes. Passing tests check local computations and examples. They do not certify the general proof.
