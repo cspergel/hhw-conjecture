@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Open pair paths](OPEN_PATHS.md). This conditional reduction removes the component cap, handles outside ends with nonshared padding and allows returns. It still has unpaid contacts. Run `python -B -m unittest test_open_paths test_subcubic_links test_matched_triples test_pair_reduction`.
+Start with [Disjoint low-price pairs](LIGHT_PAIRS.md). This conditional reduction pays all private singletons and private triple versus four-set pairs. Its remaining losses occur at shared items and near low-price clauses. Run `python -B -m unittest test_light_pairs test_open_paths test_subcubic_links test_matched_triples test_pair_reduction`.
+
+[Open pair paths](OPEN_PATHS.md). This conditional reduction removes the component cap, handles outside ends with nonshared padding and allows returns. It still has unpaid contacts. Run `python -B -m unittest test_open_paths test_subcubic_links test_matched_triples test_pair_reduction`.
 
 [Arbitrary networks of linked triples](SUBCUBIC_LINKS.md). The product probability lemma covers branching, cycles and parallel links. The path construction pays for two simultaneous cuts in a specified case, but a three-triple repeat still gives linear loss. Run `python -B -m unittest test_subcubic_links test_matched_triples test_pair_reduction`.
 
