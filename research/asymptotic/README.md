@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Carrying small components](SMOOTH_INVENTORY.md). This different approach carries unresolved groups to a terminal entropy bound. It gives a necessary count of difficult contacts for a proportional saving. The count remains uncontrolled.
+Start with [Paths of arbitrary length](SMOOTH_PATHS.md). The unpaid count is now confined to contacts with connected groups containing a triple and at least one other clause. The path length restriction and the earlier fork example are removed.
+
+[Carrying small components](SMOOTH_INVENTORY.md). This different approach carries unresolved groups to a terminal entropy bound. It gives a necessary count of difficult contacts for a proportional saving. The count remains uncontrolled.
 
 [Record prefixes](RECORD_PREFIX.md). A comparison with a smaller exact problem gives a necessary inequality at every feasible history of a population record. This draft also gives a longest path with quadratic count even under the previous filter with constant allowance three.
 
@@ -30,7 +32,7 @@ From this directory with Python 3.10 or newer and rustc with Rust 2021 support, 
 
 ```sh
 python -B test_free_forks.py
-python -B -m unittest test_smooth_inventory test_packets test_record_prefix test_prefix_filter test_split_gap test_side_clearance test_nested_clearance test_nested_blocks test_shared_zero test_network_surplus test_live_padding
+python -B -m unittest test_smooth_paths test_smooth_inventory test_packets test_record_prefix test_prefix_filter test_split_gap test_side_clearance test_nested_clearance test_nested_blocks test_shared_zero test_network_surplus test_live_padding
 python -B -m unittest discover
 ```
 
