@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [An adaptive prefix with only terminal losses](TERMINAL_ONLY.md). The unit triple price removes all running charges. Two counts remain at the stopping time, isolated triples and short outside arms at fully occupied centers. Section 5 includes an opening reserve and a two-sided slope estimate. Run `python -B -m unittest test_terminal_only test_short_ends test_balanced_ends test_zero_cycles`.
+Start with [Exposed arms](EXPOSED_ARMS.md). A modified policy pays every short arm except surviving exposures from one shared-item versus free test type. It also gives a linear isolated-triple obstruction to the reserve argument. Run `python -B -m unittest test_exposed_arms test_terminal_only test_short_ends`.
+
+[An adaptive prefix with only terminal losses](TERMINAL_ONLY.md). The unit triple price removes all running charges. Two counts remain at the stopping time, isolated triples and short outside arms at fully occupied centers. Section 5 includes an opening reserve and a two-sided slope estimate. Run `python -B -m unittest test_terminal_only test_short_ends test_balanced_ends test_zero_cycles`.
 
 [Short outside arms](SHORT_ENDS.md), which sharpens the terminal term in [Balanced ends](BALANCED_ENDS.md) to .052 per one-edge outside arm at a center with three distinct paths. Run `python -B -m unittest test_short_ends test_balanced_ends test_zero_cycles`.
 
