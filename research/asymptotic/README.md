@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Exposed arms](EXPOSED_ARMS.md). A modified policy pays every short arm except surviving exposures from one shared-item versus free test type. It also gives a linear isolated-triple obstruction to the reserve argument. Run `python -B -m unittest test_exposed_arms test_terminal_only test_short_ends`.
+Start with [Padding odds](PADDING_ODDS.md). A new terminal comparison restricts the isolated-triple loss to first tests with one fresh position and conditional padding miss probability between .72 and .87. Section 5 bounds the best possible local payment at .80. Run `python -B -m unittest test_padding_odds test_packets test_exposed_arms`.
+
+[Exposed arms](EXPOSED_ARMS.md). A modified policy pays every short arm except surviving exposures from one shared-item versus free test type. It also gives a linear isolated-triple obstruction to the reserve argument. Run `python -B -m unittest test_exposed_arms test_terminal_only test_short_ends`.
 
 [An adaptive prefix with only terminal losses](TERMINAL_ONLY.md). The unit triple price removes all running charges. Two counts remain at the stopping time, isolated triples and short outside arms at fully occupied centers. Section 5 includes an opening reserve and a two-sided slope estimate. Run `python -B -m unittest test_terminal_only test_short_ends test_balanced_ends test_zero_cycles`.
 
