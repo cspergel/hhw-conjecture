@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Reconnecting a chain to an old pool](OLD_POOL.md). This extends Long chain to selected old pools using conditional draws. Section 5 includes automatic rules for multiple eligible old positions. Run `python -B -m unittest test_old_pool test_long_chain test_joint_draw`.
+Start with [One observation beyond a return](SECOND_RETURN.md). This adds probability-independent follow-up rules and uses the corrected first-miss count in Old pool. Run `python -B -m unittest test_second_return test_old_pool`.
+
+[Reconnecting a chain to an old pool](OLD_POOL.md). This extends Long chain to selected old pools using conditional draws. Section 5 includes automatic rules for multiple eligible old positions. Run `python -B -m unittest test_old_pool test_long_chain test_joint_draw`.
 
 [Arbitrarily long chains](LONG_CHAIN.md). This extends the joint draw to overlapping pairs with fresh items, including a recurrence for local exits and a growing cutoff for long paths. Run `python -B -m unittest test_long_chain test_joint_draw`.
 

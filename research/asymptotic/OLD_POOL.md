@@ -6,6 +6,13 @@ for the correlation they create. There is still a gap for one old
 item of intermediate hit probability. The result depends on the
 earlier inventory, layer and comparison lemmas.
 
+**Correction to commit 6c86b21.** The first miss fixes two goods.
+Its pair contributes 1+p and the other m-1 bits contribute (m-1)p.
+Section 2 and the test previously counted one extra bit. Sections 3
+and 4 now use revised coding probabilities and bounds. The exit
+thresholds are unchanged. See [Second return](SECOND_RETURN.md)
+for additional probability-independent cases.
+
 ## 1. Rules
 
 Use the same inspection and cap as Long chain. After m>=2 pair
@@ -63,7 +70,7 @@ The new group consists of the fresh triple and m fresh free
 items. It does **not** include R. Use the notation of Long chain.
 Class 0 is unchanged and has mass one and mean
 
-    M0=1+(m+1)p,   M=M0+delta,   delta=mu-1=4p-1/2.
+    M0=1+mp,   M=M0+delta,   delta=mu-1=4p-1/2.
 
 Write U for the actual hidden OR of R. In class 1 require the
 triple and every chain edge positive. Earn one further test
@@ -117,9 +124,11 @@ KL term would not be justified.
 
 On random draws use these code probabilities.
 
-* Private e or b hit. Use x=.62/m and r_i=1. The score is
+* Private e or b hit. Use r_i=1 and x=c/m. For m=2 through 10
+  use c=.45,.49,.52,.53,.54,.55,.56,.56,.57 respectively.
+  Use .59 through m=30 and .62 thereafter. The score is
   (1-s)G_(e1 or b1) + s G_all.
-* Exact low e or b. Use x=.81/m for m=2,3 and .62/m thereafter.
+* Exact low e or b. Use x=.62/m throughout.
   Put t=.04 for e and .05 for b. Give fraction t to an exit hit
   and 1-t to a miss. The score is (1-s)G_(e0 or b0) + s G_all
   with r_(e0 or b0)=1-t and r_all=t.
@@ -176,7 +185,7 @@ therefore proves by induction
 
     .617m+.8 <= M_m <= .619m+1.6.
 
-In particular .608 <= m l_i <= .629 for m>=100. To verify
+In particular .606 <= m l_i <= .629 for m>=100. To verify
 the score for x=c/m the code uses log u <= (u-1)/ln 2 in
 the divergence, giving the lower bound
 

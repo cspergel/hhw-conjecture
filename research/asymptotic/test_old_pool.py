@@ -55,8 +55,8 @@ class OldPool(TestCase):
         tab={}
         for name,m,(z,Z,l,h) in ranges():
             self.assertGreater(l,F(1,2)+(m+4)*U)
-            low=m*(4*P-F(1,2))/(h-1-(m+1)*P)
-            high=m*(4*U-F(1,2))/(l-1-(m+1)*U)
+            low=m*(4*P-F(1,2))/(h-1-m*P)
+            high=m*(4*U-F(1,2))/(l-1-m*U)
             self.assertTrue(0<low<=high<m)
             tab[name,m]=(z,low,high)
             if m in (30,31):
@@ -71,16 +71,17 @@ class OldPool(TestCase):
                     self.assertLess(Z,hi)
             self.assertLess(F(617,1000)*(2-2*P*lo/hi),1)
             self.assertGreater(F(619,1000)*(2-2*U*hi/lo),1)
-            tab[name,101]=(lo,F(608,1000),F(629,1000))
-        self.assertGreater((4*P-F(1,2))/(F(619,1000)-P+(F(6,10)-P)/100),F(608,1000))
-        self.assertLess((4*U-F(1,2))/(F(617,1000)-U-(F(2,10)+U)/100),F(629,1000))
+            tab[name,101]=(lo,F(606,1000),F(629,1000))
+        self.assertGreater((4*P-F(1,2))/(F(619,1000)-P+F(6,1000)),F(606,1000))
+        self.assertLess((4*U-F(1,2))/(F(617,1000)-U-F(2,1000)),F(629,1000))
         for m in range(2,102):
             def g(name,c=A,r=1):
                 return score(*tab[name,m],c,r,m)
             for arm,h,t in [('e',F(33,100),F(4,100)),('b',F(45,100),F(5,100))]:
+                hc=F([45,49,52,53,54,55,56,56,57][m-2],100) if m<=10 else F(59,100) if m<=30 else A
                 for s in [h,1]:
-                    self.assertGreater(s*g('all')+(1-s)*g(arm+'1'),0,(arm,m,s))
-                c=F(81,100) if m<4 else A
+                    self.assertGreater(s*g('all',hc)+(1-s)*g(arm+'1',hc),0,(arm,m,s))
+                c=A
                 for s in [0,t]:
                     self.assertGreater(s*g('all',c,t)+(1-s)*g(arm+'0',c,1-t),0,(arm,m,s))
             self.assertGreater(log(tab['all',m][0])+F(34,100)*log(F(34,100))
@@ -106,3 +107,16 @@ class OldPool(TestCase):
                 v=mass[0]+p*mass[1]
                 avg=(moment[0]+p*moment[1])/v
                 self.assertTrue(z<=v<=Z and l<=avg<=h,(name,m))
+
+    def test_first_miss(self):
+        from test_joint_draw import exact
+        for m in range(2,11):
+            counts=[0]*(m+4)
+            for i in range(1<<(m+3)):
+                if not i&7 or i&9:
+                    continue
+                counts[i.bit_count()]+=2 if i&6==6 else 1
+            # exact uses factor 16, a first miss uses 4.
+            mass,moment=exact(counts)
+            self.assertEqual(mass,(4,0))
+            self.assertEqual(moment,(4,4*m))
