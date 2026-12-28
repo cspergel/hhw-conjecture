@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [What a linear saving would still require](REMAINING_CONTACTS.md). This combines the paid local moves into a necessary frequency estimate, distinguishes the alternative rules, and identifies what remains open.
+Start with [Assigning a triple at a pivot switch](SWITCH_EXIT.md). This covers confined tests after repeated hits on one member and gives sufficient conditions with assigned padding. Run `python -B -m unittest test_switch_exit test_switched_gate`.
+
+[What a linear saving would still require](REMAINING_CONTACTS.md). This combines the paid local moves into a necessary frequency estimate, distinguishes the alternative rules, and identifies what remains open.
 
 [Changing the pivot](SWITCHED_GATE.md) and [repeated pivot contacts](PIVOT_GATE.md). Conditional debts permit arbitrary old padding, with separate remainders for unresolved triples and pairs. Run `python -B -m unittest test_switched_gate test_pivot_gate`.
 
