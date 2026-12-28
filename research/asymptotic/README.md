@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [One observation beyond a return](SECOND_RETURN.md). This adds probability-independent follow-up rules and uses the corrected first-miss count in Old pool. Run `python -B -m unittest test_second_return test_old_pool`.
+Start with [Later reuse](LATER_REUSE.md). This alternative comparison gives credit for up to two later observations of a returning pool, with arbitrary delays and a remainder for insufficient reuse. Run `python -B -m unittest test_later_reuse test_old_pool test_second_return`.
+
+[One observation beyond a return](SECOND_RETURN.md). This adds probability-independent follow-up rules and uses the corrected first-miss count in Old pool. Run `python -B -m unittest test_second_return test_old_pool`.
 
 [Reconnecting a chain to an old pool](OLD_POOL.md). This extends Long chain to selected old pools using conditional draws. Section 5 includes automatic rules for multiple eligible old positions. Run `python -B -m unittest test_old_pool test_long_chain test_joint_draw`.
 
