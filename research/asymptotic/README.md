@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Following the positive branch](HIT_CONTINUATION.md). A two- and three-query comparison pays local continuations of narrow contacts and several tests using unused free items. Run `python -B -m unittest test_hit_continuation test_padding_odds test_packets`.
+Start with [Delayed pair contractions](DELAYED_PAIR.md). An exact packet identity allows arbitrary delay until a negative test and isolates earlier separating tests. Section 5 gives separate split-pool estimates under the previous law. Run `python -B -m unittest test_delayed_pair test_hit_continuation test_padding_odds`.
+
+[Following the positive branch](HIT_CONTINUATION.md). A two- and three-query comparison pays local continuations of narrow contacts and several tests using unused free items. Run `python -B -m unittest test_hit_continuation test_padding_odds test_packets`.
 
 [Padding odds](PADDING_ODDS.md). A new terminal comparison restricts the isolated-triple loss to first tests with one fresh position and conditional padding miss probability between .72 and .87. Section 5 bounds the best possible local payment at .80. Run `python -B -m unittest test_padding_odds test_packets test_exposed_arms`.
 
