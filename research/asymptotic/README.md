@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Arbitrarily long chains](LONG_CHAIN.md). This extends the joint draw to overlapping pairs with fresh items, including a recurrence for local exits and a growing cutoff for long paths. Run `python -B -m unittest test_long_chain test_joint_draw`.
+Start with [Reconnecting a chain to an old pool](OLD_POOL.md). This extends Long chain to selected old pools using conditional draws. Section 5 includes automatic rules for multiple eligible old positions. Run `python -B -m unittest test_old_pool test_long_chain test_joint_draw`.
+
+[Arbitrarily long chains](LONG_CHAIN.md). This extends the joint draw to overlapping pairs with fresh items, including a recurrence for local exits and a growing cutoff for long paths. Run `python -B -m unittest test_long_chain test_joint_draw`.
 
 [Joint draws](JOINT_DRAW.md). This alternative terminal law pays the narrow example from Split width, with joint draws for a fresh triple and free items. Sections 5 and 6 address the exact count and adaptive transfer. Run `python -B -m unittest test_joint_draw test_split_width`.
 
