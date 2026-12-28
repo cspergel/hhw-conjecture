@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Deferring components through arbitrary delays](PENDING.md). A finite certificate covers local queries on one pending component with any number of free bits. It includes an exact chain cap and a separate loss for premature discharge. Run `python -B -m unittest test_pending`.
+Start with [Paying the exposed arms](FULL_PORTS.md). A price on triples with three pair contacts removes the arm term in both recent terminal comparisons. The mixed contacts of pending components are still unresolved. Run `python -B -m unittest test_full_ports test_deep_cut test_pending`.
+
+[Deferring components through arbitrary delays](PENDING.md). A finite certificate covers local queries on one pending component with any number of free bits. It includes an exact chain cap and a separate loss for premature discharge. Run `python -B -m unittest test_pending`.
 
 [Combining first contacts and chains](SHARED_BUDGET.md). This comparison keeps path entropy and avoids later split charges. A separate legal-tree construction shows why reuse alone need not pay. Run `python -B -m unittest test_shared_budget test_deep_cut`.
 
