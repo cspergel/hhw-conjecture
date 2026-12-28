@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Combining first contacts and chains](SHARED_BUDGET.md). This comparison keeps path entropy and avoids later split charges. A separate legal-tree construction shows why reuse alone need not pay. Run `python -B -m unittest test_shared_budget test_deep_cut`.
+Start with [Deferring components through arbitrary delays](PENDING.md). A finite certificate covers local queries on one pending component with any number of free bits. It includes an exact chain cap and a separate loss for premature discharge. Run `python -B -m unittest test_pending`.
+
+[Combining first contacts and chains](SHARED_BUDGET.md). This comparison keeps path entropy and avoids later split charges. A separate legal-tree construction shows why reuse alone need not pay. Run `python -B -m unittest test_shared_budget test_deep_cut`.
 
 [Which cuts can leave an unpaid short arm?](DEEP_CUT.md) A second response eliminates cuts along two-edge links to other triples and reduces the maximum remaining per-query arm charge to .078. Run `python -B -m unittest test_deep_cut test_exposed_arms`.
 
