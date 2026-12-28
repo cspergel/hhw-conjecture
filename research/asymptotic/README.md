@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Simultaneous contacts](COLLISIONS.md). A product inequality pays every test meeting four pending groups, with arbitrary padding. The earlier prefix and delayed-component estimates are used together. Run `python -B -m unittest test_collisions test_pending`.
+Start with [Changing the pivot](SWITCHED_GATE.md) and [repeated pivot contacts](PIVOT_GATE.md). Conditional debts permit arbitrary old padding, with separate remainders for unresolved triples and pairs. Run `python -B -m unittest test_switched_gate test_pivot_gate`.
+
+[Simultaneous contacts](COLLISIONS.md). A product inequality pays every test meeting four pending groups, with arbitrary padding. The earlier prefix and delayed-component estimates are used together. Run `python -B -m unittest test_collisions test_pending`.
 
 [Paying the exposed arms](FULL_PORTS.md). A price on triples with three pair contacts removes the arm term in both recent terminal comparisons. The mixed contacts of pending components are still unresolved. Run `python -B -m unittest test_full_ports test_deep_cut test_pending`.
 
