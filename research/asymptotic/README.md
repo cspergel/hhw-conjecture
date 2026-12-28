@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Assigning a triple at a pivot switch](SWITCH_EXIT.md). This covers confined tests after repeated hits on one member and gives sufficient conditions with assigned padding. Run `python -B -m unittest test_switch_exit test_switched_gate`.
+Start with [Conditional pair exit](PAIR_EXIT.md). A sharp local loss for immediate assignment, with a free exit in a favorable posterior range. Run `python -B -m unittest test_pair_exit test_switch_exit`.
+
+[Assigning a triple at a pivot switch](SWITCH_EXIT.md). This covers confined tests after repeated hits on one member and gives sufficient conditions with assigned padding. Run `python -B -m unittest test_switch_exit test_switched_gate`.
 
 [What a linear saving would still require](REMAINING_CONTACTS.md). This combines the paid local moves into a necessary frequency estimate, distinguishes the alternative rules, and identifies what remains open.
 
