@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Delayed pair contractions](DELAYED_PAIR.md). An exact packet identity allows arbitrary delay until a negative test and isolates earlier separating tests. Section 5 gives separate split-pool estimates under the previous law. Run `python -B -m unittest test_delayed_pair test_hit_continuation test_padding_odds`.
+Start with [Paying first separations](SPLIT_WIDTH.md). The comparison covers arbitrary numbers of proposed splits with enough additional tested positions, including previously examined ones. Section 6 gives a narrow example with a local shortfall. Run `python -B -m unittest test_split_width test_delayed_pair`.
+
+[Delayed pair contractions](DELAYED_PAIR.md). An exact packet identity allows arbitrary delay until a negative test and isolates earlier separating tests. Section 5 gives separate split-pool estimates under the previous law. Run `python -B -m unittest test_delayed_pair test_hit_continuation test_padding_odds`.
 
 [Following the positive branch](HIT_CONTINUATION.md). A two- and three-query comparison pays local continuations of narrow contacts and several tests using unused free items. Run `python -B -m unittest test_hit_continuation test_padding_odds test_packets`.
 
