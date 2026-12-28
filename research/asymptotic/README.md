@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Joint draws](JOINT_DRAW.md). This alternative terminal law pays the narrow example from Split width, with joint draws for a fresh triple and free items. Sections 5 and 6 address the exact count and adaptive transfer. Run `python -B -m unittest test_joint_draw test_split_width`.
+Start with [Arbitrarily long chains](LONG_CHAIN.md). This extends the joint draw to overlapping pairs with fresh items, including a recurrence for local exits and a growing cutoff for long paths. Run `python -B -m unittest test_long_chain test_joint_draw`.
+
+[Joint draws](JOINT_DRAW.md). This alternative terminal law pays the narrow example from Split width, with joint draws for a fresh triple and free items. Sections 5 and 6 address the exact count and adaptive transfer. Run `python -B -m unittest test_joint_draw test_split_width`.
 
 [Paying first separations](SPLIT_WIDTH.md). The comparison covers arbitrary numbers of proposed splits with enough additional tested positions, including previously examined ones. Section 6 gives a narrow example with a local shortfall. Run `python -B -m unittest test_split_width test_delayed_pair`.
 
