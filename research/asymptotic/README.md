@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Later reuse](LATER_REUSE.md). This alternative comparison gives credit for up to two later observations of a returning pool, with arbitrary delays and a remainder for insufficient reuse. Run `python -B -m unittest test_later_reuse test_old_pool test_second_return`.
+Start with [Which cuts can leave an unpaid short arm?](DEEP_CUT.md) A second response eliminates cuts along two-edge links to other triples and reduces the maximum remaining per-query arm charge to .078. Run `python -B -m unittest test_deep_cut test_exposed_arms`.
+
+[Later reuse](LATER_REUSE.md). This alternative comparison gives credit for up to two later observations of a returning pool, with arbitrary delays and a remainder for insufficient reuse. Run `python -B -m unittest test_later_reuse test_old_pool test_second_return`.
 
 [One observation beyond a return](SECOND_RETURN.md). This adds probability-independent follow-up rules and uses the corrected first-miss count in Old pool. Run `python -B -m unittest test_second_return test_old_pool`.
 
