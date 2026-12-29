@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Mixed observations on pending paths](MIXED_PATHS.md). Mixing assignment without a test and a private hit covers arbitrary extras when at least two path positions or an internal position occur. A single endpoint with assigned padding still has an intermediate probability gap. Run python -B -m unittest test_mixed_paths test_path_crossings.
+Start with [Reopening assigned positions](REOPEN.md). A conditional entropy argument and one feedback bit per block reduce path tests with assigned padding to a single endpoint on lengths 2, 4 or 6 with one constrained partner. The count error increases to O(n^(2/3)). Run python -B -m unittest test_reopen test_mixed_paths test_path_crossings.
+
+[Mixed observations on pending paths](MIXED_PATHS.md). Mixing assignment without a test and a private hit covers arbitrary extras when at least two path positions or an internal position occur. A single endpoint with assigned padding still has an intermediate probability gap. Run python -B -m unittest test_mixed_paths test_path_crossings.
 
 [Crossings of pending paths](PATH_CROSSINGS.md). A revised table covers all path-only contacts with free positions for the supported lengths 2 through 27. Crossing a path of length at least three with other pending types requires allowances only on certain two-item tests. Mixed observations on assigned data remain open. Run python -B -m unittest test_path_crossings test_cross_arms test_pending.
 
