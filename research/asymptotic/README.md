@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [A later contact with another triple](CROSS_GATE.md) and [an obstruction with independent padding](PADDED_LIMIT.md). A shifted conditional target pays certain delayed collisions. A four-leaf inequality limits immediate assignment. Run `python -B -m unittest test_cross_gate`.
+Start with [Three ordinary components suffice](NARROW.md) and [remaining two-component queries](TWO_CONTACTS.md). A revised inventory covers all three-group contacts and confines two-group exceptions to single positions. Run `python -B -m unittest test_narrow test_two_contacts`.
+
+[A later contact with another triple](CROSS_GATE.md) and [an obstruction with independent padding](PADDED_LIMIT.md). A shifted conditional target pays certain delayed collisions. A four-leaf inequality limits immediate assignment. Run `python -B -m unittest test_cross_gate`.
 
 [Joint switch draw](JOINT_SWITCH.md). A three-test comparison pays a residual pair in a specified adaptive pattern, allowing intervening observations on assigned items. Run `python -B -m unittest test_joint_switch test_pair_exit`.
 
