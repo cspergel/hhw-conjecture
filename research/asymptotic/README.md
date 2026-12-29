@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Reduction to literal pairs](SHADOW.md). A second probability law confines possible terminal losses to a fresh triple member tested with one assigned position. Run `python -B -m unittest test_shadow test_compensation`.
+Start with [Assigned tail and old pairs](TAIL_PROJECTION.md). The auxiliary comparison now continues through identification and can credit isolated pairs among previously assigned positions. Run `python -B -m unittest test_tail_projection test_shadow`.
+
+[Reduction to literal pairs](SHADOW.md). A second probability law confines possible terminal losses to a fresh triple member tested with one assigned position. Run `python -B -m unittest test_shadow test_compensation`.
 
 [A sharp first-contact loss](COMPENSATION.md). A public correction controls the hidden count drift. The local loss matches a four-leaf obstruction and gives a conditional numerical density bound using the prefix lemmas. Run `python -B -m unittest test_compensation`.
 
