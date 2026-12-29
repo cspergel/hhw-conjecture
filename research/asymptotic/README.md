@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Joint switch draw](JOINT_SWITCH.md). A three-test comparison pays a residual pair in a specified adaptive pattern, allowing intervening observations on assigned items. Run `python -B -m unittest test_joint_switch test_pair_exit`.
+Start with [A later contact with another triple](CROSS_GATE.md) and [an obstruction with independent padding](PADDED_LIMIT.md). A shifted conditional target pays certain delayed collisions. A four-leaf inequality limits immediate assignment. Run `python -B -m unittest test_cross_gate`.
+
+[Joint switch draw](JOINT_SWITCH.md). A three-test comparison pays a residual pair in a specified adaptive pattern, allowing intervening observations on assigned items. Run `python -B -m unittest test_joint_switch test_pair_exit`.
 
 [Conditional pair exit](PAIR_EXIT.md). A sharp local loss for immediate assignment, with a free exit in a favorable posterior range. Run `python -B -m unittest test_pair_exit test_switch_exit`.
 
