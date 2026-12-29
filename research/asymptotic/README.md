@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Reconsidering padding](REVISIT.md). In the revised hidden-group comparison charged tests have at most four labels, with just one shape left at four. The [adaptive sequence calculation](ADAPTIVE_TRIPLES.md) handles three unrelated padding pools with interruptions when the waiting records are protected. These are local bounds. Run python -B -m unittest test_revisit test_adaptive_triples.
+Start with [Removing an item shared by several positive pools](STAR_LIFT.md). This exact decision-tree lemma stands alone. The draft also gives a five-item counterexample to a weaker hypothesis. Run python -B -m unittest test_star_lift test_pendant.
+
+[Reconsidering padding](REVISIT.md). In the revised hidden-group comparison charged tests have at most four labels, with just one shape left at four. The [adaptive sequence calculation](ADAPTIVE_TRIPLES.md) handles three unrelated padding pools with interruptions when the waiting records are protected. These are local bounds. Run python -B -m unittest test_revisit test_adaptive_triples.
 
 [Four groups suffice](PUBLIC_MEAN.md). Read [Hidden triples](HIDDEN_TRIPLES.md) and [Group width](GROUP_WIDTH.md) for the inventory and a sharp limit under a stronger mean condition. Public mean shows sharpness for public whole-group assignments and pays the example over a specific four-test history. With block reports all remaining charged queries touch at most three unfinished groups. This does not bound their number. Run python -B -m unittest test_public_mean test_eight_groups test_group_width test_hidden_triples.
 
