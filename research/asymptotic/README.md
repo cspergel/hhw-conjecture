@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Following bare partners](BARE_FOLLOW.md). Transfer bare first-contact loss to a list of later tests of width at most four. Run `python -B -m unittest test_bare_follow`.
+Start with [Only pairs and assigned triples](THREE_LEFT.md). A second mark on the residual path covers all width-four contacts. Fresh losses require pairs. Run `python -B -m unittest test_three_left`.
+
+[Following bare partners](BARE_FOLLOW.md). Transfer bare first-contact loss to a list of later tests of width at most four. Run `python -B -m unittest test_bare_follow`.
 
 [Seven assigned shapes](COMPONENT_CREDIT.md). A mask certificate gives credits on isolated assigned components and a subset observation handles unbounded contacts. Run `python -B -m unittest test_component_credit`.
 
