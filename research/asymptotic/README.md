@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Charging only a companion miss](COMPANION_MISS.md). The last three-item cost can be confined to a negative test with a sole defective, or removed when an immediate return is available. Run python -B -m unittest test_companion_miss.
+Start with [Returns without further partner constraints](BARE_RETURNS.md). Several singleton and companion returns can be paid when the partner has no other clause. Run python -B -m unittest test_bare_returns.
+
+[Charging only a companion miss](COMPANION_MISS.md). The last three-item cost can be confined to a negative test with a sole defective, or removed when an immediate return is available. Run python -B -m unittest test_companion_miss.
 
 [A sharp two-test limit](TWO_TEST_LIMIT.md). Closing the last three-item pattern with immediate full assignment has a negative optimum in the local game, even with unrestricted exterior redraws. Includes an enumerated 15-item example. Run python -B -m unittest test_two_test_limit.
 
