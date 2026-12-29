@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Testing two original positions](TWO_ORIGINALS.md). Reprice the ordinary groups to cover the two originals and bound six residual query types. Run python -B -m unittest test_two_originals.
+Start with [Three distinct contacts can retain the entire opening loss](THREE_CONTACT_LIMIT.md). A sharp local obstruction with exterior star projections and all three members tested. Run python -B -m unittest test_three_contact_limit.
+
+[Testing two original positions](TWO_ORIGINALS.md). Reprice the ordinary groups to cover the two originals and bound six residual query types. Run python -B -m unittest test_two_originals.
 
 [Two triggers with one partner](DOUBLE_TRIGGER.md). The companion and partner pair is covered with unrestricted delays and simultaneous pending groups. Run python -B -m unittest test_double_trigger.
 
