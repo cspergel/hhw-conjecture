@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Returns without further partner constraints](BARE_RETURNS.md). Several singleton and companion returns can be paid when the partner has no other clause. Run python -B -m unittest test_bare_returns.
+Start with [Singleton tests and a choice of projection](SINGLETON_PROJECTION.md). Any companion singleton is paid, and the return at the original position is covered under shared clause or private neighbor conditions. Run python -B -m unittest test_singleton_projection.
+
+[Returns without further partner constraints](BARE_RETURNS.md). Several singleton and companion returns can be paid when the partner has no other clause. Run python -B -m unittest test_bare_returns.
 
 [Charging only a companion miss](COMPANION_MISS.md). The last three-item cost can be confined to a negative test with a sole defective, or removed when an immediate return is available. Run python -B -m unittest test_companion_miss.
 
