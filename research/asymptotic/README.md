@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [One remaining position](LAST_SINGLETON.md). A different comparison confines its terminal loss to a hit whose two companions were later inspected and both good, with the probed member still outstanding. Section 7 pays the first singleton follow-up in full under a modified rule. Section 6 shows why the frequency threshold alone cannot suffice for arbitrary terminal trees. Run python -B -m unittest test_last_singleton test_marked_return test_hidden_triples.
+Start with [Only tests on at most three labels can lose](THREE_LABELS.md). A new opening policy covers both bare and padded joint returns, including contacts with other waiting triples. Run python -B -m unittest test_three_labels test_pendant test_hidden_triples.
+
+[One remaining position](LAST_SINGLETON.md). A different comparison confines its terminal loss to a hit whose two companions were later inspected and both good, with the probed member still outstanding. Section 7 pays the first singleton follow-up in full under a modified rule. Section 6 shows why the frequency threshold alone cannot suffice for arbitrary terminal trees. Run python -B -m unittest test_last_singleton test_marked_return test_hidden_triples.
 
 [Marked returns](MARKED_RETURN.md) and [Returning to a triple](RETURN_PROBES.md). Interrupted probes admit explicit payments, including a sharp settlement tradeoff after silent splits. Run python -B -m unittest test_return_probes test_marked_return.
 
