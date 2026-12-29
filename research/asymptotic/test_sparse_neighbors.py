@@ -18,7 +18,7 @@ def interval(rows,force=False):
     return low,high
 
 
-def table(d,bare=False):
+def table(d,bare=False,leaves=False):
     z=power(d)
     M=1+z
     L=M+1
@@ -30,6 +30,8 @@ def table(d,bare=False):
     out={}
 
     def odds(k):
+        if leaves:
+            return (M*M,z) if k>=4 else (M,1)
         return (z,1) if bare else (z*L**k,M**k)
 
     r,s=odds(1)
@@ -85,6 +87,16 @@ class Sparse(TestCase):
                            in zip(old[tag],new[tag])),(i,tag)
             old=new
 
+
+    def test_leaves(self):
+        assert __debug__
+        old=table(F(-24),leaves=True)
+        for i in range(-24*128+1,4*128+1):
+            new=table(F(i,128),leaves=True)
+            for tag in new:
+                assert any(max(x,u)<=min(y,v) for (x,y),(u,v)
+                           in zip(old[tag],new[tag])),(i,tag)
+            old=new
 
     def test_shared(self):
         # Each neighbor has at most one extra pair, either with

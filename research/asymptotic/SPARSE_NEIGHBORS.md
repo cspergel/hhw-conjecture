@@ -37,7 +37,8 @@ as witness common to all its clauses avoiding a, unless
 there are no such clauses. Alternatively replace any one
 neighbor slot by 17 distinct neighbors each with at most
 two witnesses jointly meeting all its clauses avoiding a.
-All slots at one root must use disjoint neighbor lists. Neighbors and witnesses must be unlinked,
+All slots at one root must use disjoint neighbor lists.
+Neighbors and witnesses must be unlinked,
 not fixed and distinct from every selected root. Witnesses
 may be shared or be other counted neighbors. In b,t,u
 the other pad can be a neighbor or witness. Choices must
@@ -85,6 +86,31 @@ a witness that has already been exposed as defective.
 
 The cross-multiplied inequality includes zero masses.
 No independence of neighbors or roots is assumed.
+
+## A simpler alternative using leaves
+
+Call a selected neighbor a leaf if every assigned clause
+containing it contains the root. As elsewhere we require
+the positive pair and an unlinked, unfixed neighbor.
+With the root defective the leaf is completely free. Thus
+one leaf guarantees exterior odds at least z M/z = M.
+Two distinct leaves guarantee at least M^2/z. This holds
+also conditional on the other root and permits the other
+pad as a leaf under the same conventions as above.
+
+Instead of the neighbor counts in the table, the following
+suffice by themselves:
+
+* One leaf at the indicated root for opening, x,t, b,t,
+  b,t,u and x,b'.
+* Two leaves at y for singleton x, or two at each of y,y'
+  for b,b'. Leaves at different roots cannot coincide since
+  their required positive pairs would violate the leaf rule.
+
+Use (r,s)=(M,1) or (M^2,z), respectively, on the whole
+grid in test_leaves. The same rows and tail arguments
+apply, with no increase in polynomial width. These are
+sufficient conditions only.
 
 ## Comparison rows
 
