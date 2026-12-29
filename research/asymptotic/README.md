@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Crossing several pending components](CROSS_ARMS.md). A revised Pending table covers arbitrary tests on fresh and once-opened triples with free items. For two additional component types the remaining local charges are confined to small pools. Run python -B -m unittest test_cross_arms test_pending.
+Start with [Crossings of pending paths](PATH_CROSSINGS.md). A revised table covers all path-only contacts with free positions for the supported lengths 2 through 27. Crossing a path of length at least three with other pending types requires allowances only on certain two-item tests. Mixed observations on assigned data remain open. Run python -B -m unittest test_path_crossings test_cross_arms test_pending.
+
+[Crossing several pending components](CROSS_ARMS.md). A revised Pending table covers arbitrary tests on fresh and once-opened triples with free items. For two additional component types the remaining local charges are confined to small pools. Run python -B -m unittest test_cross_arms test_pending.
 
 [Reserving half a test](SIDE_CREDIT.md) and [Resetting the paired sequence](SIDE_RESET.md). Two alternative laws address the local obstruction below. The first covers shared partners and bounds the remaining loss for mixed tests. The second preserves the earlier mean on a restricted sequence. Run python -B -m unittest test_side_credit test_side_reset.
 
