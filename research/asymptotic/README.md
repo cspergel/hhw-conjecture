@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Exact one-step scores](EXACT_SCORES.md). A common formula gives the optimum for ten small complete assignment problems with arbitrary assigned padding laws. The four-label exception in Revisit costs at most .006385 bits and one free helper suffices. Run python -B -m unittest test_exact_scores test_revisit.
+Start with [Marked returns](MARKED_RETURN.md) and [Returning to a triple](RETURN_PROBES.md). Interrupted probes admit explicit payments, including a sharp settlement tradeoff after silent splits. Run python -B -m unittest test_return_probes test_marked_return.
+
+[Exact one-step scores](EXACT_SCORES.md). A common formula gives the optimum for ten small complete assignment problems with arbitrary assigned padding laws. The four-label exception in Revisit costs at most .006385 bits and one free helper suffices. Run python -B -m unittest test_exact_scores test_revisit.
 
 [Removing an item shared by several positive pools](STAR_LIFT.md). This exact decision-tree lemma stands alone. The draft also gives a five-item counterexample to a weaker hypothesis. Run python -B -m unittest test_star_lift test_pendant.
 
