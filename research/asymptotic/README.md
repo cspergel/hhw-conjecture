@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Linked long arms](LONG_JOIN.md) and the earlier [finite join scan](JOIN_SCAN.md). The extended inventory permits repeated path extensions inside a range, with a charge at the lower boundary. See the drafts for the separate large verification commands.
+Start with [No short-end charge on links starting at eight](BOUNDARY_POLICY.md). A replayable price table permits repeated shortening below the former boundary. Run the three large checks described there as well as the unit tests.
+
+[Linked long arms](LONG_JOIN.md) and the earlier [finite join scan](JOIN_SCAN.md). The extended inventory permits repeated path extensions inside a range, with a charge at the lower boundary. See the drafts for the separate large verification commands.
 
 [Three ordinary components suffice](NARROW.md) and [remaining two-component queries](TWO_CONTACTS.md). A revised inventory covers all three-group contacts and confines two-group exceptions to single positions. Run `python -B -m unittest test_narrow test_two_contacts`.
 
