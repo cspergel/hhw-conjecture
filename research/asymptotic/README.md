@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Reopening assigned positions](REOPEN.md). A conditional entropy argument and one feedback bit per block reduce path tests with assigned padding to a single endpoint on lengths 2, 4 or 6 with one constrained partner. The count error increases to O(n^(2/3)). Run python -B -m unittest test_reopen test_mixed_paths test_path_crossings.
+Start with [One remaining path length](LAST_PATH.md). For paths with assigned padding the revised table leaves only a two-edge path endpoint with one constrained partner. The draft gives a sharp obstruction for six local options and a larger-block response in a special case. Early assignment of a four-edge path costs up to .130. Run python -B -m unittest test_last_path test_reopen.
+
+[Reopening assigned positions](REOPEN.md). A conditional entropy argument and one feedback bit per block reduce path tests with assigned padding to a single endpoint on lengths 2, 4 or 6 with one constrained partner. The count error increases to O(n^(2/3)). Run python -B -m unittest test_reopen test_mixed_paths test_path_crossings.
 
 [Mixed observations on pending paths](MIXED_PATHS.md). Mixing assignment without a test and a private hit covers arbitrary extras when at least two path positions or an internal position occur. A single endpoint with assigned padding still has an intermediate probability gap. Run python -B -m unittest test_mixed_paths test_path_crossings.
 
