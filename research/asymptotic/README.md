@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Removing an item shared by several positive pools](STAR_LIFT.md). This exact decision-tree lemma stands alone. The draft also gives a five-item counterexample to a weaker hypothesis. Run python -B -m unittest test_star_lift test_pendant.
+Start with [Exact one-step scores](EXACT_SCORES.md). A common formula gives the optimum for ten small complete assignment problems with arbitrary assigned padding laws. The four-label exception in Revisit costs at most .006385 bits and one free helper suffices. Run python -B -m unittest test_exact_scores test_revisit.
+
+[Removing an item shared by several positive pools](STAR_LIFT.md). This exact decision-tree lemma stands alone. The draft also gives a five-item counterexample to a weaker hypothesis. Run python -B -m unittest test_star_lift test_pendant.
 
 [Reconsidering padding](REVISIT.md). In the revised hidden-group comparison charged tests have at most four labels, with just one shape left at four. The [adaptive sequence calculation](ADAPTIVE_TRIPLES.md) handles three unrelated padding pools with interruptions when the waiting records are protected. These are local bounds. Run python -B -m unittest test_revisit test_adaptive_triples.
 
