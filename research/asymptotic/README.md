@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Only tests on at most three labels can lose](THREE_LABELS.md). A new opening policy covers both bare and padded joint returns, including contacts with other waiting triples. Run python -B -m unittest test_three_labels test_pendant test_hidden_triples.
+Start with [Distinct partners](DISTINCT_PARTNERS.md). Waiting triples arise only from two-item openings and have separate partners. This also restores the O(n^(2/3)) terminal error. Run python -B -m unittest test_distinct_partners test_three_labels.
+
+[Only tests on at most three labels can lose](THREE_LABELS.md). A new opening policy covers both bare and padded joint returns, including contacts with other waiting triples. Run python -B -m unittest test_three_labels test_pendant test_hidden_triples.
 
 [One remaining position](LAST_SINGLETON.md). A different comparison confines its terminal loss to a hit whose two companions were later inspected and both good, with the probed member still outstanding. Section 7 pays the first singleton follow-up in full under a modified rule. Section 6 shows why the frequency threshold alone cannot suffice for arbitrary terminal trees. Run python -B -m unittest test_last_singleton test_marked_return test_hidden_triples.
 
