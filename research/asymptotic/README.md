@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Three distinct contacts can retain the entire opening loss](THREE_CONTACT_LIMIT.md). A sharp local obstruction with exterior star projections and all three members tested. Run python -B -m unittest test_three_contact_limit.
+Start with [Bounded degree suffices for the three-contact obstruction](BOUNDED_TREES.md). Projection order and a forest construction with degree at most 15. Run python -B -m unittest test_bounded_trees.
+
+[Three distinct contacts can retain the entire opening loss](THREE_CONTACT_LIMIT.md). A sharp local obstruction with exterior star projections and all three members tested. Run python -B -m unittest test_three_contact_limit.
 
 [Testing two original positions](TWO_ORIGINALS.md). Reprice the ordinary groups to cover the two originals and bound six residual query types. Run python -B -m unittest test_two_originals.
 
