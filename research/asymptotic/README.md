@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Replacing outside items](RENEWAL.md). Two explicit decision diagrams show a limit of local recovery when three outside items are allowed in succession. Run `python -B -m unittest test_renewal test_side_match`.
+Start with [One optional item versus two](DELAYED.md). Delayed introduction gives a sharp threshold for the paired local experiment. Includes a Rust lower bound and two exact policy replays.
+
+[Replacing outside items](RENEWAL.md). Two explicit decision diagrams show a limit of local recovery when three outside items are allowed in succession. Run `python -B -m unittest test_renewal test_side_match`.
 
 [Six local steps and a seven-step extension](LOCAL_SIX.md). Exact decision-tree bounds recover the paired deficit under a local continuation hypothesis, allowing one outside free item in the extension. Run `python -B -m unittest test_local_six test_side_match`.
 
