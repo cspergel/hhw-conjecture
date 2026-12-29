@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Bounded degree suffices for the three-contact obstruction](BOUNDED_TREES.md). Projection order and a forest construction with degree at most 15. Run python -B -m unittest test_bounded_trees.
+Start with [When a partner has neighbors of low degree](SPARSE_NEIGHBORS.md). All six residual costs vanish under stated local conditions. Run python -B -m unittest test_sparse_neighbors.
+
+[Bounded degree suffices for the three-contact obstruction](BOUNDED_TREES.md). Projection order and a forest construction with degree at most 15. Run python -B -m unittest test_bounded_trees.
 
 [Three distinct contacts can retain the entire opening loss](THREE_CONTACT_LIMIT.md). A sharp local obstruction with exterior star projections and all three members tested. Run python -B -m unittest test_three_contact_limit.
 
