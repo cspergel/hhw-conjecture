@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Conditional pair exit](PAIR_EXIT.md). A sharp local loss for immediate assignment, with a free exit in a favorable posterior range. Run `python -B -m unittest test_pair_exit test_switch_exit`.
+Start with [Joint switch draw](JOINT_SWITCH.md). A three-test comparison pays a residual pair in a specified adaptive pattern, allowing intervening observations on assigned items. Run `python -B -m unittest test_joint_switch test_pair_exit`.
+
+[Conditional pair exit](PAIR_EXIT.md). A sharp local loss for immediate assignment, with a free exit in a favorable posterior range. Run `python -B -m unittest test_pair_exit test_switch_exit`.
 
 [Assigning a triple at a pivot switch](SWITCH_EXIT.md). This covers confined tests after repeated hits on one member and gives sufficient conditions with assigned padding. Run `python -B -m unittest test_switch_exit test_switched_gate`.
 
