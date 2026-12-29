@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Assigned partners on paths and cycles](PARTNER_PATHS.md). The remaining two-edge endpoint query pays whenever its assigned partner belongs to a simple path or cycle of any length. Three local tests also allow overlapping exterior clauses. General assigned partners remain open. Run python -B -m unittest test_partner_paths test_last_path.
+Start with [A five-item pool and its four-item successor](FIVE_POOL.md). This pays the endpoint contact when the assigned partner has four private companions in a positive five-set. The new pending four-set works with paths, assigned labels and other four-sets. Other contacts remain open. Use the revised two-edge price and .123 early allowance throughout. Run python -B -m unittest test_five_pool test_partner_paths test_last_path.
+
+[Assigned partners on paths and cycles](PARTNER_PATHS.md). The remaining two-edge endpoint query pays whenever its assigned partner belongs to a simple path or cycle of any length. Three local tests also allow overlapping exterior clauses. General assigned partners remain open. Run python -B -m unittest test_partner_paths test_last_path.
 
 [One remaining path length](LAST_PATH.md). For paths with assigned padding the revised table leaves only a two-edge path endpoint with one constrained partner. The draft gives a sharp obstruction for six local options and a larger-block response in a special case. Early assignment of a four-edge path costs up to .130. Run python -B -m unittest test_last_path test_reopen.
 
