@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Exact cost of the three-path comparison](PARTNER_EXACT.md). A quadratic crossing gives the sharp local loss. Run python -B -m unittest test_partner_exact test_partner_limit.
+Start with [Returning after arbitrarily many assigned tests](THROUGH_ASSIGNED.md). The positive-side return can be delayed through assigned-only histories. Run python -B -m unittest test_through_assigned.
+
+[Exact cost of the three-path comparison](PARTNER_EXACT.md). A quadratic crossing gives the sharp local loss. Run python -B -m unittest test_partner_exact test_partner_limit.
 
 [Bracketing the loss on the own-partner pair](PARTNER_LIMIT.md). The three-path calculation needs more than .0121 bits and .0124 suffices. Run python -B -m unittest test_partner_limit.
 
