@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Reconsidering two untested partners](TWO_PARTNERS.md). Only a companion with two unlinked assigned labels can still cost on tests of size three or more. Run python -B -m unittest test_two_partners.
+Start with [A sharp two-test limit](TWO_TEST_LIMIT.md). Closing the last three-item pattern with immediate full assignment has a negative optimum in the local game, even with unrestricted exterior redraws. Includes an enumerated 15-item example. Run python -B -m unittest test_two_test_limit.
+
+[Reconsidering two untested partners](TWO_PARTNERS.md). Only a companion with two unlinked assigned labels can still cost on tests of size three or more. Run python -B -m unittest test_two_partners.
 
 [Distinct partners](DISTINCT_PARTNERS.md). Waiting triples arise only from two-item openings and have separate partners. This also restores the O(n^(2/3)) terminal error. Run python -B -m unittest test_distinct_partners test_three_labels.
 
