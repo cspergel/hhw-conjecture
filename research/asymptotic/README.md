@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Seven assigned shapes](COMPONENT_CREDIT.md). A mask certificate gives credits on isolated assigned components and a subset observation handles unbounded contacts. Run `python -B -m unittest test_component_credit`.
+Start with [Following bare partners](BARE_FOLLOW.md). Transfer bare first-contact loss to a list of later tests of width at most four. Run `python -B -m unittest test_bare_follow`.
+
+[Seven assigned shapes](COMPONENT_CREDIT.md). A mask certificate gives credits on isolated assigned components and a subset observation handles unbounded contacts. Run `python -B -m unittest test_component_credit`.
 
 [Counting clean triples](CLEAN_COUNT.md). A weight-preserving restriction pays separately for each isolated ordinary assigned triple, including when a test touches many. Run `python -B -m unittest test_clean_count test_tail_projection`.
 
