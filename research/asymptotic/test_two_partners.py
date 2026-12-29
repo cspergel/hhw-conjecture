@@ -8,12 +8,15 @@ half=F(1,2)
 guard=F('1.0009')
 
 
-def scenarios(d):
+def scenarios(d,prices=None):
     # Use lower z and lower A,B on both sides. Endpoint slack covers
     # the tiny denominator truncation. T occurs only on the input side.
     z=power(d)
-    A=power(F('2.828')+F('.35')*d)
-    B=power(F('1.444')+F('.42')*d)
+    if prices is None:
+        A=power(F('2.828')+F('.35')*d)
+        B=power(F('1.444')+F('.42')*d)
+    else:
+        A,B=prices
     T=power(W.b+max((mu.a-1)*d,(mu.b-1)*d))
     assert A>B*F('1.00001')
     C=max(A,T)

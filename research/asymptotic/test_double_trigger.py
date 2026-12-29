@@ -24,14 +24,17 @@ def interval(rows,force=False):
     return lo,hi
 
 
-def tables(d):
+def tables(d,prices=None):
     z=power(d)
     M=1+z
     L=1+M
     V=M*M
     U=V+L
-    A=power(F('2.828')+F('.35')*d)
-    B=power(F('1.444')+F('.42')*d)
+    if prices is None:
+        A=power(F('2.828')+F('.35')*d)
+        B=power(F('1.444')+F('.42')*d)
+    else:
+        A,B=prices
     T=power(W.b+max((mu.a-1)*d,(mu.b-1)*d))
     C=max(A,T)
     D=B+z*A
