@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Closing the path comparison](ANCHOR.md) and the [one-private-endpoint lemma](PENDANT.md). Pending paths now work with arbitrary assigned data through repeated adaptive contacts. Use the revised prices throughout. Other pending components still present open cases. Run python -B -m unittest test_pendant test_anchor.
+Start with [Four groups suffice](PUBLIC_MEAN.md). Read [Hidden triples](HIDDEN_TRIPLES.md) and [Group width](GROUP_WIDTH.md) for the inventory and a sharp limit under a stronger mean condition. With block reports all remaining charged queries touch at most three unfinished groups. This does not bound their number. Run python -B -m unittest test_public_mean test_eight_groups test_group_width test_hidden_triples.
+
+[Closing the path comparison](ANCHOR.md) and the [one-private-endpoint lemma](PENDANT.md). Pending paths now work with arbitrary assigned data through repeated adaptive contacts. Use the revised prices throughout. Other pending components still present open cases. Run python -B -m unittest test_pendant test_anchor.
 
 [Earning credit when a pool is tested](POOL_RESERVE.md). Seven free queried labels can cover seven later two-edge endpoint charges. The draft gives sharp local reserve formulas, including the six-label helper thresholds. Arbitrary pre-existing pools and the global count remain open. Run python -B -m unittest test_pool_reserve test_five_pool.
 

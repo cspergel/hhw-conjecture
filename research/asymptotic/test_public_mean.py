@@ -1,0 +1,50 @@
+"""One multiplier for all lists. See PUBLIC_MEAN.md."""
+from fractions import Fraction as F
+from unittest import TestCase
+from test_group_width import counts,p,mu,t
+from test_eight_groups import profiles
+
+
+def check(profile,low,high,pi):
+    i,j,k,f=profile
+    c,n=counts(i,j,k,0)
+    a,b=pi.numerator,pi.denominator
+    weights=tuple(a*x+(0 if f else b-2*a)*y for x,y in zip(c,n))
+    target=i*mu+j*(1+p)+k*p
+    offset=1-t.lg(F(b))+i-j*t.lg(2*p)
+    def tangent(z):
+        m,v=t.evaluate(weights,z)
+        return m-target,v+offset
+    if i+j+k==0:
+        return tangent(F(1))[1]
+    if low:
+        u,x=tangent(low)
+        if u>F('1e-8'):
+            return x+u*t.lg(low)
+    if high:
+        v,y=tangent(high)
+        if v<F('-1e-8'):
+            return y+v*t.lg(high)
+    lo,hi=0,16*4096
+    while hi-lo>1:
+        mid=(lo+hi)//2
+        if tangent(F(mid,4096))[0]<0:
+            lo=mid
+        else:
+            hi=mid
+    assert lo>1
+    u,x=tangent(F(lo-1,4096))
+    v,y=tangent(F(hi+1,4096))
+    assert u<F('-1e-8') and v>F('1e-8') and abs(x-y)<1
+    return (v*x-u*y)/(v-u)
+
+
+class Common(TestCase):
+    def test_intervals(self):
+        assert __debug__
+        for n,l,r,a,floor in [(4,0,72,68,5),(4,72,80,72,1),
+                              (4,80,0,100,18),(5,0,100,87,50),
+                              (6,0,100,100,110),(4,100,0,100,190)]:
+            g,s=min((check(s,F(l,100),F(r,100),F(a,100)),s) for s in profiles(n))
+            print(n,l,r,float(g),s)
+            self.assertGreater(g,F(floor,1000)+F('1e-6'))
