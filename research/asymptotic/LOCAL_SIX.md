@@ -59,7 +59,7 @@ and 190648 for z out of a million and clear the common denominator.
 By the brackets in Paired side tests, the ratio of each actual
 bit weight to its proxy lies in [1-.000002,1+.000002] for
 either value. Thus any word or nonempty sum has ratio in
-[.99998,1.00002] before conditioning. Every conditional
+[.99998,1.00002] before conditioning, even for nine positions. Every conditional
 probability changes by less than .0001 in absolute value.
 The actual probability of reaching any node is at least
 99998/100002 times its conditional proxy mass from the root.
@@ -87,3 +87,41 @@ of any fixed policy. Minimizing preserves the lower bound.
 
 Run python -B -m unittest test_local_six test_side_match.
 The bounds in the table are rounded down to millionths.
+
+## 3. One outside item is allowed with seven observations
+
+Give each surviving positive shape one additional, distinct,
+independent free p-bit. All seven informative queries can mix
+this additional position with any local positions, test it
+alone, or ignore it. As before stop earlier on local identification,
+now of the enlarged set. Use one fixed extra position per component
+throughout, without exchanging it for another. The same calculation
+with bit 256 included, the p weight on that bit, and depth seven
+gives the following certified lower bounds.
+
+| Enlarged component | Seven-step expected gain at least |
+|---|---:|
+| First side hit plus one free item | .084826 |
+| Second side hit plus one free item | .123084 |
+
+The weighted lower bound .466(.084826)+.271(.123084) still
+exceeds 2(.01717816)/.519. The verifier checks the proxy errors
+using nine positions throughout. No comparison between the
+six-step and seven-step numbers is needed.
+
+There is also a stopped version within the auxiliary experiment.
+Before the first test crossing the enlarged set, count only the
+local observations, up to seven. If the process cuts this sequence
+short for any other reason before identification, count that as
+a departure too. Let D count the departed components, each once.
+Complete each truncated local tree hypothetically by individual
+informative tests to its seven-step limit or identification.
+At an exit after j local tests the hypothetical continuation
+contributes at most 7-j, since each gain is at most one.
+Thus the same aggregate bound holds for the counted local
+prefixes after subtracting at most 7 E[D]. This uses independent
+sets at birth with no prior outside observations on their labels,
+and adaptive decisions based on public history. One can freeze
+all exterior inputs independently to see the local policy through
+its first departure. The estimate gives no control on D and
+includes no gains for the crossing tests themselves.

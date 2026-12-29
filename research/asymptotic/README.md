@@ -2,7 +2,7 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Six local steps](LOCAL_SIX.md). Exact decision-tree bounds recover the paired deficit under a local continuation hypothesis. Run `python -B -m unittest test_local_six test_side_match`.
+Start with [Six local steps and a seven-step extension](LOCAL_SIX.md). Exact decision-tree bounds recover the paired deficit under a local continuation hypothesis, allowing one outside free item in the extension. Run `python -B -m unittest test_local_six test_side_match`.
 
 [Paired side tests](SIDE_MATCH.md). An explicit local deficit locates two successor shapes needing credit. Includes joint checks with correlated roots. Run `python -B -m unittest test_side_match test_attached_joint`.
 

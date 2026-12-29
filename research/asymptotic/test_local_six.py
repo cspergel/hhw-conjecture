@@ -1,4 +1,4 @@
-"""Integer lower bounds on local six-step prediction gains."""
+"""Integer lower bounds on six and seven local observations."""
 from functools import lru_cache
 from unittest import TestCase
 from test_pending import F,lg
@@ -15,20 +15,22 @@ def gain(j):
     return int(unit*(1+y*lg(y)+(1-y)*lg(1-y)))
 
 
-def bound(clauses):
+def bound(clauses,extra=False):
     labels=255 if 7 in clauses else 221
+    if extra:labels|=256
+    limit=512 if extra else 256
     weights={}
-    for w in range(256):
+    for w in range(limit):
         if w&~labels or not all(w&m for m in clauses):continue
         a=1
-        for b in (1,2,4,8,16,32,64,128):
+        for b in (1,2,4,8,16,32,64,128,256):
             if not b&labels:continue
-            x=190983 if b&136 else 190648
+            x=190983 if b&392 else 190648
             a*=x if b&w else 1000000-x
         weights[w]=a
     root=sum(1<<w for w in weights)
     misses={sum(1<<w for w in weights if not w&t)
-            for t in range(1,256) if not t&~labels}
+            for t in range(1,limit) if not t&~labels}
 
     @lru_cache(None)
     def mass(v):
@@ -49,7 +51,7 @@ def bound(clauses):
             best=min(best,g+cost(h,d-1)+cost(v^h,d-1))
         return best
 
-    result=F(cost(root,6),mass(root)*unit)*F(99998,100002)
+    result=F(cost(root,7 if extra else 6),mass(root)*unit)*F(99998,100002)
     cost.cache_clear()
     mass.cache_clear()
     return result
@@ -58,8 +60,8 @@ def bound(clauses):
 class Local(TestCase):
     def test_six(self):
         self.assertTrue(p.between('.190983','.1909832'))
-        self.assertGreater(F(999998,1000000)**8,F('.99998'))
-        self.assertLess(F(1000002,1000000)**8,F('1.00002'))
+        self.assertGreater(F(999998,1000000)**9,F('.99998'))
+        self.assertLess(F(1000002,1000000)**9,F('1.00002'))
         self.assertLess(F(100002,99998)-1,F(1,scale))
         for x in [F('.190648'),F('.190983')]:
             self.assertLess((x+F('.0000002'))/x,F('1.000002'))
@@ -72,3 +74,12 @@ class Local(TestCase):
         self.assertGreaterEqual(a,F('.080552'))
         self.assertGreaterEqual(b,F('.130620'))
         self.assertGreater(F('.466')*a+F('.271')*b,2*F('.01717816')/F('.519'))
+
+    def test_seven(self):
+        a=bound((7,9,112,144,34),True)
+        b=bound((5,9,80,144,68),True)
+        print('With one free item per million',int(a*10**6),int(b*10**6))
+        self.assertGreaterEqual(a,F('.084826'))
+        self.assertGreaterEqual(b,F('.123084'))
+        self.assertGreater(F('.466')*F('.084826')+F('.271')*F('.123084'),
+                           2*F('.01717816')/F('.519'))
