@@ -114,3 +114,11 @@ class Tickets(TestCase):
         val=1-W+a-a*a.log()-2*b*b.log()-v*v.log()
         self.assertGreater(val.a,F('.33450'))
         self.assertGreater((2+h(mu-1)-W).a,F('.28'))
+
+    def test_frequency_example(self):
+        l,r=map(F,rows[3][:2])
+        self.assertEqual(l,F(1,2))
+        for w,_ in bounds(weights(l,r,0)):
+            self.assertGreater(w[1],F('.47'))
+        self.assertLess(8+2*(mu.b-1),11)
+        self.assertLess(F('.195')*F(rows[3][3]),F(rows[3][2]))

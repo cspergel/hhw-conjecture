@@ -267,3 +267,46 @@ normalization and direct entropy using the directed intervals
 of Exact scores, checks settlement and the last row, and
 enumerates exposure orders and supports. These checks do
 not certify the global tree argument or bound B.
+
+## 6. Why a frequency bound alone is insufficient
+
+For the .5 row the sufficient .195 fraction in section 1
+is false as a universal bound under the terminal hypotheses.
+Here is a family with E[B] > .47 m - O(sqrt(m)) and N<=m.
+This example concerns the terminal comparison. It is not
+a counterexample to any density conjecture.
+
+Take m disjoint known positive triples and 8m exterior
+labels, with total floor(mu m). Give the exterior the
+point mass on all goods in the comparison, without fixing
+them in the logical problem. This has initial discrepancy
+less than one. Process triples in order. For each one test
+x with a distinct previously unused exterior y. Next test b
+and c separately. If both are good skip x, which is forced
+by the original triple. Otherwise test x separately if the
+first answer was positive. A first miss already fixes x
+good. No later test in the tree uses this triple.
+
+Finally identify all exterior labels by testing disjoint
+pairs and testing both members separately on each hit.
+There are at most floor(mu m)-m exterior defectives.
+The tree therefore has height at most 8m+2(mu-1)m < 11m.
+Redundant tests are allowed. The example does not require
+the tree to be optimal. Every new y is logically available
+on the comparison path before stop, since many exterior
+labels are unused and the remaining target is interior.
+Use the specified queries without any voluntary simplification.
+
+Each reached opening has e=0. Both bracketing laws put
+probability greater than .47 on the hit word 100. For the
+calculation only, continue the sampling without the exact
+total past stop. Each complete block on this word inspects
+both companions in singleton tests, with no return to x.
+Discarding the interrupted block costs at most one. The
+expected number of wholly unstarted triples at stop is
+O(sqrt(m)) by the residual debt estimate, since each
+still owes W. This gives the stated lower bound on E[B].
+The exterior has very low entropy and its later tests can
+earn substantial P. Any general argument must use more
+than this crude frequency threshold, for example other
+gains, a different policy or stronger prefix information.
