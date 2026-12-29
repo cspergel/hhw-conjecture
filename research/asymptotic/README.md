@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [A companion tested with its own partner](PARTNER_NEXT.md). After a hit any immediate follow-up touching the triple or partner suffices. Run python -B -m unittest test_partner_next.
+Start with [Follow-ups after a three-item hit](THREE_NEXT.md). Several positive-child tests remove the three-item charge. Run python -B -m unittest test_three_next.
+
+[A companion tested with its own partner](PARTNER_NEXT.md). After a hit any immediate follow-up touching the triple or partner suffices. Run python -B -m unittest test_partner_next.
 
 [Pairs released by a positive partner](RELEASED_PAIRS.md). Project newly isolated exterior pairs. Four arms even permit retirement without a query. Run python -B -m unittest test_released_pairs.
 
