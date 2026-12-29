@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Mixed contacts on links](CROSS_LINKS.md). This reduces the two-group exceptions and gives a padding rule for tests with two free items, leaving one path case. Run both large replays and `python -B -m unittest test_cross_links`.
+Start with [Two free positions suffice](TWO_FREE.md). A second path price and a public choice between retention and immediate assignment remove the last two-free exception. Run `python -B -m unittest test_two_free` and `python -B verify_two_free.py`.
+
+[Mixed contacts on links](CROSS_LINKS.md). This reduces the two-group exceptions and gives a padding rule for tests with two free items, leaving one path case. Run both large replays and `python -B -m unittest test_cross_links`.
 
 [No short-end charge on links starting at eight](BOUNDARY_POLICY.md). A replayable price table permits repeated shortening below the former boundary. Run the three large checks described there as well as the unit tests.
 
