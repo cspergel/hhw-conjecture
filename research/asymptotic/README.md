@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Assigned tail and old pairs](TAIL_PROJECTION.md). The auxiliary comparison now continues through identification and can credit isolated pairs among previously assigned positions. Run `python -B -m unittest test_tail_projection test_shadow`.
+Start with [Counting clean triples](CLEAN_COUNT.md). A weight-preserving restriction pays separately for each isolated ordinary assigned triple, including when a test touches many. Run `python -B -m unittest test_clean_count test_tail_projection`.
+
+[Assigned tail and old pairs](TAIL_PROJECTION.md). The auxiliary comparison now continues through identification and can credit isolated pairs among previously assigned positions. Run `python -B -m unittest test_tail_projection test_shadow`.
 
 [Reduction to literal pairs](SHADOW.md). A second probability law confines possible terminal losses to a fresh triple member tested with one assigned position. Run `python -B -m unittest test_shadow test_compensation`.
 
