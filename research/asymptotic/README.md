@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Three ordinary components suffice](NARROW.md) and [remaining two-component queries](TWO_CONTACTS.md). A revised inventory covers all three-group contacts and confines two-group exceptions to single positions. Run `python -B -m unittest test_narrow test_two_contacts`.
+Start with [Linked long arms](LONG_JOIN.md) and the earlier [finite join scan](JOIN_SCAN.md). The extended inventory permits repeated path extensions inside a range, with a charge at the lower boundary. See the drafts for the separate large verification commands.
+
+[Three ordinary components suffice](NARROW.md) and [remaining two-component queries](TWO_CONTACTS.md). A revised inventory covers all three-group contacts and confines two-group exceptions to single positions. Run `python -B -m unittest test_narrow test_two_contacts`.
 
 [A later contact with another triple](CROSS_GATE.md) and [an obstruction with independent padding](PADDED_LIMIT.md). A shifted conditional target pays certain delayed collisions. A four-leaf inequality limits immediate assignment. Run `python -B -m unittest test_cross_gate`.
 
