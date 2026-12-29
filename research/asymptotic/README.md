@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Follow-ups after a three-item hit](THREE_NEXT.md). Several positive-child tests remove the three-item charge. Run python -B -m unittest test_three_next.
+Start with [Bracketing the loss on the own-partner pair](PARTNER_LIMIT.md). The three-path calculation needs more than .0121 bits and .0124 suffices. Run python -B -m unittest test_partner_limit.
+
+[Follow-ups after a three-item hit](THREE_NEXT.md). Several positive-child tests remove the three-item charge. Run python -B -m unittest test_three_next.
 
 [A companion tested with its own partner](PARTNER_NEXT.md). After a hit any immediate follow-up touching the triple or partner suffices. Run python -B -m unittest test_partner_next.
 
