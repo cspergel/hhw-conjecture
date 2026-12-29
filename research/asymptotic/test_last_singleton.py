@@ -122,3 +122,16 @@ class Tickets(TestCase):
             self.assertGreater(w[1],F('.47'))
         self.assertLess(8+2*(mu.b-1),11)
         self.assertLess(F('.195')*F(rows[3][3]),F(rows[3][2]))
+
+    def test_first_companion(self):
+        l,r,g,c=map(F,rows[3])
+        t=I('.752')
+        for e in (0,1):
+            for w,_ in bounds(weights(l,r,e)):
+                a=sum(v for u,v in w.items() if u<8)
+                for bit in (2,4):
+                    b=sum(v for u,v in w.items() if u<8 and u&bit)
+                    delta=a*(t/r).log()+(1-a)*((1-t)/(1-r)).log()
+                    val=I(g)+delta+a+b*I('.211').log()+(a-b)*I('.789').log()-c*w[1]
+                    print(e,bit,float(val.a))
+                    self.assertGreater(val.a,F('.046'))

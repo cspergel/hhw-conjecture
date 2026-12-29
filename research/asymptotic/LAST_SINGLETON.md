@@ -306,7 +306,62 @@ Discarding the interrupted block costs at most one. The
 expected number of wholly unstarted triples at stop is
 O(sqrt(m)) by the residual debt estimate, since each
 still owes W. This gives the stated lower bound on E[B].
-The exterior has very low entropy and its later tests can
-earn substantial P. Any general argument must use more
+The exterior has very low entropy. Its final tests can be
+past stop. The earlier singleton observations already give
+useful credit, as shown next. Any general argument must use more
 than this crude frequency threshold, for example other
 gains, a different policy or stronger prefix information.
+
+## 7. Paying a singleton follow-up in full
+
+Here is a different use of the .5 row, including for the
+example above. Designate a start publicly before observing
+its answer. On a hit wait for a singleton test on either
+companion as the first subsequent processing of this triple.
+Until then neither companion may be inspected and x may not
+be settled. Other operations and posterior updates are
+allowed. On a miss there is nothing to wait for.
+
+For designated starts replace g by .046, omit their B
+charges entirely, and omit the P term of the singleton
+follow-up. Do not take the extra terms of section 3 for
+their openings or settlements. Subtract one for each
+interruption, including a still waiting hit at stop.
+Interrupt before an incompatible move. These choices are
+public. On interruption retain the modified rule below and
+its remaining ordinary gains, with no B charge for that
+start. The example in section 6 needs at most one interruption.
+
+For the proof, keep the draws unchanged. Use the surrogate
+of section 4 with opening prediction t=.752 instead of r,
+and remove **all** mark credit for this triple. Replacing
+T by zero costs at most u on word 100 and costs nothing
+else for a lower bound. At a later settlement the depth
+less information cost need not be positive on average for
+an arbitrary mark law, so for these starts simply omit
+the random settlement. Instead inspect x silently when
+reached, then process the same query normally on assigned
+data. This change applies also after interruption. It
+preserves all clauses. Use this modified policy from the
+start for the comparison, including the example when
+applying this alternative estimate.
+
+Predict a hit on the singleton with probability .211.
+Let a be the opening hit probability, f the probability
+of a hit with b defective and w the probability of word
+100, all given the old list. Symmetry permits c instead
+of b. The combined lower bound is
+
+    g + a log(t/r) + (1-a) log((1-t)/(1-r)) - u w
+      + a + f log(.211) + (a-f) log(.789) > .046.
+
+The verifier checks both endpoint laws for each e. The
+correction is linear in the law, so mixing preserves it.
+To justify waiting, store on a hit the conditional mean
+of one plus the singleton log prediction under the
+deferred word law. This is the same for either companion
+and unchanged on each private list until the follow-up.
+There the inspection and observation pay it in expectation.
+It is at most one, giving the interruption allowance.
+Use a single bounded step for this inspection and answer.
+No conditioning on eventual success is involved.
