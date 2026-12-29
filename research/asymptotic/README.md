@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Reserving half a test](SIDE_CREDIT.md) and [Resetting the paired sequence](SIDE_RESET.md). Two alternative laws address the local obstruction below. The first covers shared partners and bounds the remaining loss for mixed tests. The second preserves the earlier mean on a restricted sequence. Run python -B -m unittest test_side_credit test_side_reset.
+Start with [Crossing several pending components](CROSS_ARMS.md). A revised Pending table covers arbitrary tests on fresh and once-opened triples with free items. For two additional component types the remaining local charges are confined to small pools. Run python -B -m unittest test_cross_arms test_pending.
+
+[Reserving half a test](SIDE_CREDIT.md) and [Resetting the paired sequence](SIDE_RESET.md). Two alternative laws address the local obstruction below. The first covers shared partners and bounds the remaining loss for mixed tests. The second preserves the earlier mean on a restricted sequence. Run python -B -m unittest test_side_credit test_side_reset.
 
 [One optional item versus two](DELAYED.md). Delayed introduction gives a sharp threshold for the paired local experiment. Includes a Rust lower bound and two exact policy replays.
 
