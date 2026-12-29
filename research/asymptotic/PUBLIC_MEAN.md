@@ -147,3 +147,48 @@ of Group width section 7. Nonzero slope signs have slack
 above 10^-8 and every reported floor has slack above 10^-6.
 The arithmetic does not verify the tree transfer or control
 the remaining smaller queries.
+
+## Why three groups are different
+
+The cutoff four is sharp for the following local rules,
+even after the mean relaxation. Take the example of Group
+width section 6, changing the probability of y=1 to exactly
+1/10. There are three triples, all active when y=1 and
+otherwise each with first member forced. Test the second
+members together. As in section 5 of that draft, allow
+a public mode assigning any nonempty subset of whole
+groups and guaranteeing a hit among those assigned, a miss
+assigning all groups, or a silent assignment of a nonempty
+subset. The old y is retained, and unassigned groups are
+unchanged. Arbitrary dependence on y and correlation within
+the newly assigned word are allowed. Require only aggregate
+target matching.
+
+Use the upper bound of Group width section 5 with the SAME
+z=1 for both cases. This is valid because the expected
+weight discrepancy vanishes overall, so adding its product
+with log(p/q) still costs zero. For one group before depth,
+the full and miss factors now are
+
+    y=0    1, q
+    y=1    2(1-q^3), 2q(1-q^2).
+
+Indeed the first row has just two independent free bits in
+the reference weights. The second row sums twice the product
+weights of positive triples, with the tested bit set to zero
+for the miss. For k groups take the kth powers before mixing
+with probabilities .9 and .1. Denote the resulting averages
+by U_k and V_k. Then
+
+    max_{1<=k<=3} U_k < .995,
+    max_{1<=k<=3} 2(U_k-V_k) < .979,
+    2 V_3 < .989.
+
+Thus every allowed mode has averaged mass strictly below
+one. The same log-sum argument bounds the score of every
+mixture strictly below zero. No new projections, changes
+to the retained list, partial splits, or multistep credit
+are included in this converse. In particular it does not
+rule out the deferral policy itself. It shows why merely
+changing the public distribution over whole-group subsets
+cannot extend this proof to three.

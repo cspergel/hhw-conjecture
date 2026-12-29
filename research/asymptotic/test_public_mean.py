@@ -48,3 +48,16 @@ class Common(TestCase):
             g,s=min((check(s,F(l,100),F(r,100),F(a,100)),s) for s in profiles(n))
             print(n,l,r,float(g),s)
             self.assertGreater(g,F(floor,1000)+F('1e-6'))
+
+    def test_sharp(self):
+        # Check with interval endpoints, including all rounding of p.
+        lo=1-p-F('1e-19')
+        hi=1-p
+        for k in (1,2,3):
+            full=(9+(2*(1-lo**3))**k)/10
+            miss_lo=(9*lo**k+(2*lo*(1-hi**2))**k)/10
+            miss_hi=(9*hi**k+(2*hi*(1-lo**2))**k)/10
+            self.assertLess(full,F('.995'))
+            self.assertLess(2*(full-miss_lo),F('.979'))
+            if k==3:
+                self.assertLess(2*miss_hi,F('.989'))
