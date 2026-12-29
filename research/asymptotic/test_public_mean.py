@@ -61,3 +61,12 @@ class Common(TestCase):
             self.assertLess(2*(full-miss_lo),F('.979'))
             if k==3:
                 self.assertLess(2*miss_hi,F('.989'))
+
+    def test_shared_block(self):
+        from test_group_width import net
+        r=[F(x,100) for x in (43,50,64)]
+        a=2*p
+        one=sum(1+t.lg(x) for x in r)
+        zero=sum(a**i*(1+a*t.lg(x)+(1-a)*t.lg(1-x)) for i,x in enumerate(r))
+        self.assertGreater(one+net(3,0,0,0,F('.70')),F('.16701'))
+        self.assertGreater(zero+a**3*net(0,0,3,3,F('.70')),F('.00601'))

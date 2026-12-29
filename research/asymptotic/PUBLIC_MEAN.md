@@ -192,3 +192,41 @@ are included in this converse. In particular it does not
 rule out the deferral policy itself. It shows why merely
 changing the public distribution over whole-group subsets
 cannot extend this proof to three.
+
+## Four consecutive tests can pay for the example
+
+The preceding obstruction is for one step. Here is a positive
+calculation for its specific history. Start three fresh triples.
+Along the positive branch test one first member at a time with
+the same assigned padding OR y. On the first miss end this block.
+After three hits test the three second members together, with
+no other unfinished groups, assigning all three triples.
+Use this only for a prescribed consecutive block with no
+intervening reports or stops. For example one may start at
+least 120 from both feasible endpoints and away from a report
+boundary. End the calculation after the fourth test or the
+first earlier miss. Do not charge or credit these tests twice.
+
+Use the ordinary split rule of Hidden triples for the first
+three tests. Predict hits with probabilities r=(.43,.50,.64).
+Replace each gain 1 minus answer entropy by the expected
+1 plus log prediction, a lower bound. If y=1 all three hit.
+If y=0 the conditional hit chance at each reached probe is
+alpha=2p. On the fourth test use Group width section 4 with
+pi=.70 and conditional mean matching. Write G(i,j,k,l) for
+its score bound at this prediction with the indicated counts.
+
+The expected surrogate gains conditional on y=1 and y=0
+respectively are bounded below by
+
+    sum_i (1+log r_i) + G(3,0,0,0) > .167,
+    sum_i alpha^(i-1) (1+alpha log r_i+(1-alpha)log(1-r_i))
+        + alpha^3 G(0,0,3,3) > .006.
+
+Index from one. All three first members are forced on the
+second line when the fourth test is reached, leaving three
+free companions besides the three tested bits. The prediction
+bounds apply after averaging over y, so every starting mixture
+earns at least .006 in expectation across this block.
+A miss simply leaves the ordinary successor inventory.
+This does not handle arbitrary interleaving or distinct padding.
