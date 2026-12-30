@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [When a partner has neighbors of low degree](SPARSE_NEIGHBORS.md). One or two leaves per specified root suffice for the six residual costs. More general witness conditions are also given. Run python -B -m unittest test_sparse_neighbors.
+Start with [Blocking further tests at a center with a leaf](CENTER_LOCK.md). Exact layer rule and construction history bounds. Run python -B -m unittest test_center_lock.
+
+[When a partner has neighbors of low degree](SPARSE_NEIGHBORS.md). One or two leaves per specified root suffice for the six residual costs. More general witness conditions are also given. Run python -B -m unittest test_sparse_neighbors.
 
 [Bounded degree suffices for the three-contact obstruction](BOUNDED_TREES.md). Projection order and a forest construction with degree at most 15. Run python -B -m unittest test_bounded_trees.
 
