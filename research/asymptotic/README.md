@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [An induction for arbitrary excess](EXCESS_INDUCTION.md). A conditional theorem for every target, requiring a growing window of ordinary heights. Run python -B -m unittest test_excess_induction.
+Start with [Two cost comparisons force arbitrary excess](TWO_COMPARISONS.md). An alternative induction under an initial saving and two comparisons, with an obstruction to leaf counting. Run python -B -m unittest test_two_comparisons.
+
+[An induction for arbitrary excess](EXCESS_INDUCTION.md). A conditional theorem for every target, requiring a growing window of ordinary heights. Run python -B -m unittest test_excess_induction.
 
 [Forcing four units of excess near an isolated mark](FOUR_EXCESS.md). A conditional growth result for three pool configurations and exact small comparisons. Run python -B -m unittest test_four_excess.
 
