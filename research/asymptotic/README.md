@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [One hub releasing several leaves](RELEASE_FAN.md). A three-branch history bound and two layer restrictions. Run python -B -m unittest test_release_fan.
+Start with [Blocking a batch of shortened clauses](BATCH_MISS.md). Exact weight comparisons for simultaneous pair and star creation, with a sharp local threshold. Run python -B -m unittest test_batch_miss.
+
+[One hub releasing several leaves](RELEASE_FAN.md). A three-branch history bound and two layer restrictions. Run python -B -m unittest test_release_fan.
 
 [Blocking further tests at a center with a leaf](CENTER_LOCK.md). Exact layer rule and construction history bounds. Run python -B -m unittest test_center_lock.
 
