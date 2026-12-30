@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Blocking further tests at a center with a leaf](CENTER_LOCK.md). Exact layer rule and construction history bounds. Run python -B -m unittest test_center_lock.
+Start with [One hub releasing several leaves](RELEASE_FAN.md). A three-branch history bound and two layer restrictions. Run python -B -m unittest test_release_fan.
+
+[Blocking further tests at a center with a leaf](CENTER_LOCK.md). Exact layer rule and construction history bounds. Run python -B -m unittest test_center_lock.
 
 [When a partner has neighbors of low degree](SPARSE_NEIGHBORS.md). One or two leaves per specified root suffice for the six residual costs. More general witness conditions are also given. Run python -B -m unittest test_sparse_neighbors.
 
