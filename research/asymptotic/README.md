@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Two base defectives and excess at least three](TWO_BASE.md). A classification above excess two and an excess bound at every fixed base weight. Run python -B -m unittest test_two_base.
+Start with [A forced comparison at records](RECORDS.md) and [Bounding the total excess](EXCESS_BOUND.md). One comparison follows from cutoff failure. The other resists scalar bounds. Run python -B -m unittest test_records.
+
+[Two base defectives and excess at least three](TWO_BASE.md). A classification above excess two and an excess bound at every fixed base weight. Run python -B -m unittest test_two_base.
 
 [Legal OR splits at the end of the induction](OR_FRONTIER.md). An exact classification for one base defective, a projection rule and a limit on prefix searches. Run python -B -m unittest test_or_frontier.
 
