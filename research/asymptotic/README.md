@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Conditional entropy for staggered tests](FIBRE_KRAFT.md). Adaptive blocks, a finite minimax criterion and a standalone Lean certificate. Run lean FibreKraft.lean and python -B -m unittest test_fibre_kraft.
+Start with [Adaptive blocks that consume pending triples](PENDING_KRAFT.md). A weighted path criterion for changing groups and a Lean schedule certificate. Section 6 gives reproduction commands. The local Lean 4.37.1 pin leaves the release toolchain unchanged.
+
+[Conditional entropy for staggered tests](FIBRE_KRAFT.md). Adaptive blocks, a finite minimax criterion and a standalone Lean certificate. Run lean FibreKraft.lean and python -B -m unittest test_fibre_kraft.
 
 [Blocking a batch of shortened clauses](BATCH_MISS.md). Exact weight comparisons for simultaneous pair and star creation, with a sharp local threshold. Run python -B -m unittest test_batch_miss.
 
