@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Exact-count margins for mixed OR queries](SWAP_MARGIN.md). Fixed-total exchange and a change-of-law bound. Run python -B -m unittest test_swap_margin.
+Start with [Mixed queries with the full exterior minimax height](MIXED_RANK.md). A single-path adversary and a sharp cancellation example. Run python -B -m unittest test_mixed_rank.
+
+[Exact-count margins for mixed OR queries](SWAP_MARGIN.md). Fixed-total exchange and a change-of-law bound. Run python -B -m unittest test_swap_margin.
 
 [Singleton returns to a pad after two or three hits](PAD_RETURN.md). Delayed entropy savings and adaptive cuts. Run lean PadReturn.lean and python -B -m unittest test_pad_return.
 
