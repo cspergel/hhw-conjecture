@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [What a two-item miss forces at an isolated mark](CROSS_OR_MISS.md). A common next query forces one of three tight pool configurations at one of two cells. Run python -B -m unittest test_cross_or_miss.
+Start with [Forcing four units of excess near an isolated mark](FOUR_EXCESS.md). A conditional growth result for three pool configurations and exact small comparisons. Run python -B -m unittest test_four_excess.
+
+[What a two-item miss forces at an isolated mark](CROSS_OR_MISS.md). A common next query forces one of three tight pool configurations at one of two cells. Run python -B -m unittest test_cross_or_miss.
 
 [Vertical runs force forests of positive tests](VERTICAL_FORESTS.md). A structural restriction and a scalar table with isolated marks. Run python -B -m unittest test_vertical_forests. The carry proof below has been corrected.
 
