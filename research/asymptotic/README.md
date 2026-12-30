@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Two cost comparisons force arbitrary excess](TWO_COMPARISONS.md). An alternative induction under an initial saving and two comparisons, with an obstruction to leaf counting. Run python -B -m unittest test_two_comparisons.
+Start with [Legal OR splits at the end of the induction](OR_FRONTIER.md). An exact classification for one base defective, a projection rule and a limit on prefix searches. Run python -B -m unittest test_or_frontier.
+
+[Two cost comparisons force arbitrary excess](TWO_COMPARISONS.md). An alternative induction under an initial saving and two comparisons, with an obstruction to leaf counting. Run python -B -m unittest test_two_comparisons.
 
 [An induction for arbitrary excess](EXCESS_INDUCTION.md). A conditional theorem for every target, requiring a growing window of ordinary heights. Run python -B -m unittest test_excess_induction.
 
