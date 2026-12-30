@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Disjoint positive returns forced by any saving](DISJOINT_RETURNS.md). Two path conditions on arbitrary adaptive trees. Run python -B -m unittest test_disjoint_returns.
+Start with [Linking two positive triples on the charging path](LINKED_PATH.md). Simultaneous path costs, fixed-total counts and recovery of earlier returns. Run python -B -m unittest test_linked_path test_mixed_window.
+
+[Disjoint positive returns forced by any saving](DISJOINT_RETURNS.md). Two path conditions on arbitrary adaptive trees. Run python -B -m unittest test_disjoint_returns.
 
 [Overlapping cross tests via paths and cycles](CROSS_FORESTS.md). Sharp coefficient comparisons for pseudoforests and an excess-cycle extension. Run python -B -m unittest test_cross_forests.
 
