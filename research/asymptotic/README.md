@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Vertical runs force forests of positive tests](VERTICAL_FORESTS.md). A structural restriction and a scalar table with isolated marks. Run python -B -m unittest test_vertical_forests. The carry proof below has been corrected.
+Start with [What a two-item miss forces at an isolated mark](CROSS_OR_MISS.md). A common next query forces one of three tight pool configurations at one of two cells. Run python -B -m unittest test_cross_or_miss.
+
+[Vertical runs force forests of positive tests](VERTICAL_FORESTS.md). A structural restriction and a scalar table with isolated marks. Run python -B -m unittest test_vertical_forests. The carry proof below has been corrected.
 
 [Carrying three-way choices across the saving grid](TERNARY_RUNS.md). A constraint on every deepest path of one optimal exterior tree. Run python -B -m unittest test_ternary_runs.
 
