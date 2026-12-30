@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Legal OR splits at the end of the induction](OR_FRONTIER.md). An exact classification for one base defective, a projection rule and a limit on prefix searches. Run python -B -m unittest test_or_frontier.
+Start with [Two base defectives and excess at least three](TWO_BASE.md). A classification above excess two and an excess bound at every fixed base weight. Run python -B -m unittest test_two_base.
+
+[Legal OR splits at the end of the induction](OR_FRONTIER.md). An exact classification for one base defective, a projection rule and a limit on prefix searches. Run python -B -m unittest test_or_frontier.
 
 [Two cost comparisons force arbitrary excess](TWO_COMPARISONS.md). An alternative induction under an initial saving and two comparisons, with an obstruction to leaf counting. Run python -B -m unittest test_two_comparisons.
 
