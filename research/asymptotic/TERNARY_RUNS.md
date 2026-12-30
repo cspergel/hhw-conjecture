@@ -98,31 +98,37 @@ M(k,m)+q. In particular
 
     q <= C(F(k,m)),       3^q binom(m,k) <= 2^(M(k,m)+q).
 
-To prove this, suppose the product is tight at the source. At
-most one word of each ternary can be touched at the root. The
-exterior part must have at least two labels for carry or three
-for add. Otherwise a miss retains exterior height t by the flat
-values and monotonicity, and at least two words in every block,
-impossible with t+q-1 tests left.
+**Corrected proof.** Maintain the stronger family on n+3q
+labels of total weight d+q with q disjoint triples required
+positive. Allow multiple defectives in a triple. Its height
+is at most t+q by induction and at least that by restricting
+to exactly one per triple and applying section 1. The induction
+starts at q=0. At most one label of each triple can occur at
+the root, by that same restriction and the block lower bound.
+The exterior part must have at least two labels for carry or
+three for add. Otherwise a miss retains exterior height t by
+the flat values and monotonicity, and at least two orientations
+per triple, impossible with t+q-1 tests left.
 
-For add, select any three exterior labels in that query and
-restrict to exactly one defective there. The hit is fixed and
-all old blocks stay free. The remaining budget is t+q-1, exactly
-(t-2)+(q+1).
+For add, select three exterior labels in that query and require
+their triple positive. The hit is fixed. This gives the stronger
+family at the new parameters in t+q-1=(t-2)+(q+1) tests.
 
-For carry, select two such labels and require at least one to
-be defective. After the fixed hit, simulate until the first
-subsequent query touching either selected label. Fix a queried
-member defective and skip this test as a hit. The other member
-is unrestricted. This simulates the full (d-1,n-1) layer with
-all q blocks in t+q-2 tests. More explicitly, reserve one abstract
-label for the unfixed member. Before the skipped test neither
-member is queried, and afterwards assign the reserved label to
-the other member. The test must occur because before it the two
-orientations with exactly one defective in the pair remain
-indistinguishable for any history consistent with such inputs.
-Here n-2>=d-1. This is the positive-pair argument with spectator
-blocks. The lower bound in section 1 gives equality in both moves.
+For carry, select two exterior labels in that query and require
+their pair positive. After the fixed hit, apply the isolated-pair
+lemma of the [project paper](../../paper/HHW.typ) to this pair.
+All other constraints are positive and disjoint from it, and
+there is at least one good item. The reduced family is precisely
+the stronger family with d-1,n-1,q and budget t+q-2, as needed.
+Restrict to one per triple only at the destination.
+
+Correction to 0c99da9. The old first-touch argument overlooked
+paths where both pair members are defective. The lemma needs
+only longest paths and uses a sibling exchange. Maintaining
+positive triples avoids assuming that exchange works with
+exactly-one spectator constraints. The path bound is unchanged.
+See [Vertical forests](VERTICAL_FORESTS.md) for a further
+consequence and a limitation.
 
 ## 3. A first-test obstruction
 

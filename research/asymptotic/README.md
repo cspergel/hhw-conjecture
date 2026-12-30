@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Carrying three-way choices across the saving grid](TERNARY_RUNS.md). A constraint on every deepest path of one optimal exterior tree. Run python -B -m unittest test_ternary_runs.
+Start with [Vertical runs force forests of positive tests](VERTICAL_FORESTS.md). A structural restriction and a scalar table with isolated marks. Run python -B -m unittest test_vertical_forests. The carry proof below has been corrected.
+
+[Carrying three-way choices across the saving grid](TERNARY_RUNS.md). A constraint on every deepest path of one optimal exterior tree. Run python -B -m unittest test_ternary_runs.
 
 [From the cutoff to the density of forced large openings](SAVING_GRID.md). An equivalent grid question, a ternary condition and a scalar barrier. Run lean SavingGrid.lean and python -B -m unittest test_saving_grid.
 
