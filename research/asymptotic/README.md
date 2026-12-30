@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Linking two positive triples on the charging path](LINKED_PATH.md). Simultaneous path costs, fixed-total counts and recovery of earlier returns. Run python -B -m unittest test_linked_path test_mixed_window.
+Start with [From the cutoff to the density of forced large openings](SAVING_GRID.md). An equivalent grid question, a ternary condition and a scalar barrier. Run lean SavingGrid.lean and python -B -m unittest test_saving_grid.
+
+[Linking two positive triples on the charging path](LINKED_PATH.md). Simultaneous path costs, fixed-total counts and recovery of earlier returns. Run python -B -m unittest test_linked_path test_mixed_window.
 
 [Disjoint positive returns forced by any saving](DISJOINT_RETURNS.md). Two path conditions on arbitrary adaptive trees. Run python -B -m unittest test_disjoint_returns.
 
