@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Local cuts and actual mixed returns](LOCAL_CUTS.md). Run python -B -m unittest test_local_cuts test_pendant test_forest_clocks. The asymptotic conjecture remains open.
+Start with [Defective witnesses for mixed returns](RETURN_WITNESS.md). Run python -B -m unittest test_return_witness. The asymptotic conjecture remains open.
+
+[Local cuts and actual mixed returns](LOCAL_CUTS.md). Run python -B -m unittest test_local_cuts test_pendant test_forest_clocks. The asymptotic conjecture remains open.
 
 [Unrestricted link trees](FOREST_CLOCKS.md), [Fixed-weight counting](LAYER_TRANSFER.md) and [Dense linked blocks](DENSE_LINK_LAYERS.md). Run python -B -m unittest test_forest_clocks. The asymptotic conjecture remains open.
 
