@@ -2,7 +2,7 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Counting both partners](TWO_PARTNERS.md) and [Contact examples](CONTACT_EXAMPLES.md). Run python -B -m unittest test_two_partners. The asymptotic conjecture remains open.
+Start with [Counting both partners](SLOT_MASS.md) and [Contact examples](CONTACT_EXAMPLES.md). Run python -B -m unittest test_slot_mass. The asymptotic conjecture remains open.
 
 [Distinct mixed hits](CONTACT_MATCH.md), [Short tests](SHORT_CLOCKS.md) and [Contact prices](CONTACT_PRICES.md). Run python -B -m unittest test_contact_match. The asymptotic conjecture remains open.
 

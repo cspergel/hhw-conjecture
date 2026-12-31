@@ -1,7 +1,7 @@
 # A rotation bound and a limitation of mixed-hit prices
 
 Unreviewed AI-assisted research draft. Two checks on the scope
-of [Two partners](TWO_PARTNERS.md).
+of [Two partners](SLOT_MASS.md).
 
 ## A shorter estimate using rotations
 
@@ -60,4 +60,4 @@ has r=0 in Two partners. It is not an obstruction to exploiting
 positive slot density, and does not establish a saving for
 ordinary fixed-count HHW instances.
 
-Run python -B -m unittest test_two_partners.
+Run python -B -m unittest test_slot_mass.
