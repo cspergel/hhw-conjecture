@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Early rise and the forced four](EARLY_FOUR.md) and [Equal costs under prior constraints](SHADOW_EQUALITY.md). Run python -B -m unittest test_shadow_equality. The asymptotic conjecture remains open.
+Start with [A forest through the fourth hit](NEXT_FOREST.md) and [Reversing the two links](REVERSE_LINK.md). Run python -B -m unittest test_next_forest. The asymptotic conjecture remains open.
+
+[Early rise and the forced four](EARLY_FOUR.md) and [Equal costs under prior constraints](SHADOW_EQUALITY.md). Run python -B -m unittest test_shadow_equality. The asymptotic conjecture remains open.
 
 [Moving a crossing back one column](SHIFT_LINK.md). Run python -B -m unittest test_shift_link. The asymptotic conjecture remains open.
 
