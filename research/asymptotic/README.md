@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Inverse capacities at a rise](CAPACITY_EDGE.md) and the [1981 source check](HHW_SOURCE_NOTE.md). Run python -B -m unittest test_capacity_edge. The asymptotic conjecture remains open.
+Start with [Restricted upper shadows and overlapping pools](RESTRICTED_SHADOW.md) and [Ordered codes at a capacity edge](DYADIC_EDGE.md). Run python -B -m unittest test_restricted_shadow. The asymptotic conjecture remains open.
+
+[Inverse capacities at a rise](CAPACITY_EDGE.md) and the [1981 source check](HHW_SOURCE_NOTE.md). Run python -B -m unittest test_capacity_edge. The asymptotic conjecture remains open.
 
 [Projections and fresh triples](NEXT_ROWS.md) and [Sharp product threshold](SHARP_PRODUCTS.md). Run python -B -m unittest test_sharp_products. The asymptotic conjecture remains open.
 
