@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Forcing excess three within one test](AFFINE.md), [Moving tight lists](LIST_TRANSFER.md) and [A depth profile for independent choices](DEPTH_PROFILE.md). A conditional obstruction without the long equality run, constructive transfer rules and a tail-count inequality. Run python -B -m unittest test_affine.
+Start with [Exact excess three or excess four within one test](DESCENT.md). A five-case descent handles the earlier five-pool opening and extends the linked forest argument. Run python -B -m unittest test_descent.
+
+[Forcing excess three within one test](AFFINE.md), [Moving tight lists](LIST_TRANSFER.md) and [A depth profile for independent choices](DEPTH_PROFILE.md). A conditional obstruction without the long equality run, constructive transfer rules and a tail-count inequality. Run python -B -m unittest test_affine.
 
 [A forced comparison at records](RECORDS.md) and [Bounding the total excess](EXCESS_BOUND.md). One comparison follows from cutoff failure. The other resists scalar bounds. Run python -B -m unittest test_records.
 
