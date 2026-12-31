@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [The last negative test and simultaneous exchanges](LAST_SWAP.md). Run python -B -m unittest test_last_swap. The asymptotic conjecture remains open.
+Start with [Paying for pooled misses](PAID_MISSES.md) and [Shared replacements](SHARED_SWAPS.md). Run python -B -m unittest test_paid_misses test_shared_swaps. The asymptotic conjecture remains open.
+
+[The last negative test and simultaneous exchanges](LAST_SWAP.md). Run python -B -m unittest test_last_swap. The asymptotic conjecture remains open.
 
 [Two defective endpoints](DOUBLE_RETURNS.md) and [Releasing pending triples](PENDING_OPENINGS.md). Run python -B -m unittest test_double_returns test_pending_openings. The asymptotic conjecture remains open.
 
