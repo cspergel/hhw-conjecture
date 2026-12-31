@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Counting late misses by replaying the tree](LAYER_REPLAY.md). Run python -B -m unittest test_layer_replay. The asymptotic conjecture remains open.
+Start with [Keeping extra defectives for a late continuation](RESERVED_REPLAY.md). Run python -B -m unittest test_reserved_replay test_layer_replay. The asymptotic conjecture remains open.
+
+[Counting late misses by replaying the tree](LAYER_REPLAY.md). Run python -B -m unittest test_layer_replay. The asymptotic conjecture remains open.
 
 [Ordinary timing at every wide miss](ORDINARY_TIMING.md). Run python -B -m unittest test_ordinary_timing for the finite certificate. The asymptotic conjecture remains open.
 

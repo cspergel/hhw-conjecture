@@ -5,12 +5,13 @@ from random import Random
 from unittest import TestCase
 
 
-def subsets(mask):
+def subsets(universe):
+    mask = universe
     while True:
         yield mask
         if not mask:
             return
-        mask = (mask-1) & mask
+        mask = (mask-1) & universe
 
 
 def tree(words, mask, rng, nodes, prefix=()):
@@ -39,6 +40,11 @@ def trace(word, nodes, force):
 
 
 class Replay(TestCase):
+    def test_subsets(self):
+        for universe in range(256):
+            self.assertEqual(sorted(subsets(universe)),
+                             [x for x in range(256) if x & ~universe == 0])
+
     def test_injection(self):
         rng = Random(31)
         cases = 0
