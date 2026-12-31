@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Returns that reduce to two items](NARROW_RETURNS.md). Run python -B -m unittest test_narrow_returns. The asymptotic conjecture remains open.
+Start with [Two defective endpoints](DOUBLE_RETURNS.md) and [Releasing pending triples](PENDING_OPENINGS.md). Run python -B -m unittest test_double_returns test_pending_openings. The asymptotic conjecture remains open.
+
+[Returns that reduce to two items](NARROW_RETURNS.md). Run python -B -m unittest test_narrow_returns. The asymptotic conjecture remains open.
 
 [Ordered returns](STAR_RETURNS.md) and [Interleaved triples](INTERLEAVED_TRIPLES.md). Run python -B -m unittest test_star_returns test_interleaved_triples. The asymptotic conjecture remains open.
 
