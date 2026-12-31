@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [A forest through the fourth hit](NEXT_FOREST.md) and [Reversing the two links](REVERSE_LINK.md). Run python -B -m unittest test_next_forest. The asymptotic conjecture remains open.
+Start with [Linear disjoint triples](LINEAR_TRIPLES.md), [Mixed histories](MIXED_FOREST.md) and [Fifth query](FIFTH.md). Run python -B -m unittest test_path_cost test_fifth. The asymptotic conjecture remains open.
+
+[A forest through the fourth hit](NEXT_FOREST.md) and [Reversing the two links](REVERSE_LINK.md). Run python -B -m unittest test_next_forest. The asymptotic conjecture remains open.
 
 [Early rise and the forced four](EARLY_FOUR.md) and [Equal costs under prior constraints](SHADOW_EQUALITY.md). Run python -B -m unittest test_shadow_equality. The asymptotic conjecture remains open.
 
