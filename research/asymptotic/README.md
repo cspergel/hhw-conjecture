@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Inspection in overlapping tests](RESERVE_INSPECTION.md) and [Counting exceptional indices](OPENING_ADVICE.md). Run python -B -m unittest test_reserve_inspection test_opening_advice test_fresh_pools. The large-batch factor in Fresh pools has been corrected. The asymptotic conjecture remains open.
+Start with [Projecting a pair to spend one reserve label](PROJECTED_RESERVE.md) and [Hidden orientations](HIDDEN_INSPECTION.md). Run python -B -m unittest test_projected_reserve test_hidden_inspection. The asymptotic conjecture remains open.
+
+[Inspection in overlapping tests](RESERVE_INSPECTION.md) and [Counting exceptional indices](OPENING_ADVICE.md). Run python -B -m unittest test_reserve_inspection test_opening_advice test_fresh_pools. The large-batch factor in Fresh pools has been corrected. The asymptotic conjecture remains open.
 
 [Fresh pools of any bounded width](FRESH_POOLS.md) and [Pairs with different histories](TRIMMED_PAIRS.md). Run python -B -m unittest test_fresh_pools test_trimmed_pairs test_reserved_replay. The reserve stop now covers exterior widths through nine. The asymptotic conjecture remains open.
 

@@ -164,7 +164,7 @@ proves (2).
 ## 3. Limit
 
 The local estimate can pay very little at low density.
-For independent disjoint pair tests on a uniform j-of-g
+For a fixed list of disjoint pair tests on a uniform j-of-g
 sample, expected double and excess counts have ratio
 j(j-1)/((g-j)(g-j-1)) when g-j>=2. This approaches
 p^2/(1-p)^2 at fixed density, so a universal local payment
