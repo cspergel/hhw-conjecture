@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Two positive triples](TWO_TRIPLES.md), [Second query](SECOND_QUERY.md) and [Product gaps](PRODUCT_GAP.md). Run python -B -m unittest test_two_triples. The asymptotic conjecture remains open.
+Start with [Projections and fresh triples](NEXT_ROWS.md) and [Sharp product threshold](SHARP_PRODUCTS.md). Run python -B -m unittest test_sharp_products. The asymptotic conjecture remains open.
+
+[Two positive triples](TWO_TRIPLES.md), [Second query](SECOND_QUERY.md) and [Product gaps](PRODUCT_GAP.md). Run python -B -m unittest test_two_triples. The asymptotic conjecture remains open.
 
 [Which shape is needed after a crossing pair?](CROSS_MIN.md), [Numerical model with legal triple prefixes](TRIPLE_PREFIX_MODEL.md) and [Independent four-way choices](FOUR_PRODUCTS.md). Exact excess four remains open. Run python -B -m unittest test_cross_min.
 
