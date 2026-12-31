@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Deferring link charges](LINK_CLOCKS.md) and [Prescribed crossings](FIVE_CHOICES.md). Run python -B -m unittest test_link_clocks. The asymptotic conjecture remains open.
+Start with [Unrestricted link trees](FOREST_CLOCKS.md), [Fixed-weight counting](LAYER_TRANSFER.md) and [Dense linked blocks](DENSE_LINK_LAYERS.md). Run python -B -m unittest test_forest_clocks. The asymptotic conjecture remains open.
+
+[Deferring link charges](LINK_CLOCKS.md) and [Prescribed crossings](FIVE_CHOICES.md). Run python -B -m unittest test_link_clocks. The asymptotic conjecture remains open.
 
 [Crossings between disjoint triples](CROSS_CLOCKS.md). Run python -B -m unittest test_cross_clocks. The asymptotic conjecture remains open.
 
