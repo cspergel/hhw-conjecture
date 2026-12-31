@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Projecting a pair to spend one reserve label](PROJECTED_RESERVE.md) and [Hidden orientations](HIDDEN_INSPECTION.md). Run python -B -m unittest test_projected_reserve test_hidden_inspection. The asymptotic conjecture remains open.
+Start with [Paying for repeated hits](RECHARGE.md). Run python -B -m unittest test_recharge. The asymptotic conjecture remains open.
+
+[Projecting a pair to spend one reserve label](PROJECTED_RESERVE.md) and [Hidden orientations](HIDDEN_INSPECTION.md). Run python -B -m unittest test_projected_reserve test_hidden_inspection. The asymptotic conjecture remains open.
 
 [Inspection in overlapping tests](RESERVE_INSPECTION.md) and [Counting exceptional indices](OPENING_ADVICE.md). Run python -B -m unittest test_reserve_inspection test_opening_advice test_fresh_pools. The large-batch factor in Fresh pools has been corrected. The asymptotic conjecture remains open.
 
