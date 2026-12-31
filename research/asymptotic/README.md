@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Timing of wide negative tests](WIDE_TIMING.md). Run python -B -m unittest test_wide_timing. The asymptotic conjecture remains open.
+Start with [Counting at a wide miss](WIDE_COST.md). Run python -B -m unittest test_wide_cost. The asymptotic conjecture remains open.
+
+[Timing of wide negative tests](WIDE_TIMING.md). Run python -B -m unittest test_wide_timing. The asymptotic conjecture remains open.
 
 [Paying for pooled misses](PAID_MISSES.md) and [Shared replacements](SHARED_SWAPS.md). Run python -B -m unittest test_paid_misses test_shared_swaps. The asymptotic conjecture remains open.
 
