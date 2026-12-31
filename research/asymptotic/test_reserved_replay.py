@@ -19,12 +19,26 @@ class Reserved(TestCase):
                            Q(5,10**6))
         self.assertGreater(1-delta-Q(53,100)*Q(1381,1000),Q(1,4))
         self.assertGreater(Q(1,4)/6,Q(1,32))
-        # j+2 <= 2 delta K eventually, e < 3.
+        # j+9 <= 2 delta K eventually, e < 3.
         self.assertLess(18/delta,2**31)
         self.assertLess((5+2*(2+31))*delta,Q(1,10**6))
         # A(.4)^2 < .99 < 2^(-.014)
         self.assertLess(Q(2,5)*Q(3,5),Q(49,100)**2)
         self.assertLess(Q(99,100)**500*2**7,1)
+
+    def test_stop_before_virtual_miss(self):
+        # One virtual defective in a positive triple, all other
+        # positions virtually good. A wide exterior miss can be
+        # impossible with j extra defectives.
+        j = 8
+        g = j+3
+        self.assertGreater(g,j+2)
+        self.assertLess(g-4,j)
+        self.assertLessEqual(g,j+9)
+        for j in range(1,40):
+            for g in range(j+10,j+32):
+                for width in range(1,10):
+                    self.assertGreaterEqual(g-width-j,1)
 
     def test_deletions(self):
         for n in range(2,8):

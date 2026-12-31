@@ -230,7 +230,7 @@ assignment or free pair designation is made inside the
 suffix. A final miss exchange can only remove a designation
 if it changes that designated step. The ordinary suffix
 at these stops has distinct possible actual inputs since
-g>=j+3 and j>=1, so there is a later test after the last
+g>=j+10 and j>=1, so there is a later test after the last
 designation. The sampled path supplies the separate width
 and excess-hit conclusions on its own lift.
 

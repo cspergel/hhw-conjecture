@@ -87,7 +87,7 @@ with the virtual mass, including the free pair rule.
 Write g for the current virtual goods. Check these stops
 before taking another step.
 
-1. If g<=j+2, finish on any actual continuation.
+1. If g<=j+9, finish on any actual continuation.
 2. If no marks remain, go to section 4.
 3. At an exterior test of reduced width at least ten
    with virtual miss fraction at least one half, go to
@@ -95,9 +95,11 @@ before taking another step.
    ordinary positive clauses.
 
 Every other exterior test this wide hits. A marked-touch
-miss has width at most two. Thus g never falls below j,
+miss has width at most two. Exterior misses can still have
+widths three through nine, which is why stop 1 uses nine
+rather than the earlier two. Thus g never falls below j,
 and there is a real good for every pair projection, even
-after a two-item miss from g>=j+3. Before a stop the
+after a two-item miss from g>=j+10. Before a stop the
 actual problem cannot be identified, since the different
 j-subsets of the virtual goods already give distinct
 actual inputs for j>=1. Forced queries can be retained
@@ -130,10 +132,10 @@ at least one good per mark. Also U(b,r)<=binom(b,r) is
 bounded by the true completion count. The unearned potential
 is at most
 
-    1.834(j+2) + log2 binom(6K,j+2),                          (4)
+    1.834(j+9) + log2 binom(6K,j+9),                          (4)
 
 using monotonicity of binomial coefficients up to the
-middle. Only two actual goods at most remain, so this
+middle. At most nine actual goods remain, so this
 terminal part cannot cause a large miss.
 
 ## 4. Adding back the j defectives
@@ -227,8 +229,8 @@ budget by at least
     S - 1.778 X + .000005 K - o(K).
 
 The losses (3), (4), (5)-(7) fit inside .000001 K for
-large K. For example log2 binom(6K,j+2) is at most
-(j+2) log2(6 e K/(j+2)), with e Euler's number. There is
+large K. For example log2 binom(6K,j+9) is at most
+(j+9) log2(6 e K/(j+9)), with e Euler's number. There is
 only one terminal loss, and the depletion bound (4) and
 ordinary bound (7) are alternatives. Consequently
 

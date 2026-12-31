@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Charging balanced pair tests](PAIR_SEPARATION.md). Run python -B -m unittest test_pair_separation. The asymptotic conjecture remains open.
+Start with [Fresh pools of any bounded width](FRESH_POOLS.md) and [Pairs with different histories](TRIMMED_PAIRS.md). Run python -B -m unittest test_fresh_pools test_trimmed_pairs test_reserved_replay. The reserve stop now covers exterior widths through nine. The asymptotic conjecture remains open.
+
+[Charging balanced pair tests](PAIR_SEPARATION.md). Run python -B -m unittest test_pair_separation. The asymptotic conjecture remains open.
 
 [Keeping extra defectives for a late continuation](RESERVED_REPLAY.md). Run python -B -m unittest test_reserved_replay test_layer_replay. The asymptotic conjecture remains open.
 
