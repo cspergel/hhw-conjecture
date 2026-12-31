@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Isolated triples](ISOLATED_STARS.md), [First contact](FIRST_CONTACT.md) and [Virtual rows](VIRTUAL_ROWS.md). Run python -B -m unittest test_stars_reserve. The asymptotic conjecture remains open.
+Start with [Distinct mixed hits](CONTACT_MATCH.md), [Short tests](SHORT_CLOCKS.md) and [Contact prices](CONTACT_PRICES.md). Run python -B -m unittest test_contact_match. The asymptotic conjecture remains open.
+
+[Isolated triples](ISOLATED_STARS.md), [First contact](FIRST_CONTACT.md) and [Virtual rows](VIRTUAL_ROWS.md). Run python -B -m unittest test_stars_reserve. The asymptotic conjecture remains open.
 
 [Linear disjoint triples](LINEAR_TRIPLES.md), [Mixed histories](MIXED_FOREST.md) and [Fifth query](FIFTH.md). Run python -B -m unittest test_path_cost test_fifth. The asymptotic conjecture remains open.
 
