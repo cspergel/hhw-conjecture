@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Removing the extra test at excess three](LINK_SPLICE.md), [Restarting from exact excess three](RESTART.md) and [Rate bounds](RATE_BOUNDS.md). Under cutoff failure both exact excess three and excess four within one test are forced. Run python -B -m unittest test_restart test_descent.
+Start with [A minimum over constrained instances](WEIGHTED_MIN.md) and [Pool growth](POOL_GROWTH.md). The latter explains why unrestricted excess within one test follows by ignoring a pool, limiting the earlier rate argument. It gives bounded-size alternatives and a two-good extension for exact lists. Run python -B -m unittest test_weighted.
+
+[Removing the extra test at excess three](LINK_SPLICE.md), [Restarting from exact excess three](RESTART.md) and [Rate bounds](RATE_BOUNDS.md). Under cutoff failure both exact excess three and excess four within one test are forced. Run python -B -m unittest test_restart test_descent.
 
 [Exact excess three or excess four within one test](DESCENT.md). A five-case descent handles the earlier five-pool opening and extends the linked forest argument. Run python -B -m unittest test_descent.
 
