@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Which shape is needed after a crossing pair?](CROSS_MIN.md), [Numerical model with legal triple prefixes](TRIPLE_PREFIX_MODEL.md) and [Independent four-way choices](FOUR_PRODUCTS.md). Exact excess four remains open. Run python -B -m unittest test_cross_min.
+Start with [Two positive triples](TWO_TRIPLES.md), [Second query](SECOND_QUERY.md) and [Product gaps](PRODUCT_GAP.md). Run python -B -m unittest test_two_triples. The asymptotic conjecture remains open.
+
+[Which shape is needed after a crossing pair?](CROSS_MIN.md), [Numerical model with legal triple prefixes](TRIPLE_PREFIX_MODEL.md) and [Independent four-way choices](FOUR_PRODUCTS.md). Exact excess four remains open. Run python -B -m unittest test_cross_min.
 
 [A minimum over constrained instances](WEIGHTED_MIN.md) and [Pool growth](POOL_GROWTH.md). The latter explains why unrestricted excess within one test follows by ignoring a pool, limiting the earlier rate argument. It gives bounded-size alternatives and a two-good extension for exact lists. Run python -B -m unittest test_weighted.
 
