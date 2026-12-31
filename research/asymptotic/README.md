@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [A forced comparison at records](RECORDS.md) and [Bounding the total excess](EXCESS_BOUND.md). One comparison follows from cutoff failure. The other resists scalar bounds. Run python -B -m unittest test_records.
+Start with [Forcing excess three within one test](AFFINE.md), [Moving tight lists](LIST_TRANSFER.md) and [A depth profile for independent choices](DEPTH_PROFILE.md). A conditional obstruction without the long equality run, constructive transfer rules and a tail-count inequality. Run python -B -m unittest test_affine.
+
+[A forced comparison at records](RECORDS.md) and [Bounding the total excess](EXCESS_BOUND.md). One comparison follows from cutoff failure. The other resists scalar bounds. Run python -B -m unittest test_records.
 
 [Two base defectives and excess at least three](TWO_BASE.md). A classification above excess two and an excess bound at every fixed base weight. Run python -B -m unittest test_two_base.
 
