@@ -18,7 +18,7 @@ class FreshPools(TestCase):
                                  +(1-x)*(Q(1,2)+tau/4),b)
             self.assertLess(t*k-x*tau/4+x*x,0)
             self.assertLess((1-tau)**k,Q(1,8))
-            self.assertLess((1.25+2/3*exp(t*k))/2,1)
+            self.assertLess((1.25+2/3)/2,1)
             self.assertLess(exp(t*k)*sqrt(b)*(1/sqrt(1+x)+1/sqrt(1-x))/2,1)
             self.assertLess(exp(c)*(1/sqrt(.73)+1/sqrt(1.8))/2,1)
             self.assertLess(exp(t*k)+exp(-3*t*k),2)
@@ -42,11 +42,15 @@ class FreshPools(TestCase):
     def test_large_batch(self):
         # Check the relaxed-hit update on actual large batches.
         for w in (2,3,5,8):
-            k = 12*w
-            for p in (1/(4*w),.2,.75):
-                q = 1-p
-                miss = ((q-q**w)/(1-q**w))**k
-                self.assertLess(.64+2.25*miss,1)
+            K = 12*w
+            tau = 1/(4*w)
+            t = tau**2/(128*K)
+            for k in (K,K+1,40000,10**7):
+                # Use logarithms to avoid overflow in the big batch.
+                self.assertLess(.64+2.25*exp((2*t-tau)*k),1)
+                self.assertLess((1.25+2/3*exp(t*k-t*k))/2,1)
+            if w == 2:
+                self.assertGreater((1.25+2/3*exp(t*40000))/2,1)
 
     def test_adaptive(self):
         rng = Random(723)

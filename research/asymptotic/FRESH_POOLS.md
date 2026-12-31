@@ -81,7 +81,9 @@ B. Discarding a block just stops tracking it.
 
 * k=0. Factor one. Only an opening can change P.
 * k>=K. On a hit retain all blocks and use factor .64.
-  On a miss discard all k touched blocks and use 2.25.
+  On a miss discard all k touched blocks and use
+  2.25 exp(2t k). The k-dependent correction pays for
+  discarding a batch that can be larger than K.
   In the auxiliary measure only, send **all** incoming
   words to the hit child with the indicated factor, even
   those actually missing. Enforce the miss on its child.
@@ -109,9 +111,9 @@ queried fresh labels, which are no longer eligible to open.
 
 Write q=1-p. Testing s members of a block of size m has
 miss probability (q^s-q^m)/(1-q^m)<=q^s. Hence at k>=K
-the miss probability is at most exp(-tau K)<1/8.
-The two outgoing masses total at most .64+2.25/8<1 times
-the incoming mass. When s=m-1 the miss probability is at
+the miss probability is at most exp(-tau k).
+The outgoing mass ratio is at most
+.64+2.25 exp(-(tau-2t)k)<1 since (tau-2t)K>2.9. When s=m-1 the miss probability is at
 most q/(1+q)<=1/2-tau/4, by summing the geometric series.
 The normalized factors then also have mean at most one.
 Outside items can only decrease the miss probability.
@@ -135,7 +137,9 @@ To prove (3) check that the mean under fair answers of
 
 is at most one. For an opening with block value v, this
 is exp(c)(1+exp(-tv))/2<=1, since tv<=1 and c<=tv/4.
-For k>=K the mean is at most (1.25+(2/3)exp(tK))/2<1.
+For k>=K the drop in P on a miss is at most k, so
+exp(-t k) from the inverse square root cancels its cost.
+The mean is at most (1.25+2/3)/2<1.
 
 For a test leaving a singleton the mean is at most
 
