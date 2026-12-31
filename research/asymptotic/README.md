@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Restricted upper shadows and overlapping pools](RESTRICTED_SHADOW.md) and [Ordered codes at a capacity edge](DYADIC_EDGE.md). Run python -B -m unittest test_restricted_shadow. The asymptotic conjecture remains open.
+Start with [Moving a crossing back one column](SHIFT_LINK.md). Run python -B -m unittest test_shift_link. The asymptotic conjecture remains open.
+
+[Restricted upper shadows and overlapping pools](RESTRICTED_SHADOW.md) and [Ordered codes at a capacity edge](DYADIC_EDGE.md). Run python -B -m unittest test_restricted_shadow. The asymptotic conjecture remains open.
 
 [Inverse capacities at a rise](CAPACITY_EDGE.md) and the [1981 source check](HHW_SOURCE_NOTE.md). Run python -B -m unittest test_capacity_edge. The asymptotic conjecture remains open.
 
