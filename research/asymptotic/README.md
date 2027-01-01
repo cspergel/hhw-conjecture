@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Counting overlapping positive tests after interleaved misses](OVERLAP_BUDGET.md). Run python -B -m unittest test_miss_budget_overlap. Unreviewed research. The asymptotic cutoff remains open.
+Start with [Distinct labels in small probes of an arbitrary tree](SHORT_SUPPORT.md). Run python -B -m unittest test_short_support. Unreviewed research. The asymptotic cutoff remains open.
+
+[Counting overlapping positive tests after interleaved misses](OVERLAP_BUDGET.md). Run python -B -m unittest test_miss_budget_overlap. Unreviewed research. The asymptotic cutoff remains open.
 
 [Projecting a product with a budget of negative answers](MISS_BUDGET.md). Run python -B -m unittest test_miss_budget. Unreviewed research. The asymptotic cutoff remains open.
 
