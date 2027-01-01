@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Keeping five labels together](FIVE_LABELS.md). Run python -B -m unittest test_five_labels. Unreviewed research. The asymptotic cutoff remains open.
+Start with [Mixed openings with an overlapping follow-up](PRIVATE_SERVICE.md). Run python -B -m unittest test_private_service. The three-test rule requires a specific continuation. The asymptotic cutoff remains open.
+
+[Keeping five labels together](FIVE_LABELS.md). Run python -B -m unittest test_five_labels. Unreviewed research. The asymptotic cutoff remains open.
 
 [An entropy correction for interval overload](INTERVAL_ENTROPY.md). Run python -B -m unittest test_interval_entropy. Unreviewed research. The asymptotic cutoff remains open.
 
