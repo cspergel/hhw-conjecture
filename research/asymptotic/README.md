@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Width five after a forced prefix](EARLY_PRICES.md). Run python -B -m unittest test_early_prices. The asymptotic conjecture remains open.
+Start with [Posterior stability and repeated pairs](POSTERIOR_PAIRS.md). Run python -B -m unittest test_posterior_pairs. The asymptotic conjecture remains open.
+
+[Width five after a forced prefix](EARLY_PRICES.md). Run python -B -m unittest test_early_prices. The asymptotic conjecture remains open.
 
 [Cumulative prices for misses](MISS_PRICES.md). Run python -B -m unittest test_miss_prices. The asymptotic conjecture remains open.
 
