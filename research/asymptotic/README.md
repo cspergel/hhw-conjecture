@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Forcing triple misses](TRIPLE_MISSES.md). Run python -B -m unittest test_triple_misses. The asymptotic conjecture remains open.
+Start with [Constant error in the triple-miss bound](MATCHING_GAIN.md) and [Entropy surplus for disjoint positive blocks](BLOCK_GAIN.md). Run python -B -m unittest test_block_gain. The asymptotic conjecture remains open.
+
+[Forcing triple misses](TRIPLE_MISSES.md). Run python -B -m unittest test_triple_misses. The asymptotic conjecture remains open.
 
 [Forcing bounded pooled misses](CAPPED_MISSES.md). Run python -B -m unittest test_capped_misses. The asymptotic conjecture remains open.
 
