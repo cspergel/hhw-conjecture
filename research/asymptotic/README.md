@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [A Gaussian weight on free slots](GAUSSIAN_SLOTS.md). Run python -B -m unittest test_gaussian_slots. Unreviewed research. The asymptotic cutoff remains open.
+Start with [Deferring positive triples](TRIPLE_SLOTS.md). Run python -B -m unittest test_triple_slots. Unreviewed research. The asymptotic cutoff remains open.
+
+[A Gaussian weight on free slots](GAUSSIAN_SLOTS.md). Run python -B -m unittest test_gaussian_slots. Unreviewed research. The asymptotic cutoff remains open.
 
 [Distinct labels in small probes of an arbitrary tree](SHORT_SUPPORT.md). Run python -B -m unittest test_short_support. Unreviewed research. The asymptotic cutoff remains open.
 
