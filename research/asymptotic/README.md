@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Branching on disjoint triples](BRANCH_TRIPLES.md) and [Disjoint pools forced by a long positive history](POOL_PACKING.md). Run python -B -m unittest test_branch_packing. The asymptotic conjecture remains open.
+Start with [Expected cost on a known weight layer](LAYER_AVERAGE.md) and [Counting repeated appearances](REPEAT_COUNT.md). Run python -B -m unittest test_layer_average test_repeat_count. These are unreviewed average-case drafts. The worst-case asymptotic conjecture remains open.
+
+[Branching on disjoint triples](BRANCH_TRIPLES.md) and [Disjoint pools forced by a long positive history](POOL_PACKING.md). Run python -B -m unittest test_branch_packing. The asymptotic conjecture remains open.
 
 [Mixed fresh and previously tested items](INTERLEAVED_GAIN.md), [Overlapping rows](OVERLAP_GAIN.md) and [Tilting the restricted opening](TILTED_OPENING.md). Run python -B -m unittest test_interleaved_gain. The asymptotic conjecture remains open.
 
