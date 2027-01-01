@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [A worst-case lower bound from adaptive pair resolutions](PAIR_TILT.md). Run python -B -m unittest test_pair_tilt. Unreviewed research. The asymptotic cutoff remains open.
+Start with [Three reserve levels for mixed returns](THREE_LEVELS.md). Run python -B -m unittest test_three_levels. Unreviewed research. The asymptotic cutoff remains open.
+
+[A worst-case lower bound from adaptive pair resolutions](PAIR_TILT.md). Run python -B -m unittest test_pair_tilt. Unreviewed research. The asymptotic cutoff remains open.
 
 [Expected cost on a known weight layer](LAYER_AVERAGE.md) and [Counting repeated appearances](REPEAT_COUNT.md). Run python -B -m unittest test_layer_average test_repeat_count. These are unreviewed average-case drafts. The worst-case asymptotic conjecture remains open.
 
