@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Forcing bounded pooled misses](CAPPED_MISSES.md). Run python -B -m unittest test_capped_misses. The asymptotic conjecture remains open.
+Start with [Forcing triple misses](TRIPLE_MISSES.md). Run python -B -m unittest test_triple_misses. The asymptotic conjecture remains open.
+
+[Forcing bounded pooled misses](CAPPED_MISSES.md). Run python -B -m unittest test_capped_misses. The asymptotic conjecture remains open.
 
 [A record obstruction with interleaved tests](INTERLEAVED_RECORD.md). Run python -B -m unittest test_interleaved_record. The asymptotic conjecture remains open.
 
