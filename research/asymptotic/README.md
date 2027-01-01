@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Delayed contacts after mixed openings](DELAYED_CONTACTS.md). Run python -B -m unittest test_delayed_contacts. This removes the timing condition for the new policy. Narrow charges and the global interval bound remain open.
+Start with [One queue for delayed contacts](ONE_QUEUE.md). Run python -B -m unittest test_one_queue. The high counter disappears and only narrow contacts on M and J1 can request units. Controlling their cumulative excess remains open.
+
+[Delayed contacts after mixed openings](DELAYED_CONTACTS.md). Run python -B -m unittest test_delayed_contacts. This removes the timing condition for the new policy. Narrow charges and the global interval bound remain open.
 
 [Mixed openings with an overlapping follow-up](PRIVATE_SERVICE.md). Run python -B -m unittest test_private_service. The three-test rule requires a specific continuation. The asymptotic cutoff remains open.
 
