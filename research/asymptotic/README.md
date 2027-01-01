@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Negative tests that force several defectives](NETWORK_PRICES.md). Run python -B -m unittest test_network_prices. The asymptotic conjecture remains open.
+Start with [Counting unresolved pooled hits](POOLED_LEDGER.md). Run python -B -m unittest test_pooled_ledger. The asymptotic conjecture remains open.
+
+[Negative tests that force several defectives](NETWORK_PRICES.md). Run python -B -m unittest test_network_prices. The asymptotic conjecture remains open.
 
 [Posterior stability and repeated pairs](POSTERIOR_PAIRS.md). Run python -B -m unittest test_posterior_pairs. The asymptotic conjecture remains open.
 
