@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Paying for repeated hits](RECHARGE.md). Run python -B -m unittest test_recharge. The asymptotic conjecture remains open.
+Start with [Cumulative prices for misses](MISS_PRICES.md). Run python -B -m unittest test_miss_prices. The asymptotic conjecture remains open.
+
+[Paying for repeated hits](RECHARGE.md). Run python -B -m unittest test_recharge. The asymptotic conjecture remains open.
 
 [Projecting a pair to spend one reserve label](PROJECTED_RESERVE.md) and [Hidden orientations](HIDDEN_INSPECTION.md). Run python -B -m unittest test_projected_reserve test_hidden_inspection. The asymptotic conjecture remains open.
 
