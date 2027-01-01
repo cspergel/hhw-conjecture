@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Rational weights for mixed pairs](RATIONAL_PAIRS.md). Run python -B -m unittest test_rational_pairs. Unreviewed research. The asymptotic cutoff remains open.
+Start with [Mixed pairs without a capacity limit](UNBOUNDED_PAIRS.md). Run python -B -m unittest test_unbounded_pairs. Unreviewed research. The asymptotic cutoff remains open.
+
+[Rational weights for mixed pairs](RATIONAL_PAIRS.md). Run python -B -m unittest test_rational_pairs. Unreviewed research. The asymptotic cutoff remains open.
 
 [A finite weight for the exact count](FINITE_KERNEL.md). Run python -B -m unittest test_finite_kernel. Unreviewed research. The asymptotic cutoff remains open.
 
