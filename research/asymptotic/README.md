@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [An entropy correction for interval overload](INTERVAL_ENTROPY.md). Run python -B -m unittest test_interval_entropy. Unreviewed research. The asymptotic cutoff remains open.
+Start with [Keeping five labels together](FIVE_LABELS.md). Run python -B -m unittest test_five_labels. Unreviewed research. The asymptotic cutoff remains open.
+
+[An entropy correction for interval overload](INTERVAL_ENTROPY.md). Run python -B -m unittest test_interval_entropy. Unreviewed research. The asymptotic cutoff remains open.
 
 [An interval condition for savings](INTERVAL_QUEUES.md). Run python -B -m unittest test_interval_queues. Unreviewed research. The asymptotic cutoff remains open.
 
