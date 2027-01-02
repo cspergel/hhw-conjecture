@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Mixed extensions followed by arbitrary ordinary contacts](MIXED_SPINE.md). Run python -B -m unittest test_mixed_spine test_overlap_return test_branches test_path_chains. A short sequence at a path endpoint can pay for later arbitrary ordinary contacts through the first mixed miss. Repeated restarts remain open.
+Start with [Restarting comparisons after mixed tests](RESTARTS.md). Run python -B -m unittest test_restarts test_mixed_spine test_branches test_packet_cuts. The draft covers some repeated restarts and identifies a five-label obstruction for a restricted class of comparisons.
+
+[Mixed extensions followed by arbitrary ordinary contacts](MIXED_SPINE.md). Run python -B -m unittest test_mixed_spine test_overlap_return test_branches test_path_chains. A short sequence at a path endpoint can pay for later arbitrary ordinary contacts through the first mixed miss. Repeated restarts remain open.
 
 [Overlapping triples and quartets at a path endpoint](OVERLAP_RETURN.md). Run python -B -m unittest test_overlap_return test_path_surgery test_branches test_path_chains. A finite table covers repeated extensions of the newest clause and a separate block covers immediate returns. Arbitrary contacts remain open.
 
