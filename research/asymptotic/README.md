@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Fractional pruning](FRACTIONAL_PRUNING.md). Run python -B -m unittest test_fractional_pruning test_support_packing test_one_queue. Weighted continuation costs allow some full-height exceptions. The global bound remains open.
+Start with [Recursive cost](RECURSIVE_COST.md). Run python -B -m unittest test_recursive_cost test_fractional_pruning test_support_packing test_one_queue. This separate comparison uses a test factor above two and absorbs repeated immediate singleton returns. General packet interactions and mixed openings remain open.
+
+[Fractional pruning](FRACTIONAL_PRUNING.md). Run python -B -m unittest test_fractional_pruning test_support_packing test_one_queue. Weighted continuation costs allow some full-height exceptions. The global bound remains open.
 
 [Using earlier positive clauses](SUPPORT_PACKING.md). Run python -B -m unittest test_support_packing test_one_queue. This gives sufficient local conditions for removing charges, a pruning rule and a barrier to repricing J1. The global bound is open.
 
