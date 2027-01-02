@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Using earlier positive clauses](SUPPORT_PACKING.md). Run python -B -m unittest test_support_packing test_one_queue. This gives sufficient local conditions for removing charges, a pruning rule and a barrier to repricing J1. The global bound is open.
+Start with [Fractional pruning](FRACTIONAL_PRUNING.md). Run python -B -m unittest test_fractional_pruning test_support_packing test_one_queue. Weighted continuation costs allow some full-height exceptions. The global bound remains open.
+
+[Using earlier positive clauses](SUPPORT_PACKING.md). Run python -B -m unittest test_support_packing test_one_queue. This gives sufficient local conditions for removing charges, a pruning rule and a barrier to repricing J1. The global bound is open.
 
 [One queue for delayed contacts](ONE_QUEUE.md). Run python -B -m unittest test_one_queue. The high counter disappears and only narrow contacts on M and J1 can request units. Controlling their cumulative excess remains open.
 
