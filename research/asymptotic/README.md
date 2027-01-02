@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Chains of positive pairs](PATH_CHAINS.md). Run python -B -m unittest test_path_chains. Isolated chains now have a one-time entry bound for repeated endpoint tests with one fresh item. Branches and repeated re-entry remain open.
+Start with [Repeated path entries and branching queries](BRANCHES.md). Run python -B -m unittest test_branches test_path_chains. This covers ordinary probes and interior path contacts with a fresh label. A separate one-time charge covers repeated tip extensions on each activated arm.
+
+[Chains of positive pairs](PATH_CHAINS.md). Run python -B -m unittest test_path_chains. Isolated chains now have a one-time entry bound for repeated endpoint tests with one fresh item. Branches and repeated re-entry remain open.
 
 [Two packet prices and a cut through unrelated tests](PACKET_CUTS.md). Run python -B -m unittest test_packet_cuts test_recursive_cost test_fractional_pruning test_support_packing test_one_queue. An explicit reserve covers later collisions. Paying for repeated formation and mixed openings remains open.
 
