@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Two packet prices and a cut through unrelated tests](PACKET_CUTS.md). Run python -B -m unittest test_packet_cuts test_recursive_cost test_fractional_pruning test_support_packing test_one_queue. An explicit reserve covers later collisions. Paying for repeated formation and mixed openings remains open.
+Start with [Chains of positive pairs](PATH_CHAINS.md). Run python -B -m unittest test_path_chains. Isolated chains now have a one-time entry bound for repeated endpoint tests with one fresh item. Branches and repeated re-entry remain open.
+
+[Two packet prices and a cut through unrelated tests](PACKET_CUTS.md). Run python -B -m unittest test_packet_cuts test_recursive_cost test_fractional_pruning test_support_packing test_one_queue. An explicit reserve covers later collisions. Paying for repeated formation and mixed openings remains open.
 
 [Recursive cost](RECURSIVE_COST.md). Run python -B -m unittest test_recursive_cost test_fractional_pruning test_support_packing test_one_queue. This separate comparison uses a test factor above two and absorbs repeated immediate singleton returns. General packet interactions and mixed openings remain open.
 
