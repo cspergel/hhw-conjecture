@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Repeated path entries and branching queries](BRANCHES.md). Run python -B -m unittest test_branches test_path_chains. This covers ordinary probes and interior path contacts with a fresh label. A separate one-time charge covers repeated tip extensions on each activated arm.
+Start with [Removing interior branches and an endpoint obstruction](PATH_SURGERY.md). Run python -B -m unittest test_path_surgery test_branches test_path_chains. For a single path vertex with one to three fresh labels we classify one-test comparisons in a restricted family. The remaining endpoint obstruction persists on disjoint products in the stated range.
+
+[Repeated path entries and branching queries](BRANCHES.md). Run python -B -m unittest test_branches test_path_chains. This covers ordinary probes and interior path contacts with a fresh label. A separate one-time charge covers repeated tip extensions on each activated arm.
 
 [Chains of positive pairs](PATH_CHAINS.md). Run python -B -m unittest test_path_chains. Isolated chains now have a one-time entry bound for repeated endpoint tests with one fresh item. Branches and repeated re-entry remain open.
 
