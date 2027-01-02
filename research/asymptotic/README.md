@@ -2,7 +2,9 @@
 
 **Unreviewed working notes and computational checks.** This directory is separate from the released paper. These drafts use AI assistance. They do not establish optimality for every n < 3d or settle the asymptotic cutoff.
 
-Start with [Overlapping triples and quartets at a path endpoint](OVERLAP_RETURN.md). Run python -B -m unittest test_overlap_return test_path_surgery test_branches test_path_chains. A finite table covers repeated extensions of the newest clause and a separate block covers immediate returns. Arbitrary contacts remain open.
+Start with [Mixed extensions followed by arbitrary ordinary contacts](MIXED_SPINE.md). Run python -B -m unittest test_mixed_spine test_overlap_return test_branches test_path_chains. A short sequence at a path endpoint can pay for later arbitrary ordinary contacts through the first mixed miss. Repeated restarts remain open.
+
+[Overlapping triples and quartets at a path endpoint](OVERLAP_RETURN.md). Run python -B -m unittest test_overlap_return test_path_surgery test_branches test_path_chains. A finite table covers repeated extensions of the newest clause and a separate block covers immediate returns. Arbitrary contacts remain open.
 
 [Removing interior branches and an endpoint obstruction](PATH_SURGERY.md). Run python -B -m unittest test_path_surgery test_branches test_path_chains. For a single path vertex with one to three fresh labels we classify one-test comparisons in a restricted family. The remaining endpoint obstruction persists on disjoint products in the stated range.
 
